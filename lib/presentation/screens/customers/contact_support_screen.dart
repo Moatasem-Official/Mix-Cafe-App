@@ -1,4 +1,7 @@
+import 'package:awesome_snackbar_content/awesome_snackbar_content.dart';
 import 'package:flutter/material.dart';
+import 'package:mix_cafe_app/constants/app_colors.dart';
+import 'package:mix_cafe_app/data/helpers/custom_snack_bar.dart';
 
 class ContactSupportScreen extends StatefulWidget {
   const ContactSupportScreen({super.key});
@@ -18,9 +21,10 @@ class _ContactSupportScreenState extends State<ContactSupportScreen> {
     if (_formKey.currentState!.validate()) {
       // You can handle backend submission here.
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Message sent successfully!'),
-          backgroundColor: Colors.green,
+        CustomSnackBar(
+          message: 'Message Sent Successfully',
+          title: 'Success',
+          contentType: ContentType.success,
         ),
       );
       _nameController.clear();
@@ -33,15 +37,38 @@ class _ContactSupportScreenState extends State<ContactSupportScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Contact Support')),
+      appBar: AppBar(
+        title: const Text(
+          'Contact Support',
+          style: TextStyle(
+            color: AppColors.kPrimary,
+            fontSize: 24,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        backgroundColor: AppColors.white,
+        surfaceTintColor: AppColors.transparent,
+        automaticallyImplyLeading: false,
+        leading: IconButton(
+          icon: const Icon(
+            Icons.arrow_back_ios_new_rounded,
+            color: AppColors.kPrimary,
+          ),
+          onPressed: () => Navigator.of(context).pop(),
+        ),
+      ),
       body: SingleChildScrollView(
         padding: const EdgeInsetsDirectional.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const Text(
-              'Need Help?',
-              style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+              'Need Help ?',
+              style: TextStyle(
+                fontSize: 20,
+                fontWeight: FontWeight.bold,
+                color: AppColors.kPrimary,
+              ),
             ),
             const SizedBox(height: 8),
             const Text(
@@ -50,11 +77,11 @@ class _ContactSupportScreenState extends State<ContactSupportScreen> {
             ),
             const SizedBox(height: 24),
             const ListTile(
-              leading: Icon(Icons.email, color: Colors.deepOrange),
+              leading: Icon(Icons.email, color: AppColors.kPrimary),
               title: Text('support@mixcafe.com'),
             ),
             const ListTile(
-              leading: Icon(Icons.phone, color: Colors.deepOrange),
+              leading: Icon(Icons.phone, color: AppColors.kPrimary),
               title: Text('+20 100 000 0000'),
             ),
             const Divider(height: 40),
@@ -108,7 +135,7 @@ class _ContactSupportScreenState extends State<ContactSupportScreen> {
                     icon: const Icon(Icons.send),
                     label: const Text('Send Message'),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.deepOrange,
+                      backgroundColor: AppColors.kPrimary,
                       padding: const EdgeInsetsDirectional.symmetric(
                         horizontal: 24,
                         vertical: 12,

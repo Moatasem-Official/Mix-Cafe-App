@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mix_cafe_app/constants/app_colors.dart';
 import '../../../constants/app_assets.dart';
 
 class AboutMixCafeScreen extends StatelessWidget {
@@ -7,19 +8,27 @@ class AboutMixCafeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: AppColors.white,
       appBar: AppBar(
-        iconTheme: const IconThemeData(color: Colors.white),
+        automaticallyImplyLeading: false,
+        leading: IconButton(
+          icon: const Icon(
+            Icons.arrow_back_ios_new_rounded,
+            color: AppColors.kPrimary,
+          ),
+          onPressed: () => Navigator.of(context).pop(),
+        ),
         title: const Text(
           'About Mix Cafe',
-          style: TextStyle(color: Colors.white),
+          style: TextStyle(
+            color: AppColors.kPrimary,
+            fontSize: 24,
+            fontWeight: FontWeight.bold,
+          ),
         ),
         centerTitle: true,
-        backgroundColor: const Color.fromARGB(
-          255,
-          196,
-          110,
-          13,
-        ), // لون كوفي أنيق
+        backgroundColor: AppColors.white, // لون كوفي أنيق
+        surfaceTintColor: AppColors.transparent,
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsetsDirectional.all(20),
@@ -45,7 +54,7 @@ class AboutMixCafeScreen extends StatelessWidget {
               style: TextStyle(
                 fontSize: 24,
                 fontWeight: FontWeight.bold,
-                color: Color.fromARGB(255, 196, 110, 13),
+                color: AppColors.kPrimary,
               ),
             ),
             const SizedBox(height: 12),
@@ -63,7 +72,7 @@ class AboutMixCafeScreen extends StatelessWidget {
               style: TextStyle(
                 fontSize: 20,
                 fontWeight: FontWeight.bold,
-                color: Color.fromARGB(255, 196, 110, 13),
+                color: AppColors.kPrimary,
               ),
             ),
             const SizedBox(height: 8),
@@ -79,28 +88,12 @@ class AboutMixCafeScreen extends StatelessWidget {
               style: TextStyle(
                 fontSize: 20,
                 fontWeight: FontWeight.bold,
-                color: Color.fromARGB(255, 196, 110, 13),
+                color: AppColors.kPrimary,
               ),
             ),
             const SizedBox(height: 8),
             const Text(
               'To become a leading café brand known for innovation, flavor, and exceptional customer experience.',
-              style: TextStyle(fontSize: 16, height: 1.5),
-            ),
-            const SizedBox(height: 20),
-
-            // تواصل معنا
-            const Text(
-              'Contact Us',
-              style: TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.bold,
-                color: Color.fromARGB(255, 196, 110, 13),
-              ),
-            ),
-            const SizedBox(height: 8),
-            const Text(
-              '📍 Location: Mansoura, Egypt\n📞 Phone: +20 101 813 4103\n✉️ Email: moatasemnagy92@gmail.com\n',
               style: TextStyle(fontSize: 16, height: 1.5),
             ),
             const SizedBox(height: 40),
