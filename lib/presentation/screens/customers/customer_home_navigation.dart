@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:bottom_bar/bottom_bar.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:mix_cafe_app/constants/app_colors.dart';
 import '../../../bussines_logic/cubits/customer/cart_screen/cubit/cart_screen_cubit.dart';
 import 'offers_screen.dart';
 import 'customer_cart_screen.dart';
@@ -18,8 +19,6 @@ class CustomerHomeNavigation extends StatefulWidget {
 class _CustomerHomeNavigationState extends State<CustomerHomeNavigation> {
   int _currentPage = 0;
   final _pageController = PageController();
-
-  final Color mainColor = const Color(0xFFC58B3E);
 
   @override
   void dispose() {
@@ -49,12 +48,17 @@ class _CustomerHomeNavigationState extends State<CustomerHomeNavigation> {
           _pageController.jumpToPage(index);
           setState(() => _currentPage = index);
         },
-        backgroundColor: Colors.white,
+        backgroundColor: Theme.of(
+          context,
+        ).bottomNavigationBarTheme.backgroundColor,
         items: <BottomBarItem>[
           BottomBarItem(
             icon: const Icon(Icons.home_outlined),
             title: const Text('Home'),
-            activeColor: mainColor,
+            activeColor: Theme.of(context).primaryColor,
+            inactiveColor: Theme.of(
+              context,
+            ).bottomNavigationBarTheme.unselectedItemColor,
           ),
           BottomBarItem(
             icon: Badge(
@@ -64,30 +68,48 @@ class _CustomerHomeNavigationState extends State<CustomerHomeNavigation> {
                   final cubit = context.read<CartScreenCubit>();
 
                   if (state is CartScreenSuccess) {
-                    return Text(state.products.length.toString());
+                    return Text(
+                      state.products.length.toString(),
+                      style: const TextStyle(color: Colors.white),
+                    );
                   }
-                  return Text(cubit.cartProducts.length.toString());
+                  return Text(
+                    cubit.cartProducts.length.toString(),
+                    style: const TextStyle(color: Colors.white),
+                  );
                 },
               ),
               child: const Icon(Icons.shopping_cart_outlined),
             ),
             title: const Text('Cart'),
-            activeColor: mainColor,
+            activeColor: Theme.of(context).primaryColor,
+            inactiveColor: Theme.of(
+              context,
+            ).bottomNavigationBarTheme.unselectedItemColor,
           ),
           BottomBarItem(
             icon: const Icon(Icons.receipt_long_outlined),
             title: const Text('Orders'),
-            activeColor: mainColor,
+            activeColor: Theme.of(context).primaryColor,
+            inactiveColor: Theme.of(
+              context,
+            ).bottomNavigationBarTheme.unselectedItemColor,
           ),
           BottomBarItem(
             icon: const Icon(Icons.card_giftcard_outlined),
             title: const Text('Offers'),
-            activeColor: mainColor,
+            activeColor: Theme.of(context).primaryColor,
+            inactiveColor: Theme.of(
+              context,
+            ).bottomNavigationBarTheme.unselectedItemColor,
           ),
           BottomBarItem(
             icon: const Icon(Icons.person_outline),
             title: const Text('Profile'),
-            activeColor: mainColor,
+            activeColor: Theme.of(context).primaryColor,
+            inactiveColor: Theme.of(
+              context,
+            ).bottomNavigationBarTheme.unselectedItemColor,
           ),
         ],
       ),

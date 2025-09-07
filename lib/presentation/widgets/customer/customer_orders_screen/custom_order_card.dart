@@ -4,6 +4,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:iconly/iconly.dart';
 import 'package:mix_cafe_app/bussines_logic/cubits/customer/orders_screen/cubit/orders_screen_cubit.dart';
+import 'package:mix_cafe_app/constants/app_colors.dart';
 import '../../../../data/helpers/search_helper.dart';
 
 class StatusInfo {
@@ -40,17 +41,17 @@ class OrderCard extends StatelessWidget {
     switch (status.toLowerCase()) {
       case 'delivered':
         return StatusInfo(
-          color: const Color(0xFF2E7D32),
+          color: AppColors.greenDark,
           icon: IconlyBold.tick_square,
         ); // Dark Green
       case 'pending':
         return StatusInfo(
-          color: const Color(0xFFEF6C00),
+          color: AppColors.orangeAmber,
           icon: IconlyBold.time_circle,
         ); // Amber
       case 'cancelled':
         return StatusInfo(
-          color: const Color(0xFFC62828),
+          color: AppColors.redDark,
           icon: IconlyBold.close_square,
         ); // Dark Red
       default:
@@ -75,11 +76,11 @@ class OrderCard extends StatelessWidget {
                   Container(
                     padding: const EdgeInsetsDirectional.all(20),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFFFFDF9),
+                      color: Theme.of(context).cardColor,
                       borderRadius: BorderRadius.circular(20),
                       boxShadow: [
                         BoxShadow(
-                          color: Colors.black.withOpacity(0.08),
+                          color: AppColors.kBlack.withOpacity(0.08),
                           blurRadius: 25,
                           offset: const Offset(0, 8),
                         ),
@@ -130,10 +131,10 @@ class OrderCard extends StatelessWidget {
       children: [
         Text(
           'Order #$orderCount',
-          style: GoogleFonts.poppins(
+          style: TextStyle(
             fontWeight: FontWeight.w600,
             fontSize: 18,
-            color: const Color(0xFF4E342E), // Rich brown
+            color: AppColors.brownDark, // Rich brown
           ),
         ),
         const SizedBox(height: 5),
@@ -143,15 +144,15 @@ class OrderCard extends StatelessWidget {
             vertical: 4,
           ),
           decoration: BoxDecoration(
-            color: const Color(0xFFFFF9F0),
+            color: AppColors.creamChip,
             borderRadius: BorderRadius.circular(12),
           ),
           child: Text(
             'Preparing Time : $preparingTime',
-            style: GoogleFonts.poppins(
+            style: TextStyle(
               fontWeight: FontWeight.w600,
               fontSize: 12,
-              color: const Color(0xFF4E342E),
+              color: AppColors.brownDark,
             ),
           ),
         ),
@@ -162,9 +163,6 @@ class OrderCard extends StatelessWidget {
   /// Builds the product chips list.
   Widget _buildOrderDetailsTile(List<Map<String, dynamic>> products) {
     // يمكنك تغيير هذا اللون ليتناسب مع تصميمك
-    const Color primaryColor = Color(0xFFC58B3E);
-    const Color textColor = Color(0xFF4E342E);
-
     // لمنع ظهور الخطوط الافتراضية حول الـ ExpansionTile
     const borderShape = BorderSide.none;
 
@@ -191,24 +189,24 @@ class OrderCard extends StatelessWidget {
           // --- تصميم العنوان الرئيسي للـ Tile ---
           title: Text(
             'Order Details',
-            style: GoogleFonts.poppins(
+            style: TextStyle(
               fontWeight: FontWeight.w600,
-              color: textColor,
+              color: AppColors.brownDark,
             ),
           ),
           subtitle: Text(
             '${products.length} items',
-            style: GoogleFonts.poppins(color: Colors.grey.shade600),
+            style: TextStyle(color: Colors.grey.shade600),
           ),
           leading: const Icon(IconlyBold.document),
 
           // --- التحكم في ألوان وأشكال الـ Tile ---
           shape: const Border(top: borderShape, bottom: borderShape),
           collapsedShape: const Border(top: borderShape, bottom: borderShape),
-          backgroundColor: primaryColor.withOpacity(0.05),
+          backgroundColor: AppColors.brownGold.withOpacity(0.05),
           collapsedBackgroundColor: Colors.white,
-          iconColor: primaryColor,
-          collapsedIconColor: textColor,
+          iconColor: AppColors.brownGold,
+          collapsedIconColor: AppColors.brownDark,
 
           // --- المنتجات التي ستظهر عند فتح الـ Tile ---
           children: [
@@ -237,9 +235,9 @@ class OrderCard extends StatelessWidget {
                 vertical: 8,
               ),
               decoration: BoxDecoration(
-                color: const Color(0xFFECEFF1),
+                color: AppColors.greyLightBackground,
                 borderRadius: BorderRadius.circular(10),
-                border: Border.all(color: const Color(0xFFCFD8DC)),
+                border: Border.all(color: AppColors.greyBorder),
               ),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
@@ -247,10 +245,10 @@ class OrderCard extends StatelessWidget {
                   Flexible(
                     child: Text(
                       product['name'] ?? 'No Name',
-                      style: GoogleFonts.poppins(
+                      style: TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w600,
-                        color: const Color(0xFF37474F),
+                        color: AppColors.greyText,
                       ),
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -262,25 +260,25 @@ class OrderCard extends StatelessWidget {
                       vertical: 2,
                     ),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFC58B3E).withOpacity(0.8),
+                      color: AppColors.brownGold.withOpacity(0.8),
                       borderRadius: BorderRadius.circular(8),
                     ),
                     child: Text(
                       'x${product['quantity'] ?? 0}',
-                      style: GoogleFonts.poppins(
+                      style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.bold,
-                        color: Colors.white,
+                        color: AppColors.white,
                       ),
                     ),
                   ),
                   const SizedBox(width: 8),
                   Text(
                     'EGP ${(product['price'] ?? 0.0).toStringAsFixed(2)}',
-                    style: GoogleFonts.poppins(
+                    style: TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.w500,
-                      color: const Color(0xFF455A64),
+                      color: AppColors.greyTextDark,
                     ),
                   ),
                 ],
@@ -303,17 +301,14 @@ class OrderCard extends StatelessWidget {
           children: [
             Text(
               'Total',
-              style: GoogleFonts.poppins(
-                fontSize: 12,
-                color: Colors.grey.shade600,
-              ),
+              style: TextStyle(fontSize: 12, color: AppColors.grey600),
             ),
             Text(
               'EGP ${totalPrice.toStringAsFixed(2)}',
-              style: GoogleFonts.poppins(
+              style: TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.bold,
-                color: const Color(0xFF3E2723),
+                color: AppColors.brownExtraDark,
               ),
             ),
           ],
@@ -326,8 +321,8 @@ class OrderCard extends StatelessWidget {
               onPressed: status == 'pending' ? null : () => _reorder(context),
               /* Reorder Logic */
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFFC38154), // Rich brown
-                foregroundColor: Colors.white,
+                backgroundColor: AppColors.brownRich, // Rich brown
+                foregroundColor: AppColors.white,
                 padding: const EdgeInsetsDirectional.symmetric(horizontal: 16),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(12),
@@ -335,11 +330,11 @@ class OrderCard extends StatelessWidget {
               ),
               child: Row(
                 children: [
-                  Icon(Icons.replay_rounded, color: Colors.white),
+                  Icon(Icons.replay_rounded, color: AppColors.white),
                   const SizedBox(width: 8),
                   Text(
                     'Reorder',
-                    style: GoogleFonts.poppins(fontWeight: FontWeight.w500),
+                    style: TextStyle(fontWeight: FontWeight.w500),
                   ),
                 ],
               ),
@@ -349,8 +344,8 @@ class OrderCard extends StatelessWidget {
               onPressed: status == 'pending' ? () => _cancel(context) : null,
               /* Reorder Logic */
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF4E342E), // Rich brown
-                foregroundColor: Colors.white,
+                backgroundColor: AppColors.brownRich, // Rich brown
+                foregroundColor: AppColors.white,
                 padding: const EdgeInsetsDirectional.symmetric(horizontal: 16),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(12),
@@ -358,12 +353,9 @@ class OrderCard extends StatelessWidget {
               ),
               child: Row(
                 children: [
-                  Icon(Icons.cancel_rounded, color: Colors.white),
+                  Icon(Icons.cancel_rounded, color: AppColors.white),
                   const SizedBox(width: 8),
-                  Text(
-                    'Cancel',
-                    style: GoogleFonts.poppins(fontWeight: FontWeight.w500),
-                  ),
+                  Text('Cancel', style: TextStyle(fontWeight: FontWeight.w500)),
                 ],
               ),
             ),
@@ -414,12 +406,12 @@ class OrderCard extends StatelessWidget {
         child: Column(
           children: [
             // ✨ تم تصغير حجم الأيقونة
-            Icon(statusInfo.icon, color: Colors.white, size: 22),
+            Icon(statusInfo.icon, color: AppColors.white, size: 22),
             const SizedBox(height: 4),
             Text(
               status.toUpperCase(),
-              style: GoogleFonts.poppins(
-                color: Colors.white,
+              style: TextStyle(
+                color: AppColors.white,
                 fontWeight: FontWeight.bold,
                 // ✨ تم تصغير حجم الخط
                 fontSize: 10,
@@ -440,21 +432,21 @@ class OrderCard extends StatelessWidget {
         vertical: 6,
       ),
       decoration: BoxDecoration(
-        color: Colors.blueGrey.withOpacity(0.1),
+        color: AppColors.blueGrey.withOpacity(0.1),
         borderRadius: BorderRadius.circular(20),
       ),
       // Use MainAxisSize.min to make the row only as wide as its content
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(IconlyLight.calendar, size: 18, color: Colors.blueGrey.shade700),
+          Icon(IconlyLight.calendar, size: 18, color: AppColors.blueGrey700),
           const SizedBox(width: 8),
           Text(
             date,
-            style: GoogleFonts.poppins(
+            style: TextStyle(
               fontSize: 13,
               fontWeight: FontWeight.w500,
-              color: Colors.blueGrey.shade800,
+              color: AppColors.blueGrey800,
             ),
           ),
         ],
@@ -469,7 +461,7 @@ class DashedLinePainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     double dashWidth = 5, dashSpace = 4, startX = 0;
     final paint = Paint()
-      ..color = Colors.grey.shade300
+      ..color = AppColors.grey300
       ..strokeWidth = 1;
     while (startX < size.width) {
       canvas.drawLine(Offset(startX, 0), Offset(startX + dashWidth, 0), paint);

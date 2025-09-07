@@ -6,6 +6,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:mix_cafe_app/bussines_logic/cubits/locale/locale_cubit.dart';
+import 'package:mix_cafe_app/bussines_logic/cubits/theme/theme_cubit.dart';
+import 'package:mix_cafe_app/constants/app_theme.dart';
 import 'bussines_logic/cubits/customer/Offers_Screen/cubit/customer_offers_screen_cubit.dart';
 import 'bussines_logic/cubits/customer/cart_screen/cubit/cart_screen_cubit.dart';
 import 'app_router.dart';
@@ -16,16 +18,26 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await EasyLocalization.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+
   runApp(
     EasyLocalization(
       supportedLocales: const [Locale('en'), Locale('ar')],
       path: 'assets/lang',
       fallbackLocale: const Locale('en'),
-      child: BlocProvider(
-        create: (_) => LocaleCubit(),
+      child: MultiBlocProvider(
+        providers: [
+          BlocProvider<LocaleCubit>(create: (_) => LocaleCubit()),
+          BlocProvider<ThemeCubit>(create: (_) => ThemeCubit()),
+          BlocProvider<CartScreenCubit>(
+            create: (context) => CartScreenCubit()..getCartProducts(),
+          ),
+          BlocProvider<CustomerOffersScreenCubit>(
+            create: (context) => CustomerOffersScreenCubit(),
+          ),
+        ],
         child: DevicePreview(
           enabled: !kReleaseMode,
-          builder: (context) => MyApp(),
+          builder: (context) => const MyApp(),
         ),
       ),
     ),
@@ -54,27 +66,32 @@ class _MyAppState extends State<MyApp> {
 
   @override
   Widget build(BuildContext context) {
-    return MultiBlocProvider(
-      providers: [
-        BlocProvider<CartScreenCubit>(
-          create: (context) => CartScreenCubit()..getCartProducts(),
-        ),
-        BlocProvider<CustomerOffersScreenCubit>(
-          create: (context) => CustomerOffersScreenCubit(),
-        ),
-      ],
-      child: BlocBuilder<LocaleCubit, Locale>(
-        builder: (context, locale) {
-          return MaterialApp(
-            debugShowCheckedModeBanner: false,
-            locale: locale,
-            supportedLocales: context.supportedLocales,
-            localizationsDelegates: context.localizationDelegates,
-            onGenerateRoute: AppRouter.onGenerateRoute,
-            theme: ThemeData(fontFamily: GoogleFonts.poppins().fontFamily),
-          );
-        },
-      ),
+    return BlocBuilder<LocaleCubit, Locale>(
+      builder: (context, locale) {
+        return BlocBuilder<ThemeCubit, ThemeMode>(
+          builder: (context, themeMode) {
+            return MaterialApp(
+              debugShowCheckedModeBanner: false,
+              builder: DevicePreview.appBuilder,
+              theme: AppTheme.lightTheme.copyWith(
+                textTheme: GoogleFonts.montserratTextTheme(
+                  AppTheme.lightTheme.textTheme,
+                ),
+              ),
+              darkTheme: AppTheme.darkTheme.copyWith(
+                textTheme: GoogleFonts.montserratTextTheme(
+                  AppTheme.darkTheme.textTheme,
+                ),
+              ),
+              themeMode: themeMode,
+              locale: locale,
+              supportedLocales: context.supportedLocales,
+              localizationsDelegates: context.localizationDelegates,
+              onGenerateRoute: AppRouter.onGenerateRoute,
+            );
+          },
+        );
+      },
     );
   }
 }

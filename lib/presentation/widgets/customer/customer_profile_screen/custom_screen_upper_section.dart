@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mix_cafe_app/constants/app_colors.dart';
 import '../../../../constants/app_assets.dart';
 import 'package:lottie/lottie.dart';
 
@@ -72,14 +73,14 @@ class CustomScreenUpperSection extends StatelessWidget {
                       width: 40,
                       height: 40,
                       decoration: BoxDecoration(
-                        color: const Color.fromARGB(255, 196, 110, 13),
+                        color: AppColors.kPrimary,
                         shape: BoxShape.circle,
                         border: Border.all(
                           color: theme.scaffoldBackgroundColor,
                           width: 3,
                         ),
                       ),
-                      child: Icon(Icons.edit, color: Colors.white, size: 18),
+                      child: Icon(Icons.edit, color: AppColors.white, size: 18),
                     ),
                   ),
                 ),
@@ -88,9 +89,11 @@ class CustomScreenUpperSection extends StatelessWidget {
             const SizedBox(height: 20),
             Text(
               name,
-              style: theme.textTheme.headlineSmall?.copyWith(
+              style: TextStyle(
                 fontWeight: FontWeight.w600,
                 letterSpacing: 0.2,
+                color: theme.primaryColor,
+                fontSize: 18,
               ),
               textAlign: TextAlign.center,
               maxLines: 1,
@@ -100,7 +103,7 @@ class CustomScreenUpperSection extends StatelessWidget {
             Text(
               email,
               style: theme.textTheme.bodyLarge?.copyWith(
-                color: isDarkMode ? Colors.grey.shade400 : Colors.grey.shade600,
+                color: isDarkMode ? AppColors.grey300 : AppColors.grey600,
                 letterSpacing: 0.1,
               ),
               textAlign: TextAlign.center,
@@ -114,18 +117,12 @@ class CustomScreenUpperSection extends StatelessWidget {
                 vertical: 6,
               ),
               decoration: BoxDecoration(
-                color: isDarkMode
-                    ? const Color.fromARGB(255, 196, 110, 13).withOpacity(0.9)
-                    : const Color.fromARGB(255, 196, 110, 13).withOpacity(0.1),
+                color: AppColors.profileAccountTypeColor,
                 borderRadius: BorderRadius.circular(20),
               ),
               child: Text(
                 'Customer',
-                style: TextStyle(
-                  color: isDarkMode
-                      ? Colors.white
-                      : const Color.fromARGB(255, 196, 110, 13),
-                ),
+                style: TextStyle(color: AppColors.profileAccountTypeTextColor),
               ),
             ),
           ],

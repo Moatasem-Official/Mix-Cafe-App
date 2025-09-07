@@ -20,7 +20,7 @@ class CustomOrdersTabBarItem extends StatelessWidget {
         onTap: onTap,
         child: AnimatedDefaultTextStyle(
           duration: const Duration(milliseconds: 300),
-          style: GoogleFonts.poppins(
+          style: TextStyle(
             color: isSelected ? Colors.white : const Color(0xFF6F4E37),
             fontSize: 15,
             fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,

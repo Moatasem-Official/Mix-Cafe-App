@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:iconly/iconly.dart';
 import 'package:lottie/lottie.dart';
+import 'package:mix_cafe_app/constants/app_colors.dart';
 import '../../../../data/model/product_model.dart';
 
 class CustomProductContainer extends StatelessWidget {
@@ -47,7 +48,7 @@ class CustomProductContainer extends StatelessWidget {
         width: 190,
         margin: const EdgeInsetsDirectional.all(8),
         decoration: BoxDecoration(
-          color: const Color(0xFFFFF8F0),
+          color: AppColors.cardBackground,
           borderRadius: BorderRadius.circular(20),
         ),
         child: Column(
@@ -88,7 +89,7 @@ class CustomProductContainer extends StatelessWidget {
                         vertical: 4,
                       ),
                       decoration: BoxDecoration(
-                        color: Colors.deepOrange.shade300,
+                        color: AppColors.discountBadge,
                         borderRadius: BorderRadius.circular(20),
                       ),
                       child: Row(
@@ -96,13 +97,13 @@ class CustomProductContainer extends StatelessWidget {
                           const Icon(
                             IconlyBold.discount,
                             size: 12,
-                            color: Colors.white,
+                            color: AppColors.white,
                           ),
                           const SizedBox(width: 4),
                           Text(
                             '$discountPercentage% OFF',
                             style: const TextStyle(
-                              color: Colors.white,
+                              color: AppColors.white,
                               fontWeight: FontWeight.bold,
                               fontSize: 11,
                             ),
@@ -125,7 +126,7 @@ class CustomProductContainer extends StatelessWidget {
                 style: const TextStyle(
                   fontSize: 15,
                   fontWeight: FontWeight.w700,
-                  color: Color(0xFF4E342E),
+                  color: AppColors.productName,
                 ),
               ),
             ),
@@ -139,7 +140,7 @@ class CustomProductContainer extends StatelessWidget {
                   const Icon(
                     IconlyLight.wallet,
                     size: 16,
-                    color: Color(0xFF795548),
+                    color: AppColors.walletIcon,
                   ),
                   const SizedBox(width: 4),
 
@@ -152,7 +153,7 @@ class CustomProductContainer extends StatelessWidget {
                             'EGP ${productPrice.toStringAsFixed(2)}',
                             style: const TextStyle(
                               fontSize: 12,
-                              color: Colors.grey,
+                              color: AppColors.grey,
                               decoration: TextDecoration.lineThrough,
                             ),
                           ),
@@ -164,7 +165,7 @@ class CustomProductContainer extends StatelessWidget {
                             style: const TextStyle(
                               fontSize: 14,
                               fontWeight: FontWeight.bold,
-                              color: Color(0xFFC58B3E),
+                              color: AppColors.discountPrice,
                             ),
                           ),
                         ],
@@ -179,7 +180,7 @@ class CustomProductContainer extends StatelessWidget {
                         style: const TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.bold,
-                          color: Color(0xFFC58B3E),
+                          color: AppColors.discountPrice,
                         ),
                       ),
                     ),
@@ -188,12 +189,15 @@ class CustomProductContainer extends StatelessWidget {
                   const Icon(
                     IconlyLight.bag,
                     size: 16,
-                    color: Color(0xFF8D6E63),
+                    color: AppColors.bagIcon,
                   ),
                   const SizedBox(width: 4),
                   Text(
                     '$quantity pcs',
-                    style: const TextStyle(fontSize: 13, color: Colors.black54),
+                    style: const TextStyle(
+                      fontSize: 13,
+                      color: AppColors.black54,
+                    ),
                   ),
                 ],
               ),
@@ -211,7 +215,7 @@ class CustomProductContainer extends StatelessWidget {
                   style: const TextStyle(
                     fontSize: 11,
                     fontWeight: FontWeight.w500,
-                    color: Colors.orange,
+                    color: AppColors.offerText,
                   ),
                 ),
               ),
@@ -228,7 +232,9 @@ class CustomProductContainer extends StatelessWidget {
                         ? Icons.check_circle_outline
                         : Icons.remove_circle_outline,
                     size: 16,
-                    color: isAvailable ? Colors.green : Colors.red,
+                    color: isAvailable
+                        ? AppColors.available
+                        : AppColors.notAvailable,
                   ),
                   const SizedBox(width: 6),
                   Text(
@@ -236,7 +242,9 @@ class CustomProductContainer extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
-                      color: isAvailable ? Colors.green : Colors.red,
+                      color: isAvailable
+                          ? AppColors.available
+                          : AppColors.notAvailable,
                     ),
                   ),
                 ],
@@ -258,9 +266,9 @@ class CustomProductContainer extends StatelessWidget {
                   label: const Text('Add'),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: isAvailable
-                        ? const Color(0xFFC58B3E)
-                        : Colors.grey,
-                    foregroundColor: Colors.white,
+                        ? AppColors.brownGold
+                        : AppColors.grey,
+                    foregroundColor: AppColors.white,
                     padding: const EdgeInsetsDirectional.symmetric(vertical: 8),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12),

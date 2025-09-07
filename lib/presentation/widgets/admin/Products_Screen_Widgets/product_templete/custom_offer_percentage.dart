@@ -25,7 +25,7 @@ class CustomOfferPercentage extends StatelessWidget {
         ),
         child: Text(
           '${discountPercentage.toInt()}% OFF',
-          style: GoogleFonts.poppins(
+          style: TextStyle(
             color: Colors.white,
             fontSize: 11,
             fontWeight: FontWeight.bold,

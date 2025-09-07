@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mix_cafe_app/constants/app_colors.dart';
 import '../../../../data/model/product_model.dart';
 
 class CustomCartItemContainer extends StatelessWidget {
@@ -39,11 +40,11 @@ class CustomCartItemContainer extends StatelessWidget {
         ),
         padding: const EdgeInsetsDirectional.all(12),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: AppColors.white,
           borderRadius: BorderRadius.circular(16),
           boxShadow: [
             BoxShadow(
-              color: Colors.grey.withOpacity(0.1),
+              color: AppColors.grey.withOpacity(0.1),
               blurRadius: 8,
               offset: const Offset(0, 4),
             ),
@@ -80,7 +81,7 @@ class CustomCartItemContainer extends StatelessWidget {
                         : 'EGP ${productPrice.toStringAsFixed(2)}',
                     style: TextStyle(
                       fontSize: 14,
-                      color: Color(0xFF9C6B1C), // لون قريب من الصورة
+                      color: AppColors.cartPricetextColor, // لون قريب من الصورة
                       fontWeight: FontWeight.w500,
                     ),
                   ),
@@ -92,7 +93,7 @@ class CustomCartItemContainer extends StatelessWidget {
               children: [
                 Container(
                   decoration: BoxDecoration(
-                    color: const Color(0xFFF3EFEA), // لون بيج فاتح
+                    color: AppColors.cartContainerColor, // لون بيج فاتح
                     shape: BoxShape.circle,
                   ),
                   child: IconButton(
@@ -108,7 +109,7 @@ class CustomCartItemContainer extends StatelessWidget {
                 const SizedBox(width: 8),
                 Container(
                   decoration: BoxDecoration(
-                    color: const Color(0xFFF3EFEA), // لون بيج فاتح
+                    color: AppColors.cartContainerColor, // لون بيج فاتح
                     shape: BoxShape.circle,
                   ),
                   child: IconButton(
@@ -122,7 +123,7 @@ class CustomCartItemContainer extends StatelessWidget {
             IconButton(
               onPressed: onDelete,
               icon: const Icon(Icons.delete_outline),
-              color: Colors.grey[600],
+              color: AppColors.grey600,
             ),
           ],
         ),

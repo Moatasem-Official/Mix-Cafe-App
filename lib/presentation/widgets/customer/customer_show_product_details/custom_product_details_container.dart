@@ -102,7 +102,7 @@ class CustomProductDetailsContainer extends StatelessWidget {
         Expanded(
           child: Text(
             product.name,
-            style: GoogleFonts.poppins(
+            style: TextStyle(
               fontSize: 28,
               fontWeight: FontWeight.w600,
               color: const Color(0xFF3E2723), // Dark Brown
@@ -132,7 +132,7 @@ class CustomProductDetailsContainer extends StatelessWidget {
             ),
             child: Text(
               '${double.parse((100 - ((product.discountedPrice / product.price) * 100)).toStringAsFixed(2)).toInt()}% OFF',
-              style: GoogleFonts.poppins(
+              style: TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.bold,
                 color: Colors.white,
@@ -150,7 +150,7 @@ class CustomProductDetailsContainer extends StatelessWidget {
       children: [
         Text(
           'About',
-          style: GoogleFonts.poppins(
+          style: TextStyle(
             fontSize: 16,
             fontWeight: FontWeight.w600,
             color: const Color(0xFF6D4C41), // Medium Brown
@@ -159,7 +159,7 @@ class CustomProductDetailsContainer extends StatelessWidget {
         const SizedBox(height: 8),
         Text(
           product.description,
-          style: GoogleFonts.poppins(
+          style: TextStyle(
             fontSize: 14,
             color: const Color(0xFF5D4037).withOpacity(0.9), // Soft Brown
             height: 1.7,
@@ -221,7 +221,7 @@ class CustomProductDetailsContainer extends StatelessWidget {
           const SizedBox(width: 8),
           Text(
             label,
-            style: GoogleFonts.poppins(
+            style: TextStyle(
               fontSize: 13,
               fontWeight: FontWeight.w500,
               color: color,
@@ -248,16 +248,13 @@ class CustomProductDetailsContainer extends StatelessWidget {
           children: [
             Text(
               'Price',
-              style: GoogleFonts.poppins(
-                fontSize: 14,
-                color: Colors.grey.shade600,
-              ),
+              style: TextStyle(fontSize: 14, color: Colors.grey.shade600),
             ),
             const SizedBox(height: 4),
             if (isFree)
               Text(
                 'Free',
-                style: GoogleFonts.poppins(
+                style: TextStyle(
                   fontSize: 24,
                   fontWeight: FontWeight.bold,
                   color: const Color(0xFF4CAF50), // Green for Free
@@ -269,7 +266,7 @@ class CustomProductDetailsContainer extends StatelessWidget {
                 children: [
                   Text(
                     'EGP ${product.discountedPrice.toStringAsFixed(2)}',
-                    style: GoogleFonts.poppins(
+                    style: TextStyle(
                       fontSize: 24,
                       fontWeight: FontWeight.bold,
                       color: const Color(0xFF3E2723),
@@ -278,7 +275,7 @@ class CustomProductDetailsContainer extends StatelessWidget {
                   const SizedBox(width: 8),
                   Text(
                     'EGP ${product.price.toStringAsFixed(2)}',
-                    style: GoogleFonts.poppins(
+                    style: TextStyle(
                       decoration: TextDecoration.lineThrough,
                       color: Colors.grey.shade500,
                       fontSize: 16,
@@ -290,7 +287,7 @@ class CustomProductDetailsContainer extends StatelessWidget {
             else
               Text(
                 'EGP ${product.price.toStringAsFixed(2)}',
-                style: GoogleFonts.poppins(
+                style: TextStyle(
                   fontSize: 24,
                   fontWeight: FontWeight.bold,
                   color: const Color(0xFF3E2723),

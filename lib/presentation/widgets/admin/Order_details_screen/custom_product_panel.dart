@@ -38,14 +38,14 @@ class CustomProductPanel extends StatelessWidget {
           children: [
             Text(
               'Total Price',
-              style: GoogleFonts.poppins(
+              style: TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.bold,
               ),
             ),
             Text(
               'EGP ${order.totalPrice!.toStringAsFixed(2)}',
-              style: GoogleFonts.poppins(
+              style: TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.bold,
                 color: Colors.green.shade800,

@@ -25,7 +25,7 @@ class CustomSliverAppBar extends StatelessWidget {
         titlePadding: const EdgeInsetsDirectional.only(start: 16, bottom: 16),
         title: Text(
           'Order #$orderId',
-          style: GoogleFonts.poppins(
+          style: TextStyle(
             fontWeight: FontWeight.w600,
             color: Colors.white,
           ),
@@ -56,7 +56,7 @@ class CustomSliverAppBar extends StatelessWidget {
                 ),
                 child: Text(
                   currentStatus.toUpperCase(),
-                  style: GoogleFonts.poppins(
+                  style: TextStyle(
                     color: Colors.white,
                     fontWeight: FontWeight.bold,
                     fontSize: 12,

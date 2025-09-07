@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
+import 'package:mix_cafe_app/constants/app_colors.dart';
 
 class CustomEmptyCart extends StatelessWidget {
   const CustomEmptyCart({super.key});
@@ -21,14 +22,14 @@ class CustomEmptyCart extends StatelessWidget {
             style: TextStyle(
               fontSize: 24,
               fontWeight: FontWeight.bold,
-              color: Color.fromARGB(255, 165, 101, 56),
+              color: AppColors.kPrimary,
             ),
           ),
           const SizedBox(height: 8),
           const Text(
             'Fill It With Your Favorite Items!',
             textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 16, color: Colors.grey),
+            style: TextStyle(fontSize: 16, color: AppColors.grey),
           ),
         ],
       ),

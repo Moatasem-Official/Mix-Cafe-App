@@ -25,7 +25,7 @@ class CustomButtonsRow extends StatelessWidget {
             ),
             label: Text(
               'Delete', // Shorter label
-              style: GoogleFonts.poppins(
+              style: TextStyle(
                 fontWeight: FontWeight.w600,
                 color: Color.fromARGB(255, 165, 101, 56),
               ),
@@ -52,7 +52,7 @@ class CustomButtonsRow extends StatelessWidget {
             icon: const Icon(IconlyBold.tick_square, size: 20),
             label: Text(
               'Confirm & Update', // Shorter label
-              style: GoogleFonts.poppins(fontWeight: FontWeight.w600),
+              style: TextStyle(fontWeight: FontWeight.w600),
             ),
             onPressed: onConfirm,
             style: ElevatedButton.styleFrom(

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:mix_cafe_app/constants/app_colors.dart';
 import '../../../data/model/offer_model.dart';
 import '../../widgets/admin/Offers_Screen/offer_card/helper_functions.dart';
 import '../../widgets/customer/customer_offers_screen/custom_offer_status_badge.dart';
@@ -10,7 +11,6 @@ class CustomerOfferDetailsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final mainColor = const Color(0xFFA56538);
     final startDate = DateFormat(
       'yyyy/MM/dd – hh:mm a',
     ).format(offer.startDate);
@@ -21,11 +21,11 @@ class CustomerOfferDetailsScreen extends StatelessWidget {
       appBar: AppBar(
         title: const Text(
           'Offer Details',
-          style: TextStyle(color: Colors.white),
+          style: TextStyle(color: AppColors.kPrimary),
         ),
         centerTitle: true,
-        backgroundColor: mainColor,
-        iconTheme: const IconThemeData(color: Colors.white),
+        backgroundColor: AppColors.white,
+        iconTheme: const IconThemeData(color: AppColors.kPrimary),
       ),
       body: ListView(
         children: [
@@ -46,7 +46,7 @@ class CustomerOfferDetailsScreen extends StatelessWidget {
                   ? child
                   : const Center(
                       child: CircularProgressIndicator(
-                        color: Color.fromARGB(255, 165, 101, 56),
+                        color: AppColors.kPrimary,
                       ),
                     ),
             ),
@@ -67,7 +67,7 @@ class CustomerOfferDetailsScreen extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 24,
                     fontWeight: FontWeight.bold,
-                    color: mainColor,
+                    color: AppColors.kPrimary,
                   ),
                 ),
                 const SizedBox(height: 12),
@@ -78,7 +78,7 @@ class CustomerOfferDetailsScreen extends StatelessWidget {
                   style: const TextStyle(
                     fontSize: 16,
                     height: 1.5,
-                    color: Colors.black87,
+                    color: AppColors.black87,
                   ),
                 ),
                 const SizedBox(height: 20),
@@ -90,7 +90,7 @@ class CustomerOfferDetailsScreen extends StatelessWidget {
                     vertical: 8,
                   ),
                   decoration: BoxDecoration(
-                    color: Colors.grey.shade100,
+                    color: AppColors.grey100,
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Row(
@@ -98,13 +98,13 @@ class CustomerOfferDetailsScreen extends StatelessWidget {
                       Container(
                         padding: const EdgeInsetsDirectional.all(6),
                         decoration: BoxDecoration(
-                          color: Colors.grey.shade300,
+                          color: AppColors.grey300,
                           shape: BoxShape.circle,
                         ),
                         child: const Icon(
                           Icons.calendar_today,
                           size: 18,
-                          color: Colors.black87,
+                          color: AppColors.black87,
                         ),
                       ),
                       const SizedBox(width: 10),
@@ -114,34 +114,33 @@ class CustomerOfferDetailsScreen extends StatelessWidget {
                             style: const TextStyle(
                               fontSize: 15,
                               height: 1.4,
-                              fontFamily: 'Arial',
                             ),
                             children: [
                               const TextSpan(
                                 text: 'From: ',
                                 style: TextStyle(
-                                  color: Colors.grey,
+                                  color: AppColors.grey,
                                   fontWeight: FontWeight.w500,
                                 ),
                               ),
                               TextSpan(
                                 text: '$startDate\n',
                                 style: const TextStyle(
-                                  color: Colors.black87,
+                                  color: AppColors.black87,
                                   fontWeight: FontWeight.bold,
                                 ),
                               ),
                               const TextSpan(
                                 text: 'To: ',
                                 style: TextStyle(
-                                  color: Colors.grey,
+                                  color: AppColors.grey,
                                   fontWeight: FontWeight.w500,
                                 ),
                               ),
                               TextSpan(
                                 text: endDate,
                                 style: const TextStyle(
-                                  color: Colors.black87,
+                                  color: AppColors.black87,
                                   fontWeight: FontWeight.bold,
                                 ),
                               ),
@@ -159,7 +158,7 @@ class CustomerOfferDetailsScreen extends StatelessWidget {
                   width: double.infinity,
                   child: ElevatedButton.icon(
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: mainColor,
+                      backgroundColor: AppColors.kPrimary,
                       padding: const EdgeInsetsDirectional.symmetric(
                         vertical: 16,
                       ),
@@ -178,13 +177,13 @@ class CustomerOfferDetailsScreen extends StatelessWidget {
                               ),
                             );
                           },
-                    icon: const Icon(Icons.local_offer, color: Colors.white),
+                    icon: const Icon(Icons.local_offer, color: AppColors.white),
                     label: const Text(
                       'Request Offer',
                       style: TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.bold,
-                        color: Colors.white,
+                        color: AppColors.white,
                       ),
                     ),
                   ),

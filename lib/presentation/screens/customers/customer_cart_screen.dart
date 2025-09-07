@@ -2,6 +2,7 @@ import 'package:awesome_snackbar_content/awesome_snackbar_content.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:mix_cafe_app/constants/app_colors.dart';
 import 'package:mix_cafe_app/presentation/widgets/customer/customer_cart_screen/custom_empty_cart.dart';
 import '../../../bussines_logic/cubits/customer/cart_screen/cubit/cart_screen_cubit.dart';
 import '../../../data/helpers/custom_snack_bar.dart';
@@ -41,20 +42,20 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
       children: [
         Scaffold(
           appBar: AppBar(
-            backgroundColor: Colors.white, // لون بيج فاتح
+            backgroundColor: AppColors.white,
             automaticallyImplyLeading: false,
             elevation: 0,
             title: const Text(
               'Your Cart',
               style: TextStyle(
-                color: Color.fromARGB(255, 165, 101, 56),
+                color: AppColors.kPrimary,
                 fontWeight: FontWeight.bold,
               ),
             ),
             centerTitle: true,
-            surfaceTintColor: Colors.transparent,
+            surfaceTintColor: AppColors.transparent,
           ),
-          backgroundColor: Colors.white, // لون بيج فاتح
+          backgroundColor: AppColors.white, // لون بيج فاتح
           body: BlocConsumer<CartScreenCubit, CartScreenState>(
             listener: (context, state) {
               if (state is CartScreenError) {
@@ -156,7 +157,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                         child: state is CartScreenLoading
                             ? const Center(
                                 child: CircularProgressIndicator(
-                                  color: Color.fromARGB(255, 165, 101, 56),
+                                  color: AppColors.kPrimary,
                                 ),
                               )
                             : state is CartScreenSuccess

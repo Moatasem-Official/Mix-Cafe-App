@@ -72,7 +72,7 @@ class CustomCollapsedContent extends StatelessWidget {
           children: [
             Text(
               customerName,
-              style: GoogleFonts.poppins(
+              style: TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.bold,
                 color: Colors.white,
@@ -92,7 +92,7 @@ class CustomCollapsedContent extends StatelessWidget {
                 const SizedBox(width: 6),
                 Text(
                   status,
-                  style: GoogleFonts.poppins(
+                  style: TextStyle(
                     color: Colors.white.withOpacity(0.8),
                     fontSize: 13,
                   ),

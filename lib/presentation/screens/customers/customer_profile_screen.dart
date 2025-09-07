@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mix_cafe_app/bussines_logic/cubits/customer/profile_screen/cubit/profile_cubit.dart';
 import 'package:awesome_snackbar_content/awesome_snackbar_content.dart';
+import 'package:mix_cafe_app/constants/app_colors.dart';
 import 'package:mix_cafe_app/data/helpers/custom_snack_bar.dart';
 import 'package:mix_cafe_app/data/helpers/when_loading_widget.dart';
 import '../../../data/helpers/image_helper.dart';
@@ -104,19 +105,19 @@ class _CustomerProfileScreenState extends State<CustomerProfileScreen> {
           },
           child: Scaffold(
             appBar: AppBar(
-              backgroundColor: Colors.white,
+              backgroundColor: Theme.of(context).scaffoldBackgroundColor,
               automaticallyImplyLeading: false,
               title: Text(
                 'Profile',
                 style: TextStyle(
-                  color: const Color.fromARGB(255, 165, 101, 56),
+                  color: Theme.of(context).primaryColor,
                   fontWeight: FontWeight.bold,
                 ),
               ),
               centerTitle: true,
-              surfaceTintColor: Colors.white,
+              surfaceTintColor: AppColors.transparent,
             ),
-            backgroundColor: Colors.white,
+            backgroundColor: Theme.of(context).scaffoldBackgroundColor,
             body: SingleChildScrollView(
               child: SizedBox(
                 width: double.infinity,
@@ -147,7 +148,7 @@ class _CustomerProfileScreenState extends State<CustomerProfileScreen> {
                     Padding(
                       padding: const EdgeInsetsDirectional.only(
                         start: 16,
-                        end: 8,
+                        end: 16,
                       ),
                       child: CustomScreenCenterSection(
                         address: address == '' ? 'No address Exists' : address,
@@ -192,6 +193,7 @@ class _CustomerProfileScreenState extends State<CustomerProfileScreen> {
                         },
                       ),
                     ),
+                    const SizedBox(height: 8),
                     Padding(
                       padding: const EdgeInsetsDirectional.only(
                         start: 16,
@@ -209,7 +211,7 @@ class _CustomerProfileScreenState extends State<CustomerProfileScreen> {
                         width: double.infinity,
                         height: 80,
                         decoration: BoxDecoration(
-                          color: Colors.white,
+                          color: Theme.of(context).cardColor,
                           borderRadius: BorderRadius.all(Radius.circular(10)),
                         ),
                         child: InkWell(
@@ -245,15 +247,11 @@ class _CustomerProfileScreenState extends State<CustomerProfileScreen> {
                               end: 16,
                             ),
                             child: CustomAccountSupportRowItem(
-                              title: 'Logout',
-                              backgroundColor: const Color.fromARGB(
-                                255,
-                                225,
-                                225,
-                                225,
-                              ),
-                              iconColor: const Color.fromARGB(255, 238, 47, 47),
-                              textColor: const Color.fromARGB(255, 190, 69, 69),
+                              title: 'LOG OUT',
+                              backgroundColor:
+                                  AppColors.profileRowItemContainerColor,
+                              iconColor: AppColors.profileItemIconBackground,
+                              textColor: AppColors.profileItemIconBackground,
                               icon: Icons.logout_rounded,
                             ),
                           ),
@@ -263,7 +261,7 @@ class _CustomerProfileScreenState extends State<CustomerProfileScreen> {
                     const SizedBox(height: 30),
                     Text(
                       'Version 1.0.0',
-                      style: TextStyle(color: Colors.grey, fontSize: 14),
+                      style: TextStyle(color: AppColors.grey, fontSize: 14),
                     ),
                     const SizedBox(height: 20),
                   ],

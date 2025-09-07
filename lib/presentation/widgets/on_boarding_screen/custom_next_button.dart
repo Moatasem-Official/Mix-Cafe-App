@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../../constants/app_constants.dart';
+import 'package:mix_cafe_app/constants/app_colors.dart';
 
 class CustomNextButton extends StatelessWidget {
   const CustomNextButton({super.key, required this.pageController});
@@ -16,7 +16,7 @@ class CustomNextButton extends StatelessWidget {
         );
       },
       style: ElevatedButton.styleFrom(
-        foregroundColor: AppConstants.kCoffeeLight,
+        foregroundColor: AppColors.kCoffeeLight,
         backgroundColor: Color.fromARGB(255, 165, 101, 56),
         minimumSize: const Size(double.infinity, 50),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),

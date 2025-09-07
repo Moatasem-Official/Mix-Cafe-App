@@ -23,7 +23,7 @@ class CustomCategoryDropDown extends StatelessWidget {
           onCategoryChanged(value);
         }
       },
-      style: GoogleFonts.poppins(color: const Color(0xFF4E342E)),
+      style: TextStyle(color: const Color(0xFF4E342E)),
       decoration: InputDecoration(
         labelText: 'Category',
         prefixIcon: const Icon(IconlyLight.category, color: Color(0xFFC58B3E)),

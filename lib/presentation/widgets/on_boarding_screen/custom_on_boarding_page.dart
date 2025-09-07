@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:mix_cafe_app/constants/app_colors.dart';
 import '../../../constants/app_constants.dart';
 
 class CustomOnBoardingPage extends StatelessWidget {
@@ -61,7 +62,7 @@ class CustomOnBoardingPage extends StatelessWidget {
                 textAlign: TextAlign.center,
                 style: const TextStyle(
                   fontSize: 16,
-                  color: AppConstants.kCoffeeDark,
+                  color: AppColors.kCoffeeDark,
                 ),
               ),
             ],

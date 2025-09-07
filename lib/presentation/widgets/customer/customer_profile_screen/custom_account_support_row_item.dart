@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mix_cafe_app/constants/app_colors.dart';
 
 class CustomAccountSupportRowItem extends StatelessWidget {
   const CustomAccountSupportRowItem({
@@ -43,7 +44,7 @@ class CustomAccountSupportRowItem extends StatelessWidget {
           ],
         ),
         const Spacer(),
-        Icon(Icons.arrow_forward_ios_rounded, color: Colors.grey),
+        Icon(Icons.arrow_forward_ios_rounded, color: AppColors.grey),
       ],
     );
   }

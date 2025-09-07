@@ -16,14 +16,14 @@ class CustomRowInfo extends StatelessWidget {
         children: [
           Text(
             label,
-            style: GoogleFonts.poppins(
+            style: TextStyle(
               color: Colors.grey.shade600,
               fontSize: 14,
             ),
           ),
           Text(
             value,
-            style: GoogleFonts.poppins(
+            style: TextStyle(
               color: Colors.black87,
               fontWeight: FontWeight.w500,
               fontSize: 14,

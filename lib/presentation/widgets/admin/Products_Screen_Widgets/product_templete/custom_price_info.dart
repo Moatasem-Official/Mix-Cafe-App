@@ -21,7 +21,7 @@ class CustomPriceInfo extends StatelessWidget {
         if (isHasDiscount) ...[
           Text(
             'EGP ${productPrice.toStringAsFixed(2)}',
-            style: GoogleFonts.poppins(
+            style: TextStyle(
               decoration: TextDecoration.lineThrough,
               color: Colors.red.shade400,
               fontSize: 13,
@@ -31,7 +31,7 @@ class CustomPriceInfo extends StatelessWidget {
         ],
         Text(
           finalPrice <= 0 ? 'Free' : 'EGP ${finalPrice.toStringAsFixed(2)}',
-          style: GoogleFonts.poppins(
+          style: TextStyle(
             fontSize: 18,
             fontWeight: FontWeight.bold,
             color: finalPrice <= 0

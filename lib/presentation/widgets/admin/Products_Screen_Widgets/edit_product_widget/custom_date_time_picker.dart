@@ -38,10 +38,7 @@ class CustomDateTimePicker extends StatelessWidget {
                 children: [
                   Text(
                     label,
-                    style: GoogleFonts.poppins(
-                      color: Colors.grey.shade600,
-                      fontSize: 12,
-                    ),
+                    style: TextStyle(color: Colors.grey.shade600, fontSize: 12),
                   ),
                   const SizedBox(height: 2),
                   Text(
@@ -49,7 +46,7 @@ class CustomDateTimePicker extends StatelessWidget {
                         // تنسيق التاريخ والوقت بشكل جميل
                         ? DateFormat('dd MMM, yyyy  hh:mm a').format(date!)
                         : 'Select Date & Time',
-                    style: GoogleFonts.poppins(
+                    style: TextStyle(
                       color: const Color(0xFF4E342E),
                       fontWeight: FontWeight.w600,
                     ),

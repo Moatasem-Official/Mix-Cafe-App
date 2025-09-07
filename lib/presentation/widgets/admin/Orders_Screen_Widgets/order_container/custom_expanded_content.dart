@@ -39,7 +39,7 @@ class CustomExpandedContent extends StatelessWidget {
                     children: [
                       Text(
                         'ORDER ID',
-                        style: GoogleFonts.poppins(
+                        style: TextStyle(
                           color: Colors.white54,
                           fontSize: 10,
                           letterSpacing: 1,
@@ -47,7 +47,7 @@ class CustomExpandedContent extends StatelessWidget {
                       ),
                       Text(
                         '#$orderId',
-                        style: GoogleFonts.poppins(
+                        style: TextStyle(
                           color: Colors.white,
                           fontWeight: FontWeight.w500,
                         ),
@@ -59,7 +59,7 @@ class CustomExpandedContent extends StatelessWidget {
                     children: [
                       Text(
                         'TIME',
-                        style: GoogleFonts.poppins(
+                        style: TextStyle(
                           color: Colors.white54,
                           fontSize: 10,
                           letterSpacing: 1,
@@ -67,7 +67,7 @@ class CustomExpandedContent extends StatelessWidget {
                       ),
                       Text(
                         '$date - $time',
-                        style: GoogleFonts.poppins(
+                        style: TextStyle(
                           color: Colors.white,
                           fontWeight: FontWeight.w500,
                         ),
@@ -83,7 +83,7 @@ class CustomExpandedContent extends StatelessWidget {
                   onPressed: onPressed,
                   icon: Text(
                     'View Details',
-                    style: GoogleFonts.poppins(color: const Color(0xFFFFD700)),
+                    style: TextStyle(color: const Color(0xFFFFD700)),
                   ),
                   label: const Icon(
                     IconlyLight.arrow_right_2,

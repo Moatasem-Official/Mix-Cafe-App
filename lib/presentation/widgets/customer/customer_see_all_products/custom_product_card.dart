@@ -114,7 +114,7 @@ class ProductCard extends StatelessWidget {
             ),
             child: Text(
               '${discountPercentage.toInt()}%',
-              style: GoogleFonts.poppins(
+              style: TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.bold,
                 color: Colors.white,
@@ -144,7 +144,7 @@ class ProductCard extends StatelessWidget {
                   name,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: GoogleFonts.poppins(
+                  style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w600,
                     color: const Color(0xFF4E342E),
@@ -161,7 +161,7 @@ class ProductCard extends StatelessWidget {
                     const SizedBox(width: 4),
                     Text(
                       isAvailable ? 'In Stock' : 'Out of Stock',
-                      style: GoogleFonts.poppins(
+                      style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w500,
                         color: isAvailable ? Colors.teal : Colors.redAccent,
@@ -184,7 +184,7 @@ class ProductCard extends StatelessWidget {
                     if (hasDiscount && discountPercentage > 0)
                       Text(
                         'EGP ${price.toStringAsFixed(2)}',
-                        style: GoogleFonts.poppins(
+                        style: TextStyle(
                           decoration: TextDecoration.lineThrough,
                           color: Colors.grey.shade500,
                           fontSize: 12,
@@ -196,7 +196,7 @@ class ProductCard extends StatelessWidget {
                           : discountedPrice == 0 && !hasDiscount
                           ? 'EGP ${price.toStringAsFixed(2)}'
                           : 'EGP ${discountedPrice.toStringAsFixed(2)}',
-                      style: GoogleFonts.poppins(
+                      style: TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.bold,
                         color: const Color(0xFF3E2723),

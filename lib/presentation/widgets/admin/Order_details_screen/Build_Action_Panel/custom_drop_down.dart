@@ -21,13 +21,13 @@ class CustomDropDown extends StatelessWidget {
       items: statusOptions.map((String value) {
         return DropdownMenuItem<String>(
           value: value,
-          child: Text(value, style: GoogleFonts.poppins()),
+          child: Text(value, style: TextStyle()),
         );
       }).toList(),
       onChanged: onChanged,
       decoration: InputDecoration(
         labelText: 'Update Order Status',
-        labelStyle: GoogleFonts.poppins(),
+        labelStyle: TextStyle(),
         prefixIcon: const Icon(IconlyLight.edit),
         border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
       ),

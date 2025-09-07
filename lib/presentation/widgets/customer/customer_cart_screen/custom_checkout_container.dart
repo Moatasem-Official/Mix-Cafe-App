@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:iconly/iconly.dart';
+import 'package:mix_cafe_app/constants/app_colors.dart';
 
 // You will also need the TicketClipper and DashedLinePainter classes.
 // I'm assuming DashedLinePainter is available from previous designs.
@@ -24,14 +25,14 @@ class CustomCheckoutContainer extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: const Color(0xFFFFFDF9), // Warm off-white
+        color: AppColors.cartCheckOutContainerColor, // Warm off-white
         borderRadius: const BorderRadius.only(
           topLeft: Radius.circular(30),
           topRight: Radius.circular(30),
         ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.1),
+            color: AppColors.kBlack.withOpacity(0.1),
             blurRadius: 30,
             offset: const Offset(0, -10),
           ),
@@ -40,9 +41,8 @@ class CustomCheckoutContainer extends StatelessWidget {
       child: ClipPath(
         clipper: TicketClipper(),
         child: Container(
-          color: const Color(
-            0xFFF9F5EF,
-          ), // A slightly darker beige for the ticket
+          color: AppColors
+              .cartClipPathColor, // A slightly darker beige for the ticket
           padding: const EdgeInsetsDirectional.symmetric(
             horizontal: 24,
             vertical: 12,
@@ -57,17 +57,17 @@ class CustomCheckoutContainer extends StatelessWidget {
                         height: 5,
                         margin: const EdgeInsetsDirectional.only(bottom: 20),
                         decoration: BoxDecoration(
-                          color: Colors.grey.shade300,
+                          color: AppColors.grey300,
                           borderRadius: BorderRadius.circular(12),
                         ),
                       ),
 
                       Text(
                         'Order Summary',
-                        style: GoogleFonts.poppins(
+                        style: TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.w600,
-                          color: const Color(0xFF4E342E),
+                          color: AppColors.cartCheckOutContainerTitleColor,
                         ),
                       ),
                       const SizedBox(height: 20),
@@ -86,8 +86,8 @@ class CustomCheckoutContainer extends StatelessWidget {
                       const SizedBox(height: 20),
 
                       // Dashed Separator
-                      const Divider(
-                        color: Color(0xFFD7CCC8),
+                      Divider(
+                        color: AppColors.cartCheckOutContainerDividerColor,
                         height: 1,
                         indent: 5,
                         endIndent: 5,
@@ -102,7 +102,7 @@ class CustomCheckoutContainer extends StatelessWidget {
                           vertical: 12,
                         ),
                         decoration: BoxDecoration(
-                          color: const Color(0xFFFFFDF9),
+                          color: AppColors.cartCheckOutContainerPriceColor,
                           borderRadius: BorderRadius.circular(16),
                         ),
                         child: _buildPriceRow(
@@ -122,21 +122,22 @@ class CustomCheckoutContainer extends StatelessWidget {
                           icon: const Icon(IconlyBold.shield_done, size: 22),
                           label: Text(
                             'Proceed To Delivery Request',
-                            style: GoogleFonts.poppins(
+                            style: TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.bold,
                             ),
                           ),
                           style: ElevatedButton.styleFrom(
-                            foregroundColor: Colors.white,
-                            backgroundColor: const Color(0xFF4E342E),
+                            foregroundColor: AppColors.white,
+                            backgroundColor:
+                                AppColors.cartCheckOutContainerTitleColor,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(16),
                             ),
                             elevation: 5,
-                            shadowColor: const Color(
-                              0xFF4E342E,
-                            ).withOpacity(0.4),
+                            shadowColor: AppColors
+                                .cartCheckOutContainerTitleColor
+                                .withOpacity(0.4),
                           ),
                           onPressed: onCheckout,
                         ),
@@ -158,20 +159,28 @@ class CustomCheckoutContainer extends StatelessWidget {
     IconData? icon,
     bool isTotal = false,
   }) {
-    final textStyle = GoogleFonts.poppins(
+    final textStyle = TextStyle(
       fontSize: isTotal ? 18 : 15,
       fontWeight: isTotal ? FontWeight.bold : FontWeight.w500,
-      color: isTotal ? const Color(0xFF3E2723) : const Color(0xFF5D4C41),
+      color: isTotal
+          ? AppColors.cartCheckOutContainerTotalTextPriceColor
+          : AppColors.cartCheckOutContainerNotTotalTextPriceColor,
     );
     final valueStyle = textStyle.copyWith(
-      color: isTotal ? const Color(0xFF4CAF50) : const Color(0xFF3E2723),
+      color: isTotal
+          ? AppColors.cartCheckOutContainerTotalValuePriceColor
+          : AppColors.cartCheckOutContainerNotTotalValuePriceColor,
       fontWeight: isTotal ? FontWeight.bold : FontWeight.w600,
     );
 
     return Row(
       children: [
         if (icon != null) ...[
-          Icon(icon, size: 20, color: const Color(0xFF8D6E63)),
+          Icon(
+            icon,
+            size: 20,
+            color: AppColors.cartCheckOutContainerIconPriceColor,
+          ),
           const SizedBox(width: 12),
         ],
         Text(title, style: textStyle),

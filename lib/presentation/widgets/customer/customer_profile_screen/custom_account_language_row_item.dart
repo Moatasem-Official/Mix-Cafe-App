@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mix_cafe_app/constants/app_colors.dart';
 
 class CustomAccountLanguageRowItem extends StatelessWidget {
   const CustomAccountLanguageRowItem({
@@ -26,19 +27,19 @@ class CustomAccountLanguageRowItem extends StatelessWidget {
               width: 50,
               height: 50,
               decoration: BoxDecoration(
-                color: const Color.fromARGB(255, 225, 225, 225),
+                color: AppColors.profileRowItemContainerColor,
                 borderRadius: BorderRadius.all(Radius.circular(10)),
               ),
               child: Icon(
                 Icons.translate_rounded,
-                color: const Color.fromARGB(255, 216, 165, 52),
+                color: AppColors.profileRowItemColor,
               ),
             ),
             const SizedBox(width: 16),
             Text(
               title,
               style: TextStyle(
-                color: Colors.black,
+                color: AppColors.kBlack,
                 fontSize: 18,
                 fontWeight: FontWeight.bold,
               ),
@@ -51,19 +52,19 @@ class CustomAccountLanguageRowItem extends StatelessWidget {
             GestureDetector(
               onTap: onEnglishTap,
               child: Container(
-                padding: const EdgeInsetsDirectional.all(8),
+                padding: const EdgeInsetsDirectional.all(4),
                 decoration: BoxDecoration(
                   color: selectedLanguage == 'en'
-                      ? const Color(0xFFC58B3E)
-                      : Colors.white,
+                      ? AppColors.brownGold
+                      : AppColors.white,
                   borderRadius: BorderRadius.all(Radius.circular(10)),
                 ),
                 child: Text(
                   'English',
                   style: TextStyle(
                     color: selectedLanguage == 'en'
-                        ? Colors.white
-                        : Colors.grey,
+                        ? AppColors.white
+                        : AppColors.grey,
                     fontSize: 16,
                   ),
                 ),
@@ -73,19 +74,19 @@ class CustomAccountLanguageRowItem extends StatelessWidget {
             GestureDetector(
               onTap: onArabicTap,
               child: Container(
-                padding: const EdgeInsetsDirectional.all(8),
+                padding: const EdgeInsetsDirectional.all(4),
                 decoration: BoxDecoration(
                   color: selectedLanguage == 'ar'
-                      ? const Color(0xFFC58B3E)
-                      : Colors.white,
+                      ? AppColors.brownGold
+                      : AppColors.white,
                   borderRadius: BorderRadius.all(Radius.circular(10)),
                 ),
                 child: Text(
                   'العربية',
                   style: TextStyle(
                     color: selectedLanguage == 'ar'
-                        ? Colors.white
-                        : Colors.grey,
+                        ? AppColors.white
+                        : AppColors.grey,
                     fontSize: 16,
                   ),
                 ),

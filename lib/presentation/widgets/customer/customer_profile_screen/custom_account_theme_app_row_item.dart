@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mix_cafe_app/constants/app_colors.dart';
 
 class CustomAccountThemeAppRowItem extends StatelessWidget {
   const CustomAccountThemeAppRowItem({
@@ -22,7 +23,7 @@ class CustomAccountThemeAppRowItem extends StatelessWidget {
               width: 50,
               height: 50,
               decoration: BoxDecoration(
-                color: const Color.fromARGB(255, 225, 225, 225),
+                color: AppColors.profileRowItemContainerColor,
                 borderRadius: BorderRadius.all(Radius.circular(10)),
               ),
               child: Icon(
@@ -31,7 +32,7 @@ class CustomAccountThemeAppRowItem extends StatelessWidget {
                     : index == 1
                     ? Icons.light_mode_rounded
                     : Icons.brightness_6_rounded,
-                color: const Color.fromARGB(255, 216, 165, 52),
+                color: AppColors.profileRowItemColor,
               ),
             ),
             const SizedBox(width: 16),
@@ -42,7 +43,7 @@ class CustomAccountThemeAppRowItem extends StatelessWidget {
                 Text(
                   title,
                   style: TextStyle(
-                    color: Colors.black,
+                    color: AppColors.kBlack,
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
                   ),
@@ -55,7 +56,7 @@ class CustomAccountThemeAppRowItem extends StatelessWidget {
                       : 'No Theme',
                   maxLines: 1,
                   style: TextStyle(
-                    color: Colors.grey,
+                    color: AppColors.grey,
                     fontSize: 16,
                     overflow: TextOverflow.ellipsis,
                   ),
@@ -65,7 +66,7 @@ class CustomAccountThemeAppRowItem extends StatelessWidget {
           ],
         ),
         const Spacer(),
-        const Icon(Icons.arrow_forward_ios_rounded, color: Colors.grey),
+        const Icon(Icons.arrow_forward_ios_rounded, color: AppColors.grey),
       ],
     );
   }

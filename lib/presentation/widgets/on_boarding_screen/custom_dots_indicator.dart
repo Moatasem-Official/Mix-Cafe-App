@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mix_cafe_app/constants/app_colors.dart';
 import '../../../constants/app_constants.dart';
 
 class CustomDotsIndicator extends StatelessWidget {
@@ -20,7 +21,7 @@ class CustomDotsIndicator extends StatelessWidget {
           decoration: BoxDecoration(
             color: currentPage == index
                 ? Color.fromARGB(255, 165, 101, 56)
-                : AppConstants.kAccentBrown.withOpacity(0.5),
+                : AppColors.kAccentBrown.withOpacity(0.5),
             borderRadius: BorderRadius.circular(4),
           ),
         ),

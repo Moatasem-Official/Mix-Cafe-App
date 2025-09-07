@@ -98,7 +98,7 @@ class _CustomerOrdersScreenState extends State<CustomerOrdersScreen> {
             }
           },
           child: Scaffold(
-            backgroundColor: const Color.fromARGB(255, 255, 253, 251),
+            backgroundColor: Theme.of(context).scaffoldBackgroundColor,
             body: CustomScrollView(
               slivers: [
                 CustomerOrdersSliverAppBar(

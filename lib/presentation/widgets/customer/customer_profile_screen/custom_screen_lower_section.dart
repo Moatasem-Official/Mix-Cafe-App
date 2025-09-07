@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mix_cafe_app/constants/app_colors.dart';
 import 'custom_account_support_row_item.dart';
 
 class CustomScreenLowerSection extends StatelessWidget {
@@ -14,7 +15,7 @@ class CustomScreenLowerSection extends StatelessWidget {
             child: Text(
               'Support',
               style: TextStyle(
-                color: Colors.black,
+                color: Theme.of(context).textTheme.bodyLarge!.color,
                 fontSize: 18,
                 fontWeight: FontWeight.bold,
               ),
@@ -24,7 +25,7 @@ class CustomScreenLowerSection extends StatelessWidget {
           Container(
             width: double.infinity,
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: Theme.of(context).cardColor,
               borderRadius: BorderRadius.all(Radius.circular(10)),
             ),
             child: Column(
@@ -40,18 +41,15 @@ class CustomScreenLowerSection extends StatelessWidget {
                     ),
                     child: CustomAccountSupportRowItem(
                       title: 'About Mix Cafe',
-                      backgroundColor: const Color.fromARGB(255, 225, 225, 225),
-                      iconColor: const Color.fromARGB(255, 216, 165, 52),
-                      textColor: Colors.black,
+                      backgroundColor: AppColors.profileRowItemContainerColor,
+                      iconColor: AppColors.brownGold,
+                      textColor: AppColors.kBlack,
                       icon: Icons.info_outline_rounded,
                     ),
                   ),
                 ),
                 const SizedBox(height: 16),
-                const Divider(
-                  color: Color.fromARGB(255, 227, 227, 227),
-                  height: .5,
-                ),
+                Divider(color: AppColors.profileDividerColor, height: .5),
                 const SizedBox(height: 16),
                 GestureDetector(
                   onTap: () =>
@@ -63,9 +61,9 @@ class CustomScreenLowerSection extends StatelessWidget {
                     ),
                     child: CustomAccountSupportRowItem(
                       title: 'Contact Support',
-                      backgroundColor: const Color.fromARGB(255, 225, 225, 225),
-                      iconColor: const Color.fromARGB(255, 216, 165, 52),
-                      textColor: Colors.black,
+                      backgroundColor: AppColors.profileRowItemContainerColor,
+                      iconColor: AppColors.brownGold,
+                      textColor: AppColors.kBlack,
                       icon: Icons.support_agent_rounded,
                     ),
                   ),

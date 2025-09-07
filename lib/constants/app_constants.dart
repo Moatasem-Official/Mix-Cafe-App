@@ -39,11 +39,5 @@ class AppConstants {
           'For our business partners: our admin dashboard provides instant insights and comprehensive reports to manage your business efficiently.',
     },
   ];
-
-  static const Color kCoffeeLight = Color(0xFFEADBC8);
-  static const Color kCoffeeDark = Color(0xFF4B3621);
-  static const Color kAccentBrown = Color(0xFF6F4E37);
-  static const Color kAccentOrange = Color(0xFFC38154);
-
   static const double kDeliveryFee = 0.1;
 }

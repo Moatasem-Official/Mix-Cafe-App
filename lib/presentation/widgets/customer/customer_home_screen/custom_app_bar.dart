@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:mix_cafe_app/constants/app_colors.dart';
 import '../../../../bussines_logic/cubits/customer/Offers_Screen/cubit/customer_offers_screen_cubit.dart';
 import '../../../../data/model/offer_model.dart';
 import '../customer_offers_screen/custom_offer_status_badge.dart';
@@ -43,7 +44,7 @@ class CustomAppBar extends StatelessWidget {
                 height: 200,
                 child: const Center(
                   child: CircularProgressIndicator(
-                    color: Color.fromARGB(255, 165, 101, 56),
+                    color: AppColors.kPrimary,
                   ),
                 ),
               );
@@ -95,7 +96,7 @@ class CustomAppBar extends StatelessWidget {
                           child: Text(
                             offers[index].title,
                             style: const TextStyle(
-                              color: Colors.white,
+                              color: AppColors.white,
                               fontSize: 20,
                               fontWeight: FontWeight.bold,
                             ),
@@ -107,8 +108,8 @@ class CustomAppBar extends StatelessWidget {
                           child: Container(
                             decoration: BoxDecoration(
                               color: status.name != 'Expired'
-                                  ? const Color(0xFFC58B3E)
-                                  : const Color(0xFFC58B3E).withAlpha(100),
+                                  ? AppColors.brownGold
+                                  : AppColors.brownGold.withAlpha(100),
                               borderRadius: BorderRadius.circular(10),
                             ),
                             child: MaterialButton(
@@ -124,7 +125,7 @@ class CustomAppBar extends StatelessWidget {
                               child: const Text(
                                 'Order Now',
                                 style: TextStyle(
-                                  color: Colors.white,
+                                  color: AppColors.white,
                                   fontWeight: FontWeight.bold,
                                 ),
                               ),
@@ -163,11 +164,11 @@ class CustomAppBar extends StatelessWidget {
           child: Container(
             height: 50,
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: AppColors.white,
               borderRadius: BorderRadius.circular(12),
               boxShadow: [
                 BoxShadow(
-                  color: const Color.fromARGB(255, 165, 101, 56).withAlpha(100),
+                  color: AppColors.kPrimary.withAlpha(100),
                   blurRadius: 6,
                   offset: Offset(0, 2),
                 ),
@@ -182,7 +183,7 @@ class CustomAppBar extends StatelessWidget {
                 border: InputBorder.none,
                 prefixIcon: const Icon(Icons.search, color: Colors.grey),
                 hintText: 'Search For Food, Drinks, Or More...',
-                hintStyle: TextStyle(color: Colors.grey.shade600),
+                hintStyle: TextStyle(color: AppColors.grey600),
               ),
               onChanged: onSearchChanged,
             ),

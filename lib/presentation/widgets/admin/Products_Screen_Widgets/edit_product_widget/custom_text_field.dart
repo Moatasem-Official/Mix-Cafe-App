@@ -25,7 +25,7 @@ class CustomTextField extends StatelessWidget {
       controller: controller,
       maxLines: maxLines,
       keyboardType: keyboardType,
-      style: GoogleFonts.poppins(color: const Color(0xFF4E342E)),
+      style: TextStyle(color: const Color(0xFF4E342E)),
       decoration: InputDecoration(
         labelText: label,
         prefixIcon: Icon(icon, color: const Color(0xFFC58B3E)),

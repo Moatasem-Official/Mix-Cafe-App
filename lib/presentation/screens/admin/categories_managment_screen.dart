@@ -98,11 +98,11 @@ class _CategoriesManagementScreenState extends State<CategoriesManagmentScreen>
                     .start, // <-- 2. أضف هذا السطر لبدء التبويبات من الحافة
                 labelColor: themeColor,
                 unselectedLabelColor: Colors.grey.shade600,
-                labelStyle: GoogleFonts.poppins(
+                labelStyle: TextStyle(
                   fontWeight: FontWeight.bold,
                   fontSize: 14,
                 ),
-                unselectedLabelStyle: GoogleFonts.poppins(
+                unselectedLabelStyle: TextStyle(
                   fontWeight: FontWeight.w500,
                   fontSize: 14,
                 ),

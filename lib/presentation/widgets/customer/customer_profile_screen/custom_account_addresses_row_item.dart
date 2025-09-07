@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mix_cafe_app/constants/app_colors.dart';
 
 class CustomAccountAddressesRowItem extends StatelessWidget {
   const CustomAccountAddressesRowItem({
@@ -22,12 +23,12 @@ class CustomAccountAddressesRowItem extends StatelessWidget {
               width: 50,
               height: 50,
               decoration: BoxDecoration(
-                color: const Color.fromARGB(255, 225, 225, 225),
+                color: AppColors.profileRowItemContainerColor,
                 borderRadius: BorderRadius.all(Radius.circular(10)),
               ),
               child: Icon(
                 Icons.location_on_rounded,
-                color: const Color.fromARGB(255, 216, 165, 52),
+                color: AppColors.profileRowItemColor,
               ),
             ),
             const SizedBox(width: 16),
@@ -38,7 +39,7 @@ class CustomAccountAddressesRowItem extends StatelessWidget {
                 Text(
                   title,
                   style: TextStyle(
-                    color: Colors.black,
+                    color: AppColors.kBlack,
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
                   ),
@@ -47,7 +48,7 @@ class CustomAccountAddressesRowItem extends StatelessWidget {
                   subtitle,
                   maxLines: 1,
                   style: TextStyle(
-                    color: Colors.grey,
+                    color: AppColors.grey,
                     fontSize: 16,
                     overflow: TextOverflow.ellipsis,
                   ),
@@ -57,7 +58,7 @@ class CustomAccountAddressesRowItem extends StatelessWidget {
           ],
         ),
         const Spacer(),
-        const Icon(Icons.arrow_forward_ios_rounded, color: Colors.grey),
+        const Icon(Icons.arrow_forward_ios_rounded, color: AppColors.grey),
       ],
     );
   }

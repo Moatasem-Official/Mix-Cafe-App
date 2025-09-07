@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mix_cafe_app/constants/app_colors.dart';
 
 class CustomFilterRowItem extends StatelessWidget {
   const CustomFilterRowItem({
@@ -29,20 +30,20 @@ class CustomFilterRowItem extends StatelessWidget {
         ),
         decoration: BoxDecoration(
           color: isSelected
-              ? const Color.fromARGB(255, 244, 206, 134)
-              : Colors.white,
+              ? AppColors.kFilterSelectedContainerColor
+              : AppColors.white,
           borderRadius: BorderRadius.circular(12),
         ),
         child: Row(
           children: [
-            Icon(filterIcon, color: Colors.orange, size: 20),
+            Icon(filterIcon, color: AppColors.kFilterIconColor, size: 20),
             const SizedBox(width: 8),
             Text(
               filterName,
               style: TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.w600,
-                color: isSelected ? Colors.white : Colors.black87,
+                color: isSelected ? AppColors.white : Colors.black87,
               ),
             ),
           ],

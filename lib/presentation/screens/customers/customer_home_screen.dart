@@ -1,6 +1,7 @@
 import 'package:awesome_snackbar_content/awesome_snackbar_content.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:mix_cafe_app/constants/app_colors.dart';
 import 'package:mix_cafe_app/data/helpers/when_loading_widget.dart';
 import 'package:mix_cafe_app/presentation/widgets/customer/customer_home_screen/custom_no_products_widget.dart';
 import '../../../bussines_logic/cubits/customer/cart_screen/cubit/cart_screen_cubit.dart';
@@ -68,7 +69,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
           GestureDetector(
             onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
             child: Scaffold(
-              backgroundColor: Colors.white,
+              backgroundColor: AppColors.white,
               appBar: PreferredSize(
                 preferredSize: Size.fromHeight(315),
                 child: CustomAppBar(
@@ -127,7 +128,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                   if (state is HomeScreenLoading) {
                     return const Center(
                       child: CircularProgressIndicator(
-                        color: Color.fromARGB(255, 165, 101, 56),
+                        color: AppColors.kPrimary,
                       ),
                     );
                   } else if (state is HomeScreenError) {

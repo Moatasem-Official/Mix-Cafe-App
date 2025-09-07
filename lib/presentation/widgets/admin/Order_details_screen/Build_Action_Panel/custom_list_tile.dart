@@ -20,7 +20,7 @@ class CustomListTile extends StatelessWidget {
     return ListTile(
       contentPadding: EdgeInsetsDirectional.zero,
       leading: const Icon(IconlyLight.time_circle, color: Color(0xFF8D6E63)),
-      title: Text('Preparation Time', style: GoogleFonts.poppins()),
+      title: Text('Preparation Time', style: TextStyle()),
       trailing: InkWell(
         onTap: onTap,
         child: Container(
@@ -38,7 +38,7 @@ class CustomListTile extends StatelessWidget {
             estimatedDuration != null
                 ? HelperFunctions.formatDuration(estimatedDuration!)
                 : orderPreparationTime,
-            style: GoogleFonts.poppins(
+            style: TextStyle(
               fontWeight: FontWeight.w600,
               color: const Color(0xFF4E342E),
             ),

@@ -21,17 +21,17 @@ class ProductListItem extends StatelessWidget {
         children: [
           Text(
             '$quantity x',
-            style: GoogleFonts.poppins(
+            style: TextStyle(
               fontWeight: FontWeight.bold,
               color: const Color(0xFF4E342E),
             ),
           ),
           const SizedBox(width: 12),
-          Expanded(child: Text(name, style: GoogleFonts.poppins())),
+          Expanded(child: Text(name)),
           const SizedBox(width: 12),
           Text(
             'EGP ${(price * quantity).toStringAsFixed(2)}',
-            style: GoogleFonts.poppins(fontWeight: FontWeight.w500),
+            style: TextStyle(fontWeight: FontWeight.w500),
           ),
         ],
       ),

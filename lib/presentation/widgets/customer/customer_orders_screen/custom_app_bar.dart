@@ -2,6 +2,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:mix_cafe_app/constants/app_colors.dart';
 import 'package:mix_cafe_app/presentation/widgets/customer/customer_cart_screen/custom_checkout_container.dart';
 
 class FilterChipBar extends StatefulWidget {
@@ -26,7 +27,7 @@ class _FilterChipBarState extends State<FilterChipBar> {
         child: FittedBox(
           child: Container(
             height: 50,
-            color: const Color.fromARGB(255, 165, 101, 56), // Rich dark brown
+            color: AppColors.richDarkBrown, // Rich dark brown
             padding: const EdgeInsetsDirectional.symmetric(vertical: 8.0),
             child: Padding(
               padding: const EdgeInsetsDirectional.only(start: 10, end: 10),
@@ -49,12 +50,14 @@ class _FilterChipBarState extends State<FilterChipBar> {
                         vertical: 6,
                       ),
                       decoration: BoxDecoration(
-                        color: isActive ? Colors.white : Colors.transparent,
+                        color: isActive
+                            ? AppColors.white
+                            : AppColors.transparent,
                         borderRadius: BorderRadius.circular(20),
                         boxShadow: isActive
                             ? [
                                 BoxShadow(
-                                  color: Colors.black.withOpacity(0.15),
+                                  color: AppColors.kBlack.withOpacity(0.15),
                                   blurRadius: 10,
                                   offset: const Offset(0, 4),
                                 ),
@@ -63,12 +66,12 @@ class _FilterChipBarState extends State<FilterChipBar> {
                       ),
                       child: Text(
                         _filters[index],
-                        style: GoogleFonts.poppins(
+                        style: TextStyle(
                           fontWeight: FontWeight.w600,
                           fontSize: 14,
                           color: isActive
-                              ? const Color.fromARGB(255, 165, 101, 56)
-                              : Colors.white.withOpacity(0.8),
+                              ? AppColors.kPrimary
+                              : AppColors.white.withOpacity(0.8),
                         ),
                       ),
                     ),
@@ -134,7 +137,7 @@ class CustomerOrdersSliverAppBar extends StatelessWidget {
       title: const Text(
         'Your Orders',
         style: TextStyle(
-          color: Colors.white,
+          color: AppColors.white,
           fontSize: 24,
           fontWeight: FontWeight.bold,
         ),
@@ -147,8 +150,8 @@ class CustomerOrdersSliverAppBar extends StatelessWidget {
           decoration: const BoxDecoration(
             gradient: LinearGradient(
               colors: [
-                Color.fromARGB(255, 165, 101, 56), // Rich dark brown
-                Color(0xFF8B4513), // Rich brown
+                AppColors.richDarkBrown, // Rich dark brown
+                AppColors.saddleBrown, // Rich brown
               ],
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
@@ -156,9 +159,9 @@ class CustomerOrdersSliverAppBar extends StatelessWidget {
           ),
         ),
       ),
-      surfaceTintColor: const Color(0xFF4E342E), // The color when expanded
-      shadowColor: Colors.black.withOpacity(0.3),
-      iconTheme: const IconThemeData(color: Colors.white),
+      surfaceTintColor: AppColors.deepCoffeeBrown, // The color when expanded
+      shadowColor: AppColors.kBlack.withOpacity(0.3),
+      iconTheme: const IconThemeData(color: AppColors.white),
 
       // --- The filter bar at the bottom ---
       bottom: PreferredSize(

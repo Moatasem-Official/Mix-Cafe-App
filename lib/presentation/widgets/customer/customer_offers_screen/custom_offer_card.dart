@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:mix_cafe_app/constants/app_colors.dart';
 import '../../../../data/model/offer_model.dart';
 import '../../admin/Offers_Screen/offer_card/helper_functions.dart';
 import 'custom_offer_status_badge.dart';
@@ -70,7 +71,6 @@ class _OfferCardState extends State<OfferCard> {
 
   @override
   Widget build(BuildContext context) {
-    final Color mainColor = const Color.fromARGB(255, 165, 101, 56);
     final offer = widget.offer;
 
     return Padding(
@@ -84,7 +84,7 @@ class _OfferCardState extends State<OfferCard> {
         ),
         child: Container(
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: Theme.of(context).cardColor,
             borderRadius: BorderRadius.circular(16),
           ),
           child: Column(
@@ -105,7 +105,7 @@ class _OfferCardState extends State<OfferCard> {
                       if (loadingProgress == null) return child;
                       return const Center(
                         child: CircularProgressIndicator(
-                          color: Color.fromARGB(255, 165, 101, 56),
+                          color: AppColors.kPrimary,
                         ),
                       );
                     },
@@ -131,7 +131,7 @@ class _OfferCardState extends State<OfferCard> {
                       style: TextStyle(
                         fontSize: 20,
                         fontWeight: FontWeight.bold,
-                        color: mainColor,
+                        color: AppColors.kPrimary,
                       ),
                     ),
                     const SizedBox(height: 8),
@@ -143,7 +143,7 @@ class _OfferCardState extends State<OfferCard> {
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
                         fontSize: 14,
-                        color: Colors.black87,
+                        color: AppColors.black87,
                       ),
                     ),
                     const SizedBox(height: 12),
@@ -154,7 +154,7 @@ class _OfferCardState extends State<OfferCard> {
                         const Icon(
                           Icons.timer_outlined,
                           size: 18,
-                          color: Colors.grey,
+                          color: AppColors.grey,
                         ),
                         const SizedBox(width: 6),
                         Text(
@@ -163,7 +163,7 @@ class _OfferCardState extends State<OfferCard> {
                               : _status == OfferStatus.Active
                               ? 'Ends in: ${_formatDuration(_remaining)}'
                               : 'Offer Ended',
-                          style: TextStyle(color: mainColor),
+                          style: TextStyle(color: AppColors.kPrimary),
                         ),
                       ],
                     ),

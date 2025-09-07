@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mix_cafe_app/constants/app_colors.dart';
 
 class CustomItemsTitleRow extends StatelessWidget {
   const CustomItemsTitleRow({
@@ -24,7 +25,7 @@ class CustomItemsTitleRow extends StatelessWidget {
             style: TextStyle(
               fontSize: 20,
               fontWeight: FontWeight.bold,
-              color: const Color.fromARGB(255, 165, 101, 56),
+              color: AppColors.kPrimary,
             ),
           ),
           const Spacer(),
@@ -39,12 +40,12 @@ class CustomItemsTitleRow extends StatelessWidget {
                           'See All',
                           style: TextStyle(
                             fontSize: 16,
-                            color: Color.fromARGB(255, 193, 132, 0),
+                            color: AppColors.kSeeAllTextColor,
                           ),
                         ),
                         const Icon(
                           Icons.arrow_forward_ios,
-                          color: Color.fromARGB(255, 193, 132, 0),
+                          color: AppColors.kSeeAllTextColor,
                           size: 18,
                         ),
                       ],

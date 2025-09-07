@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:mix_cafe_app/constants/app_colors.dart';
 import 'package:mix_cafe_app/presentation/widgets/customer/customer_offers_screen/custom_empty_offers.dart';
 import '../../../bussines_logic/cubits/customer/Offers_Screen/cubit/customer_offers_screen_cubit.dart';
 import '../../../data/model/offer_model.dart';
@@ -21,26 +22,27 @@ class _CustomerOffersScreenState extends State<CustomerOffersScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final Color mainColor = const Color.fromARGB(255, 165, 101, 56);
-
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: AppBar(
         title: Text(
           'Available Offers',
-          style: TextStyle(color: mainColor, fontWeight: FontWeight.bold),
+          style: TextStyle(
+            color: Theme.of(context).primaryColor,
+            fontWeight: FontWeight.bold,
+          ),
         ),
-        backgroundColor: Colors.white,
-        surfaceTintColor: Colors.white,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+        surfaceTintColor: AppColors.transparent,
         centerTitle: true,
-        iconTheme: const IconThemeData(color: Colors.white),
+        iconTheme: IconThemeData(color: Theme.of(context).iconTheme.color),
       ),
       body: BlocBuilder<CustomerOffersScreenCubit, CustomerOffersScreenState>(
         builder: (context, state) {
           if (state is CustomerOffersScreenLoading) {
-            return const Center(
+            return Center(
               child: CircularProgressIndicator(
-                color: Color.fromARGB(255, 165, 101, 56),
+                color: Theme.of(context).primaryColor,
               ),
             );
           } else if (state is CustomerOffersScreenSuccess) {
@@ -63,7 +65,7 @@ class _CustomerOffersScreenState extends State<CustomerOffersScreen> {
             return Center(
               child: Text(
                 state.message,
-                style: const TextStyle(color: Colors.red),
+                style: const TextStyle(color: AppColors.redDark),
               ),
             );
           }

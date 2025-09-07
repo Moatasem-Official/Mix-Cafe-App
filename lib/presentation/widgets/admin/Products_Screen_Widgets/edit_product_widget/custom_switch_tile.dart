@@ -18,13 +18,10 @@ class CustomSwitchTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SwitchListTile(
-      title: Text(
-        title,
-        style: GoogleFonts.poppins(fontWeight: FontWeight.w600),
-      ),
+      title: Text(title, style: TextStyle(fontWeight: FontWeight.w600)),
       subtitle: Text(
         subtitle,
-        style: GoogleFonts.poppins(fontSize: 12, color: Colors.grey.shade600),
+        style: TextStyle(fontSize: 12, color: Colors.grey.shade600),
       ),
       value: value,
       onChanged: onChanged,

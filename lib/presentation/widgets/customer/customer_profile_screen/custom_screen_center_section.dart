@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:mix_cafe_app/bussines_logic/cubits/theme/theme_cubit.dart';
+import 'package:mix_cafe_app/constants/app_colors.dart';
 import 'package:mix_cafe_app/presentation/widgets/customer/customer_profile_screen/custom_account_theme_app_row_item.dart';
 import 'custom_account_addresses_row_item.dart';
 import 'custom_account_language_row_item.dart';
@@ -45,7 +48,7 @@ class _CustomScreenCenterSectionState extends State<CustomScreenCenterSection> {
             child: Text(
               'Account',
               style: TextStyle(
-                color: Colors.black,
+                color: Theme.of(context).textTheme.bodyLarge!.color,
                 fontSize: 18,
                 fontWeight: FontWeight.bold,
               ),
@@ -55,7 +58,7 @@ class _CustomScreenCenterSectionState extends State<CustomScreenCenterSection> {
           Container(
             width: double.infinity,
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: Theme.of(context).cardColor,
               borderRadius: BorderRadius.all(Radius.circular(10)),
             ),
             child: Column(
@@ -115,13 +118,10 @@ class _CustomScreenCenterSectionState extends State<CustomScreenCenterSection> {
                 ),
 
                 const SizedBox(height: 16),
-                const Divider(
-                  color: Color.fromARGB(255, 227, 227, 227),
-                  height: .5,
-                ),
+                Divider(color: AppColors.profileDividerColor, height: .5),
                 const SizedBox(height: 16),
                 Padding(
-                  padding: const EdgeInsetsDirectional.only(start: 16, end: 16),
+                  padding: const EdgeInsetsDirectional.only(start: 16, end: 8),
                   child: CustomAccountLanguageRowItem(
                     title: 'Language',
                     selectedLanguage: widget.selectedLanguage,
@@ -131,10 +131,7 @@ class _CustomScreenCenterSectionState extends State<CustomScreenCenterSection> {
                   ),
                 ),
                 const SizedBox(height: 16),
-                const Divider(
-                  color: Color.fromARGB(255, 227, 227, 227),
-                  height: .5,
-                ),
+                Divider(color: AppColors.profileDividerColor, height: .5),
                 const SizedBox(height: 16),
                 GestureDetector(
                   onTap: () {
@@ -154,43 +151,43 @@ class _CustomScreenCenterSectionState extends State<CustomScreenCenterSection> {
                             ListTile(
                               title: Row(
                                 children: [
-                                  const Icon(
+                                  Icon(
                                     Icons.light_mode,
-                                    color: Color.fromARGB(255, 216, 165, 52),
+                                    color: AppColors.profileRowItemColor,
                                   ),
                                   const SizedBox(width: 16),
                                   const Text(
                                     'Light',
-                                    style: TextStyle(color: Colors.black),
+                                    style: TextStyle(color: AppColors.kBlack),
                                   ),
                                 ],
                               ),
                               onTap: () {
-                                Navigator.pop(context, 0);
-                                setState(() {
-                                  currentIndex = 0;
-                                });
+                                Navigator.pop(context);
+                                context.read<ThemeCubit>().setTheme(
+                                  ThemeMode.light,
+                                );
                               },
                             ),
                             ListTile(
                               title: Row(
                                 children: [
-                                  const Icon(
+                                  Icon(
                                     Icons.dark_mode,
-                                    color: Color.fromARGB(255, 216, 165, 52),
+                                    color: AppColors.profileRowItemColor,
                                   ),
                                   const SizedBox(width: 16),
                                   const Text(
                                     'Dark',
-                                    style: TextStyle(color: Colors.black),
+                                    style: TextStyle(color: AppColors.kBlack),
                                   ),
                                 ],
                               ),
                               onTap: () {
-                                Navigator.pop(context, 1);
-                                setState(() {
-                                  currentIndex = 1;
-                                });
+                                Navigator.pop(context);
+                                context.read<ThemeCubit>().setTheme(
+                                  ThemeMode.dark,
+                                );
                               },
                             ),
                           ],
@@ -205,15 +202,15 @@ class _CustomScreenCenterSectionState extends State<CustomScreenCenterSection> {
                     ),
                     child: CustomAccountThemeAppRowItem(
                       title: 'Theme',
-                      index: currentIndex,
+                      index:
+                          context.watch<ThemeCubit>().state == ThemeMode.light
+                          ? 0
+                          : 1,
                     ),
                   ),
                 ),
                 const SizedBox(height: 16),
-                const Divider(
-                  color: Color.fromARGB(255, 227, 227, 227),
-                  height: .5,
-                ),
+                Divider(color: AppColors.profileDividerColor, height: .5),
                 const SizedBox(height: 16),
                 Padding(
                   padding: const EdgeInsetsDirectional.only(

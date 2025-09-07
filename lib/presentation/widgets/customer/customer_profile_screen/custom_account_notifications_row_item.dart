@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mix_cafe_app/constants/app_colors.dart';
 
 class CustomAccountNotificationsRowItem extends StatelessWidget {
   const CustomAccountNotificationsRowItem({
@@ -22,19 +23,19 @@ class CustomAccountNotificationsRowItem extends StatelessWidget {
               width: 50,
               height: 50,
               decoration: BoxDecoration(
-                color: const Color.fromARGB(255, 225, 225, 225),
+                color: AppColors.profileRowItemContainerColor,
                 borderRadius: BorderRadius.all(Radius.circular(10)),
               ),
               child: Icon(
                 Icons.notifications_rounded,
-                color: const Color.fromARGB(255, 216, 165, 52),
+                color: AppColors.profileRowItemColor,
               ),
             ),
             const SizedBox(width: 16),
             Text(
               title,
               style: TextStyle(
-                color: Colors.black,
+                color: AppColors.kBlack,
                 fontSize: 18,
                 fontWeight: FontWeight.bold,
               ),
@@ -43,12 +44,11 @@ class CustomAccountNotificationsRowItem extends StatelessWidget {
         ),
         const Spacer(),
         Switch(
-          value:
-              notificationsEnabled,
+          value: notificationsEnabled,
           onChanged: onChanged,
-          activeColor: const Color.fromARGB(255, 216, 165, 52),
-          inactiveThumbColor: Colors.grey,
-          inactiveTrackColor: Colors.grey.shade300,
+          activeColor: AppColors.profileRowItemColor,
+          inactiveThumbColor: AppColors.grey,
+          inactiveTrackColor: AppColors.grey300,
         ),
       ],
     );

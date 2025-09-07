@@ -23,17 +23,17 @@ class HelperFunctions {
           ),
           title: Text(
             'Delete Order ?',
-            style: GoogleFonts.poppins(fontWeight: FontWeight.w600),
+            style: TextStyle(fontWeight: FontWeight.w600),
           ),
           content: Text(
             'Are you sure you want to permanently delete this order? This action cannot be undone.',
-            style: GoogleFonts.poppins(),
+            style: TextStyle(),
           ),
           actions: <Widget>[
             TextButton(
               child: Text(
                 'Cancel',
-                style: GoogleFonts.poppins(fontWeight: FontWeight.w600),
+                style: TextStyle(fontWeight: FontWeight.w600),
               ),
               onPressed: () {
                 Navigator.of(context).pop(); // Dismiss the dialog
@@ -42,7 +42,7 @@ class HelperFunctions {
             TextButton(
               child: Text(
                 'Delete',
-                style: GoogleFonts.poppins(
+                style: TextStyle(
                   color: Color.fromARGB(255, 165, 101, 56),
                   fontWeight: FontWeight.w600,
                 ),

@@ -35,7 +35,7 @@ class CustomProductColumnInfo extends StatelessWidget {
               productName,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: GoogleFonts.poppins(
+              style: TextStyle(
                 fontSize: 17,
                 fontWeight: FontWeight.bold,
                 color: const Color(0xFF3E2723),
@@ -46,10 +46,7 @@ class CustomProductColumnInfo extends StatelessWidget {
               productDescription,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: GoogleFonts.poppins(
-                fontSize: 13,
-                color: Colors.grey.shade600,
-              ),
+              style: TextStyle(fontSize: 13, color: Colors.grey.shade600),
             ),
             const SizedBox(height: 8),
             CustomPriceInfo(
@@ -64,7 +61,7 @@ class CustomProductColumnInfo extends StatelessWidget {
                 TextButton.icon(
                   onPressed: onEdit,
                   icon: const Icon(IconlyLight.edit, size: 18),
-                  label: Text('Edit', style: GoogleFonts.poppins()),
+                  label: Text('Edit', style: TextStyle()),
                   style: TextButton.styleFrom(
                     foregroundColor: const Color(0xFF4E342E),
                     padding: const EdgeInsetsDirectional.symmetric(
@@ -76,7 +73,7 @@ class CustomProductColumnInfo extends StatelessWidget {
                 TextButton.icon(
                   onPressed: onDelete,
                   icon: const Icon(IconlyLight.delete, size: 18),
-                  label: Text('Delete', style: GoogleFonts.poppins()),
+                  label: Text('Delete', style: TextStyle()),
                   style: TextButton.styleFrom(
                     foregroundColor: Colors.red.shade700,
                     padding: const EdgeInsetsDirectional.symmetric(
