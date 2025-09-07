@@ -463,6 +463,7 @@ class FirestoreServices {
         'status': 'pending',
         'timestamp': FieldValue.serverTimestamp(),
         'updatedAt': FieldValue.serverTimestamp(),
+        'preparationTime': '',
       });
     } catch (e) {
       print('❌ Error reordering order: $e');
