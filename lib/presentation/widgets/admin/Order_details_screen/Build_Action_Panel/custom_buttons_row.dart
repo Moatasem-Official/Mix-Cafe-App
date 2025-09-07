@@ -10,6 +10,7 @@ class CustomButtonsRow extends StatelessWidget {
   Widget build(BuildContext context) {
     return SizedBox(
       width: double.infinity,
+      height: 50,
       child: ElevatedButton.icon(
         icon: const Icon(IconlyBold.tick_square, size: 20),
         label: Text(
@@ -20,10 +21,7 @@ class CustomButtonsRow extends StatelessWidget {
         style: ElevatedButton.styleFrom(
           backgroundColor: const Color(0xFF4E342E),
           foregroundColor: Colors.white,
-          padding: const EdgeInsetsDirectional.symmetric(
-            vertical: 14,
-            horizontal: 16,
-          ),
+          padding: const EdgeInsetsDirectional.all(12),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12),
           ),
