@@ -365,26 +365,6 @@ class FirestoreServices {
     }
   }
 
-  Future<void> deleteOrder({
-    required String userId,
-    required String orderId,
-  }) async {
-    print('⛳ deleteOrder called: $userId - $orderId'); // <== هنا
-    try {
-      final docRef = FirebaseFirestore.instance
-          .collection('users')
-          .doc(userId)
-          .collection('orders')
-          .doc(orderId);
-
-      await docRef.delete();
-      print('✅ Order deleted');
-    } catch (e) {
-      print('❌ Error deleting order: $e');
-      throw Exception('Failed to delete order: $e');
-    }
-  }
-
   Future<void> updateOrderStatus({
     required String userId,
     required String orderId,

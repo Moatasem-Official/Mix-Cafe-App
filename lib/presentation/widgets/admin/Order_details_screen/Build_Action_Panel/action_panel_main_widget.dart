@@ -11,7 +11,6 @@ class ActionPanelMainWidget extends StatelessWidget {
     this.estimatedDuration,
     required this.statusOptions,
     this.currentStatus,
-    required this.onDelete,
     required this.onConfirm,
     required this.onTap,
     this.onStatusChanged,
@@ -22,7 +21,6 @@ class ActionPanelMainWidget extends StatelessWidget {
   final List<String> statusOptions;
   final String? currentStatus;
   final String orderPreparedTime;
-  final Function() onDelete;
   final Function() onConfirm;
   final Function() onTap;
   final Function(String? status)? onStatusChanged;
@@ -47,7 +45,7 @@ class ActionPanelMainWidget extends StatelessWidget {
         ),
 
         const Divider(height: 32),
-        CustomButtonsRow(onConfirm: onConfirm, onDelete: onDelete),
+        CustomButtonsRow(onConfirm: onConfirm),
       ],
     );
   }

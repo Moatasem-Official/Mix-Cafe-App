@@ -49,33 +49,7 @@ class _AdminOrderDetailsScreenState extends State<AdminOrderDetailsScreen> {
   Widget build(BuildContext context) {
     return BlocListener<OrderDetailsScreenCubit, OrderDetailsScreenState>(
       listener: (context, state) {
-        if (state is DeleteOrderLoading) {
-          setState(() {
-            isLoading = true;
-          });
-        } else if (state is DeleteOrderSuccess) {
-          setState(() {
-            isLoading = false;
-          });
-          ScaffoldMessenger.of(context).showSnackBar(
-            CustomSnackBar(
-              message: state.message,
-              title: 'Success',
-              contentType: ContentType.success,
-            ),
-          );
-        } else if (state is DeleteOrderError) {
-          setState(() {
-            isLoading = false;
-          });
-          ScaffoldMessenger.of(context).showSnackBar(
-            CustomSnackBar(
-              message: state.message,
-              title: 'Error',
-              contentType: ContentType.failure,
-            ),
-          );
-        } else if (state is UpdateOrderStatusLoading) {
+        if (state is UpdateOrderStatusLoading) {
           setState(() {
             isLoading = true;
           });
@@ -256,24 +230,6 @@ class _AdminOrderDetailsScreenState extends State<AdminOrderDetailsScreen> {
                             );
                           }
                         },
-                        onDelete: () =>
-                            HelperFunctions.showDeleteConfirmationDialog(
-                              context,
-                              widget.order.userId!,
-                              () {
-                                final userId = widget.order.userId;
-                                final orderId = widget.order.orderId;
-
-                                if (userId != null && orderId != null) {
-                                  context
-                                      .read<OrderDetailsScreenCubit>()
-                                      .deleteOrder(orderId, userId);
-                                } else {
-                                  print('userId or orderId is null');
-                                }
-                                Navigator.pop(context);
-                              },
-                            ),
                         onTap: () => HelperFunctions.selectTime(context, (p0) {
                           setState(() {
                             _estimatedDuration = Duration(

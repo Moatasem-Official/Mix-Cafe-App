@@ -13,8 +13,6 @@ final class UpdateOrderStatusLoading extends OrderDetailsScreenState {}
 
 final class UpdateOrderPreparationTimeLoading extends OrderDetailsScreenState {}
 
-final class DeleteOrderLoading extends OrderDetailsScreenState {}
-
 final class UpdateOrderStatusSuccess extends OrderDetailsScreenState {
   final String message;
   const UpdateOrderStatusSuccess(this.message);
@@ -25,11 +23,6 @@ final class UpdateOrderPreparationTimeSuccess extends OrderDetailsScreenState {
   const UpdateOrderPreparationTimeSuccess(this.message);
 }
 
-final class DeleteOrderSuccess extends OrderDetailsScreenState {
-  final String message;
-  const DeleteOrderSuccess(this.message);
-}
-
 final class UpdateOrderStatusError extends OrderDetailsScreenState {
   final String message;
   const UpdateOrderStatusError(this.message);
@@ -38,9 +31,4 @@ final class UpdateOrderStatusError extends OrderDetailsScreenState {
 final class UpdateOrderPreparationTimeError extends OrderDetailsScreenState {
   final String message;
   const UpdateOrderPreparationTimeError(this.message);
-}
-
-final class DeleteOrderError extends OrderDetailsScreenState {
-  final String message;
-  const DeleteOrderError(this.message);
 }

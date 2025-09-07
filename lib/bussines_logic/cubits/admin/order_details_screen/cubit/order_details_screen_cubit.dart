@@ -9,17 +9,6 @@ class OrderDetailsScreenCubit extends Cubit<OrderDetailsScreenState> {
 
   FirestoreServices firestoreServices = FirestoreServices();
 
-  void deleteOrder(String orderId, String userId) async {
-    emit(DeleteOrderLoading());
-    try {
-      await firestoreServices.deleteOrder(userId: userId, orderId: orderId);
-      emit(DeleteOrderSuccess('Order Deleted Successfully'));
-      await firestoreServices.getAllOrders();
-    } catch (e) {
-      emit(DeleteOrderError('Failed To Delete Order'));
-    }
-  }
-
   void updateOrderPreparationTime(
     String orderId,
     String userId,
