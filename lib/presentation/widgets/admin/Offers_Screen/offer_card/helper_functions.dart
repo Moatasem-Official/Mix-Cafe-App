@@ -43,12 +43,12 @@ class HelperFunctions {
 
     if (status == OfferStatus.Scheduled) {
       difference = offer.startDate.difference(now);
-      if (difference.isNegative) return 'يبدأ قريباً';
+      if (difference.isNegative) return 'Offer Started Soon';
     } else if (status == OfferStatus.Active) {
       difference = offer.endDate.difference(now);
-      if (difference.isNegative) return 'ينتهي قريباً';
+      if (difference.isNegative) return 'Offer Ended Soon';
     } else {
-      return 'انتهى العرض';
+      return 'Offer Ended';
     }
 
     final days = difference.inDays;
@@ -57,16 +57,16 @@ class HelperFunctions {
 
     String result = '';
 
-    if (days > 0) result += '$days يوم ';
-    if (hours > 0) result += '$hours ساعة ';
-    if (minutes > 0) result += '$minutes دقيقة';
+    if (days > 0) result += ' ';
+    if (hours > 0) result += '$hours Hours ';
+    if (minutes > 0) result += '$minutes Minutes ';
 
-    if (result.isEmpty) result = 'أقل من دقيقة';
+    if (result.isEmpty) result = 'Less Than A Minute';
 
     if (status == OfferStatus.Scheduled) {
-      return 'يبدأ خلال $result';
+      return 'Starts in $result';
     } else {
-      return 'ينتهي خلال $result';
+      return 'Ends in $result';
     }
   }
 }
