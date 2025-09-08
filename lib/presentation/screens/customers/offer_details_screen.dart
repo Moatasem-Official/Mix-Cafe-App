@@ -21,34 +21,46 @@ class CustomerOfferDetailsScreen extends StatelessWidget {
       appBar: AppBar(
         title: const Text(
           'Offer Details',
-          style: TextStyle(color: AppColors.kPrimary),
+          style: TextStyle(
+            color: AppColors.kPrimary,
+            fontSize: 24,
+            fontWeight: FontWeight.bold,
+          ),
         ),
         centerTitle: true,
         backgroundColor: AppColors.white,
-        iconTheme: const IconThemeData(color: AppColors.kPrimary),
+        automaticallyImplyLeading: false,
+        leading: IconButton(
+          icon: const Icon(
+            Icons.arrow_back_ios_new_rounded,
+            color: AppColors.kPrimary,
+          ),
+          onPressed: () => Navigator.of(context).pop(),
+        ),
       ),
       body: ListView(
         children: [
           // ✅ صورة العرض
-          ClipRRect(
-            borderRadius: const BorderRadius.vertical(
-              bottom: Radius.circular(24),
-            ),
-            child: Image.network(
-              offer.imageUrl ?? '',
-              height: 300,
-              width: double.infinity,
-              fit: BoxFit.cover,
-              errorBuilder: (_, __, ___) => const Center(
-                child: Icon(Icons.image_not_supported, size: 60),
-              ),
-              loadingBuilder: (_, child, progress) => progress == null
-                  ? child
-                  : const Center(
-                      child: CircularProgressIndicator(
-                        color: AppColors.kPrimary,
+          Padding(
+            padding: const EdgeInsets.only(left: 20, right: 20),
+            child: ClipRRect(
+              borderRadius: const BorderRadius.all(Radius.circular(12)),
+              child: Image.network(
+                offer.imageUrl ?? '',
+                height: 300,
+                width: double.infinity,
+                fit: BoxFit.cover,
+                errorBuilder: (_, __, ___) => const Center(
+                  child: Icon(Icons.image_not_supported, size: 60),
+                ),
+                loadingBuilder: (_, child, progress) => progress == null
+                    ? child
+                    : const Center(
+                        child: CircularProgressIndicator(
+                          color: AppColors.kPrimary,
+                        ),
                       ),
-                    ),
+              ),
             ),
           ),
 
@@ -111,10 +123,7 @@ class CustomerOfferDetailsScreen extends StatelessWidget {
                       Expanded(
                         child: RichText(
                           text: TextSpan(
-                            style: const TextStyle(
-                              fontSize: 15,
-                              height: 1.4,
-                            ),
+                            style: const TextStyle(fontSize: 15, height: 1.4),
                             children: [
                               const TextSpan(
                                 text: 'From: ',
