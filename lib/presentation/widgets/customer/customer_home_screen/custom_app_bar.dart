@@ -183,7 +183,7 @@ class CustomAppBar extends StatelessWidget {
                 filterIcon: Icons.local_drink,
                 filterId: 6,
                 isSelected: selectedFilter == 'Drinks',
-                onTap: () {},
+                onTap: onFilterDrinksTapped,
               ),
             ],
           ),
