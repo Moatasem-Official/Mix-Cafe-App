@@ -71,7 +71,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
             child: Scaffold(
               backgroundColor: AppColors.white,
               appBar: PreferredSize(
-                preferredSize: Size.fromHeight(315),
+                preferredSize: Size.fromHeight(350),
                 child: CustomAppBar(
                   onSearchChanged: (value) {
                     value.isNotEmpty

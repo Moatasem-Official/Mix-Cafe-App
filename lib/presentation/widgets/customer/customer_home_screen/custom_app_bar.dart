@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mix_cafe_app/constants/app_colors.dart';
+import 'package:mix_cafe_app/presentation/widgets/customer/customer_home_screen/customer_slider_offer_card.dart';
 import '../../../../bussines_logic/cubits/customer/Offers_Screen/cubit/customer_offers_screen_cubit.dart';
 import '../../../../data/model/offer_model.dart';
 import '../customer_offers_screen/custom_offer_status_badge.dart';
@@ -43,9 +44,7 @@ class CustomAppBar extends StatelessWidget {
                 width: double.infinity,
                 height: 200,
                 child: const Center(
-                  child: CircularProgressIndicator(
-                    color: AppColors.kPrimary,
-                  ),
+                  child: CircularProgressIndicator(color: AppColors.kPrimary),
                 ),
               );
             } else if (state is CustomerOffersScreenSuccess) {
@@ -53,7 +52,7 @@ class CustomAppBar extends StatelessWidget {
               if (offers.isNotEmpty) {
                 return CarouselSlider.builder(
                   options: CarouselOptions(
-                    height: 200,
+                    height: 250,
                     aspectRatio: 16 / 9,
                     viewportFraction: 0.95,
                     initialPage: 0,
@@ -73,66 +72,9 @@ class CustomAppBar extends StatelessWidget {
                     final OfferStatus status = HelperFunctions.status(
                       offers[index],
                     );
-                    return Stack(
-                      children: [
-                        Container(
-                          margin: const EdgeInsetsDirectional.all(8.0),
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(10),
-                            image: DecorationImage(
-                              image: NetworkImage(offers[index].imageUrl),
-                              fit: BoxFit.cover,
-                            ),
-                          ),
-                        ),
-                        Positioned(
-                          top: 20,
-                          right: 20,
-                          child: OfferStatusBadge(offer: offers[index]),
-                        ),
-                        Positioned(
-                          bottom: 20,
-                          left: 20,
-                          child: Text(
-                            offers[index].title,
-                            style: const TextStyle(
-                              color: AppColors.white,
-                              fontSize: 20,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                        ),
-                        Positioned(
-                          top: 20,
-                          left: 20,
-                          child: Container(
-                            decoration: BoxDecoration(
-                              color: status.name != 'Expired'
-                                  ? AppColors.brownGold
-                                  : AppColors.brownGold.withAlpha(100),
-                              borderRadius: BorderRadius.circular(10),
-                            ),
-                            child: MaterialButton(
-                              minWidth: 100,
-                              height: 40,
-                              onPressed: status.name != 'Expired'
-                                  ? () => Navigator.pushNamed(
-                                      context,
-                                      '/customerOfferDetailsScreen',
-                                      arguments: offers[index],
-                                    )
-                                  : null,
-                              child: const Text(
-                                'Order Now',
-                                style: TextStyle(
-                                  color: AppColors.white,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
-                      ],
+                    // هذا هو الكود المقترح للبطاقة المحسنة
+                    return SafeArea(
+                      child: FantasticOfferCard(offers: offers, index: index),
                     );
                   },
                 );
