@@ -19,7 +19,6 @@ class CustomDeleteEditOfferCard extends StatelessWidget {
         horizontal: 8,
         vertical: 4,
       ),
-      color: Colors.white,
       child: Row(
         mainAxisAlignment: MainAxisAlignment.end,
         children: [

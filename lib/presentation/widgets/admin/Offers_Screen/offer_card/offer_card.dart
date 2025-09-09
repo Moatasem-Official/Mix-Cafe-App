@@ -28,7 +28,7 @@ class AdminOfferCard extends StatelessWidget {
       ),
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: const Color.fromARGB(255, 246, 243, 243),
         borderRadius: BorderRadius.circular(15),
       ),
       child: Column(
