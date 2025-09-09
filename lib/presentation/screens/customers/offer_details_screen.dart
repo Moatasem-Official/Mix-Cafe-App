@@ -175,17 +175,20 @@ class CustomerOfferDetailsScreen extends StatelessWidget {
                         borderRadius: BorderRadius.circular(12),
                       ),
                     ),
-                    onPressed:
-                        HelperFunctions.status(offer) != OfferStatus.Active
-                        ? null
-                        : () {
-                            // هنا تنادي دالة الطلب
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(
-                                content: Text('Offer requested successfully !'),
-                              ),
-                            );
-                          },
+                    onPressed: offer.isAllowedToOrder
+                        ? HelperFunctions.status(offer) != OfferStatus.Active
+                              ? null
+                              : () {
+                                  // هنا تنادي دالة الطلب
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    const SnackBar(
+                                      content: Text(
+                                        'Offer requested successfully !',
+                                      ),
+                                    ),
+                                  );
+                                }
+                        : null,
                     icon: const Icon(Icons.local_offer, color: AppColors.white),
                     label: const Text(
                       'Request Offer',
