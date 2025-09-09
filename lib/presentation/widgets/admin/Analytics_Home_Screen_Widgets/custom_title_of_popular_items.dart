@@ -40,7 +40,7 @@ class CustomTitleOfPopularItems extends StatelessWidget {
                       ),
                       onPressed: () => Navigator.of(context).pushNamed(
                         '/customerSeeAllProductsScreen',
-                        arguments: items,
+                        arguments: {'products': items, 'isAdminProduct': true},
                       ),
                       child: Row(
                         spacing: 5,

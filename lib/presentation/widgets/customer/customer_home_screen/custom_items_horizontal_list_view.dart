@@ -38,7 +38,7 @@ class CustomItemsHorizontalListView extends StatelessWidget {
                 Navigator.pushNamed(
                   context,
                   '/customerShowProductDetails',
-                  arguments: product,
+                  arguments: {'product': product, 'isAdminProduct': false},
                 );
               },
               product: product,

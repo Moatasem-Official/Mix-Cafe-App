@@ -16,9 +16,11 @@ class ProductCard extends StatelessWidget {
   final DateTime? offerEndDate;
   final Function()? onAddToCart;
   final ProductModel product;
+  final bool isAdminProduct;
 
   const ProductCard({
     super.key,
+    this.isAdminProduct = false,
     required this.imageUrl,
     required this.name,
     required this.price,
@@ -38,14 +40,13 @@ class ProductCard extends StatelessWidget {
           onTap: () => Navigator.pushNamed(
             context,
             '/customerShowProductDetails',
-            arguments: product,
+            arguments: isAdminProduct == false
+                ? {'product': product, 'isAdminProduct': false}
+                : {'product': product, 'isAdminProduct': true},
           ),
           borderRadius: BorderRadius.circular(20),
           child: Container(
-            margin: const EdgeInsetsDirectional.symmetric(
-              vertical: 10,
-              horizontal: 16,
-            ),
+            margin: const EdgeInsetsDirectional.symmetric(vertical: 10),
             decoration: BoxDecoration(
               color: const Color(0xFFFFFDF9), // Warm off-white
               borderRadius: BorderRadius.circular(20),
@@ -206,23 +207,27 @@ class ProductCard extends StatelessWidget {
                 ),
 
                 // Add to Cart Button
-                SizedBox(
-                  width: 44,
-                  height: 44,
-                  child: ElevatedButton(
-                    onPressed: isAvailable ? onAddToCart : null,
-                    style: ElevatedButton.styleFrom(
-                      shape: const CircleBorder(),
-                      padding: EdgeInsetsDirectional.zero,
-                      backgroundColor: const Color(0xFF4E342E),
-                      foregroundColor: Colors.white,
-                      elevation: 4,
-                      shadowColor: const Color(0xFF4E342E).withOpacity(0.5),
-                      disabledBackgroundColor: Colors.grey.shade300,
-                    ),
-                    child: const Icon(IconlyBold.buy, size: 22),
-                  ),
-                ),
+                isAdminProduct
+                    ? const SizedBox.shrink()
+                    : SizedBox(
+                        width: 44,
+                        height: 44,
+                        child: ElevatedButton(
+                          onPressed: isAvailable ? onAddToCart : null,
+                          style: ElevatedButton.styleFrom(
+                            shape: const CircleBorder(),
+                            padding: EdgeInsetsDirectional.zero,
+                            backgroundColor: const Color(0xFF4E342E),
+                            foregroundColor: Colors.white,
+                            elevation: 4,
+                            shadowColor: const Color(
+                              0xFF4E342E,
+                            ).withOpacity(0.5),
+                            disabledBackgroundColor: Colors.grey.shade300,
+                          ),
+                          child: const Icon(IconlyBold.buy, size: 22),
+                        ),
+                      ),
               ],
             ),
           ],

@@ -37,7 +37,7 @@ class CustomerShowProductScreen extends StatelessWidget {
                 productModel.imageUrl,
                 fit: BoxFit.cover,
                 width: double.infinity,
-                height: 280,
+                height: 500,
                 loadingBuilder: (context, child, loadingProgress) {
                   if (loadingProgress == null) return child;
                   return SizedBox(

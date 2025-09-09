@@ -210,12 +210,14 @@ class AppRouter {
           ), // Placeholder for product details
         );
       case customerSeeAllProductsScreen:
-        final List<ProductModel> allCategoryProducts =
-            settings.arguments as List<ProductModel>;
+        final args = settings.arguments as Map<String, dynamic>;
         return MaterialPageRoute(
           builder: (_) => BlocProvider<SeeAllProductsCubit>(
             create: (context) => SeeAllProductsCubit(),
-            child: CustomerSeeAllProductsScreen(products: allCategoryProducts),
+            child: CustomerSeeAllProductsScreen(
+              products: args['products'],
+              isAdminProduct: args['isAdminProduct'],
+            ),
           ),
         );
       case customerOrdersScreen:

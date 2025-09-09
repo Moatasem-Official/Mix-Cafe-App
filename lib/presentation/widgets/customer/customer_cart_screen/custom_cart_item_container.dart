@@ -31,7 +31,7 @@ class CustomCartItemContainer extends StatelessWidget {
       onTap: () => Navigator.pushNamed(
         context,
         '/customerShowProductDetails',
-        arguments: product,
+        arguments: {'product': product, 'isAdminProduct': false},
       ),
       child: Container(
         margin: const EdgeInsetsDirectional.symmetric(

@@ -1,4 +1,4 @@
-part of 'order_details_screen_cubit.dart';
+import 'package:equatable/equatable.dart';
 
 sealed class OrderDetailsScreenState extends Equatable {
   const OrderDetailsScreenState();

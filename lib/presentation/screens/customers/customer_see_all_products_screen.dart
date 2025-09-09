@@ -7,9 +7,14 @@ import '../../../data/services/firestore/firestore_services.dart';
 import '../../widgets/customer/customer_see_all_products/custom_product_card.dart';
 
 class CustomerSeeAllProductsScreen extends StatefulWidget {
-  const CustomerSeeAllProductsScreen({super.key, required this.products});
+  const CustomerSeeAllProductsScreen({
+    super.key,
+    required this.products,
+    required this.isAdminProduct,
+  });
 
   final List<ProductModel> products;
+  final bool isAdminProduct;
 
   @override
   State<CustomerSeeAllProductsScreen> createState() =>
@@ -71,36 +76,28 @@ class _CustomerSeeAllProductsScreenState
                         final FirestoreServices firestoreServices =
                             FirestoreServices();
                         final AuthService authService = AuthService();
-                        return InkWell(
-                          borderRadius: BorderRadius.circular(10),
-                          onTap: () => Navigator.pushNamed(
-                            context,
-                            '/customerShowProductDetails',
-                            arguments: widget.products[index],
+                        return ProductCard(
+                          isAdminProduct: widget.isAdminProduct,
+                          name: widget.products[index].name,
+                          price: widget.products[index].price,
+                          imageUrl: widget.products[index].imageUrl,
+                          product: widget.products[index],
+                          onAddToCart: () => firestoreServices.addProductToCart(
+                            widget.products[index],
+                            authService.currentUser!.uid,
                           ),
-                          child: ProductCard(
-                            name: widget.products[index].name,
-                            price: widget.products[index].price,
-                            imageUrl: widget.products[index].imageUrl,
-                            product: widget.products[index],
-                            onAddToCart: () =>
-                                firestoreServices.addProductToCart(
-                                  widget.products[index],
-                                  authService.currentUser!.uid,
-                                ),
-                            discountPercentage: double.parse(
-                              (100 -
-                                      ((state.products[index].discountedPrice /
-                                              state.products[index].price) *
-                                          100))
-                                  .toStringAsFixed(2),
-                            ),
-                            hasDiscount: state.products[index].hasDiscount,
-                            isAvailable: state.products[index].isAvailable,
-                            quantity: state.products[index].quantity,
-                            offerEndDate: state.products[index].endDiscount,
-                            offerStartDate: state.products[index].startDiscount,
+                          discountPercentage: double.parse(
+                            (100 -
+                                    ((state.products[index].discountedPrice /
+                                            state.products[index].price) *
+                                        100))
+                                .toStringAsFixed(2),
                           ),
+                          hasDiscount: state.products[index].hasDiscount,
+                          isAvailable: state.products[index].isAvailable,
+                          quantity: state.products[index].quantity,
+                          offerEndDate: state.products[index].endDiscount,
+                          offerStartDate: state.products[index].startDiscount,
                         );
                       },
                     ),
@@ -129,44 +126,37 @@ class _CustomerSeeAllProductsScreenState
                             final FirestoreServices firestoreServices =
                                 FirestoreServices();
                             final AuthService authService = AuthService();
-                            return InkWell(
-                              borderRadius: BorderRadius.circular(10),
-                              onTap: () => Navigator.pushNamed(
-                                context,
-                                '/customerShowProductDetails',
-                                arguments: state.searchResults[index],
+                            return ProductCard(
+                              isAdminProduct: widget.isAdminProduct,
+                              name: state.searchResults[index].name,
+                              price: state.searchResults[index].price,
+                              imageUrl: state.searchResults[index].imageUrl,
+                              product: state.searchResults[index],
+                              onAddToCart: () =>
+                                  firestoreServices.addProductToCart(
+                                    state.searchResults[index],
+                                    authService.currentUser!.uid,
+                                  ),
+                              discountPercentage: double.parse(
+                                (100 -
+                                        ((state
+                                                    .searchResults[index]
+                                                    .discountedPrice /
+                                                state
+                                                    .searchResults[index]
+                                                    .price) *
+                                            100))
+                                    .toStringAsFixed(2),
                               ),
-                              child: ProductCard(
-                                name: state.searchResults[index].name,
-                                price: state.searchResults[index].price,
-                                imageUrl: state.searchResults[index].imageUrl,
-                                product: state.searchResults[index],
-                                onAddToCart: () =>
-                                    firestoreServices.addProductToCart(
-                                      state.searchResults[index],
-                                      authService.currentUser!.uid,
-                                    ),
-                                discountPercentage: double.parse(
-                                  (100 -
-                                          ((state
-                                                      .searchResults[index]
-                                                      .discountedPrice /
-                                                  state
-                                                      .searchResults[index]
-                                                      .price) *
-                                              100))
-                                      .toStringAsFixed(2),
-                                ),
-                                hasDiscount:
-                                    state.searchResults[index].hasDiscount,
-                                isAvailable:
-                                    state.searchResults[index].isAvailable,
-                                quantity: state.searchResults[index].quantity,
-                                offerStartDate:
-                                    state.searchResults[index].startDiscount,
-                                offerEndDate:
-                                    state.searchResults[index].endDiscount,
-                              ),
+                              hasDiscount:
+                                  state.searchResults[index].hasDiscount,
+                              isAvailable:
+                                  state.searchResults[index].isAvailable,
+                              quantity: state.searchResults[index].quantity,
+                              offerStartDate:
+                                  state.searchResults[index].startDiscount,
+                              offerEndDate:
+                                  state.searchResults[index].endDiscount,
                             );
                           },
                         ),
@@ -200,27 +190,30 @@ class CustomerAppBar extends StatelessWidget implements PreferredSizeWidget {
   @override
   Widget build(BuildContext context) {
     return AppBar(
-      backgroundColor: const Color.fromARGB(255, 255, 253, 251), // لون بيج فاتح
+      backgroundColor: Colors.white, // لون بيج فاتح
       elevation: 0,
       title: const Text(
         'All Products',
         style: TextStyle(
-          color: Colors.black,
-          fontSize: 20,
+          color: Color.fromARGB(255, 165, 101, 56),
+          fontSize: 24,
           fontWeight: FontWeight.bold,
         ),
       ),
       centerTitle: true,
-      surfaceTintColor: const Color.fromARGB(255, 255, 253, 251),
-      automaticallyImplyLeading: true,
-      iconTheme: const IconThemeData(color: Colors.black),
+      leading: IconButton(
+        icon: const Icon(
+          Icons.arrow_back_ios_new_rounded,
+          color: Color.fromARGB(255, 165, 101, 56),
+        ),
+        onPressed: () => Navigator.of(context).pop(),
+      ),
+      surfaceTintColor: Colors.transparent,
+      automaticallyImplyLeading: false,
       bottom: PreferredSize(
         preferredSize: const Size.fromHeight(60),
         child: Padding(
-          padding: const EdgeInsetsDirectional.symmetric(
-            horizontal: 16,
-            vertical: 8,
-          ),
+          padding: const EdgeInsetsDirectional.only(start: 16, end: 16),
           child: Container(
             height: 44,
             decoration: BoxDecoration(
@@ -236,11 +229,15 @@ class CustomerAppBar extends StatelessWidget implements PreferredSizeWidget {
             ),
             child: TextField(
               controller: searchController,
+              style: const TextStyle(fontFamily: 'Montserrat'),
               decoration: InputDecoration(
                 hintText: 'Search Products...',
-                hintStyle: TextStyle(color: Colors.grey[600]),
+                hintStyle: TextStyle(color: Color.fromARGB(255, 165, 101, 56)),
                 border: InputBorder.none,
-                prefixIcon: Icon(Icons.search, color: Colors.grey[700]),
+                prefixIcon: Icon(
+                  Icons.search,
+                  color: Color.fromARGB(255, 165, 101, 56),
+                ),
               ),
               onChanged: (value) => onSearchPressed(),
             ),
