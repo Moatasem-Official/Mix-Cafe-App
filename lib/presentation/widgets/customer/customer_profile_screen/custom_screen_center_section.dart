@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mix_cafe_app/bussines_logic/cubits/theme/theme_cubit.dart';
 import 'package:mix_cafe_app/constants/app_colors.dart';
-import 'package:mix_cafe_app/data/helpers/app_helper_functions.dart';
 import 'package:mix_cafe_app/presentation/widgets/customer/customer_profile_screen/custom_account_theme_app_row_item.dart';
 import 'custom_account_addresses_row_item.dart';
 import 'custom_account_language_row_item.dart';
@@ -81,14 +80,6 @@ class _CustomScreenCenterSectionState extends State<CustomScreenCenterSection> {
                             children: [
                               TextField(
                                 controller: widget.addressController,
-                                style: TextStyle(
-                                  fontFamily:
-                                      AppHelperFunctions.isArabic(
-                                        widget.addressController.text ?? '',
-                                      )
-                                      ? 'Cairo'
-                                      : 'Montserrat',
-                                ),
                                 decoration: InputDecoration(
                                   hintText: 'Enter address',
                                   border: OutlineInputBorder(

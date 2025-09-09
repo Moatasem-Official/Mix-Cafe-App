@@ -35,7 +35,13 @@ class _CustomerOffersScreenState extends State<CustomerOffersScreen> {
         backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         surfaceTintColor: AppColors.transparent,
         centerTitle: true,
-        iconTheme: IconThemeData(color: Theme.of(context).iconTheme.color),
+        leading: IconButton(
+          icon: Icon(
+            Icons.arrow_back_ios_new_rounded,
+            color: Theme.of(context).primaryColor,
+          ),
+          onPressed: () => Navigator.of(context).pop(),
+        ),
       ),
       body: BlocBuilder<CustomerOffersScreenCubit, CustomerOffersScreenState>(
         builder: (context, state) {

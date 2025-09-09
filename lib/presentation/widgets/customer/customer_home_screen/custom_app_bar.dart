@@ -54,7 +54,7 @@ class CustomAppBar extends StatelessWidget {
                   options: CarouselOptions(
                     height: 250,
                     aspectRatio: 16 / 9,
-                    viewportFraction: 0.95,
+                    viewportFraction: 1,
                     initialPage: 0,
                     enableInfiniteScroll: state.offers.length > 1,
                     reverse: false,
