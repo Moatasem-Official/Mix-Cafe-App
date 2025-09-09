@@ -172,10 +172,10 @@ class CustomAppBar extends StatelessWidget {
                 onTap: onFilterMealsTapped,
               ),
               CustomFilterRowItem(
-                filterName: 'Desserts',
+                filterName: 'Deserts',
                 filterIcon: Icons.cake,
                 filterId: 5,
-                isSelected: selectedFilter == 'Desserts',
+                isSelected: selectedFilter == 'Deserts',
                 onTap: onFilterDesertsTapped,
               ),
               CustomFilterRowItem(
