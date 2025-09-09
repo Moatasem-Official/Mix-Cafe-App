@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 
 class CustomTextContent extends StatelessWidget {
   const CustomTextContent({
@@ -8,74 +7,72 @@ class CustomTextContent extends StatelessWidget {
     required this.description,
     required this.price,
     required this.rating,
+    required this.accentColor,
     required this.primaryTextColor,
     required this.secondaryTextColor,
-    required this.accentColor,
   });
 
   final String name;
   final String description;
   final double price;
   final double rating;
+  final Color accentColor;
   final Color primaryTextColor;
   final Color secondaryTextColor;
-  final Color accentColor;
 
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsetsDirectional.all(16.0),
+      padding: const EdgeInsets.all(12.0),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             name,
-            maxLines: 1,
+            maxLines: 2,
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
-              fontSize: 20,
               fontWeight: FontWeight.bold,
+              fontSize: 16,
               color: primaryTextColor,
             ),
           ),
-          const SizedBox(height: 6),
+          const SizedBox(height: 4),
+
           Text(
             description,
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
-            style: TextStyle(
-              fontSize: 14,
-              color: secondaryTextColor,
-              height: 1.5,
-            ),
+            style: TextStyle(fontSize: 12, color: secondaryTextColor),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 8),
+
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               Text(
-                "$price EGP",
+                '\$$price',
                 style: TextStyle(
-                  fontSize: price.toString().length > 3 ? 16 : 18,
-                  fontWeight: FontWeight.w700,
+                  fontWeight: FontWeight.bold,
+                  fontSize: 18,
                   color: accentColor,
                 ),
               ),
-              FittedBox(
+
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                decoration: BoxDecoration(
+                  color: Colors.amber.withOpacity(0.2),
+                  borderRadius: BorderRadius.circular(12),
+                ),
                 child: Row(
                   children: [
-                    RatingBarIndicator(
-                      rating: rating,
-                      itemBuilder: (context, index) =>
-                          const Icon(Icons.star, color: Colors.amber),
-                      itemCount: 1,
-                      itemSize: 18.0,
-                    ),
+                    const Icon(Icons.star, color: Colors.amber, size: 16),
                     const SizedBox(width: 4),
                     Text(
                       rating.toString(),
                       style: TextStyle(
-                        fontSize: 14,
                         fontWeight: FontWeight.bold,
                         color: primaryTextColor,
                       ),

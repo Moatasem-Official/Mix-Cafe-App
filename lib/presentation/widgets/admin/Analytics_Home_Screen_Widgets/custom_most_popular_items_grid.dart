@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
-import '../../../../data/model/product_model.dart';
-import 'most_popular_items_card/custom_most_popular_items_card.dart';
+import 'package:mix_cafe_app/presentation/widgets/admin/Analytics_Home_Screen_Widgets/most_popular_items_card/custom_most_popular_items_card.dart';
 import 'dart:math';
+
+import '../../../../data/model/product_model.dart';
 
 class CustomMostPopularItemsGrid extends StatelessWidget {
   const CustomMostPopularItemsGrid({super.key, required this.items});
@@ -10,37 +11,34 @@ class CustomMostPopularItemsGrid extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      decoration: BoxDecoration(borderRadius: BorderRadius.circular(10)),
-      child: Wrap(
-        runSpacing: 10,
-        children: List.generate(
-          min(4, items.length),
-          (index) => SizedBox(
-            width: MediaQuery.of(context).size.width / 2,
-            child: Padding(
-              padding: EdgeInsetsDirectional.only(
-                start: index == 0 || index == 2 ? 15 : 8,
-                end: index == 0 || index == 2 ? 0 : 15,
-              ),
-              child: GestureDetector(
-                onTap: () => Navigator.pushNamed(
-                  context,
-                  '/customerShowProductDetails',
-                  arguments: {'product': items[index], 'isAdminProduct': true},
-                ),
-                child: MostPopularItemsCard(
-                  name: items[index].name,
-                  description: items[index].description,
-                  price: items[index].price,
-                  imagePath: items[index].imageUrl,
-                ),
-              ),
-            ),
-          ),
-        ),
+    return GridView.builder(
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
+      padding: const EdgeInsets.only(left: 16, right: 16, bottom: 16),
+      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: 2,
+        crossAxisSpacing: 16.0,
+        mainAxisSpacing: 16.0,
+        childAspectRatio: 0.75,
       ),
+      itemCount: min(4, items.length),
+      itemBuilder: (context, index) {
+        final item = items[index];
+        return GestureDetector(
+          onTap: () => Navigator.pushNamed(
+            context,
+            '/customerShowProductDetails',
+            arguments: {'product': item, 'isAdminProduct': true},
+          ),
+          child: MostPopularItemsCard(
+            name: item.name,
+            description: item.description,
+            price: item.price,
+            imagePath: item.imageUrl,
+            rating: 4.5,
+          ),
+        );
+      },
     );
   }
 }

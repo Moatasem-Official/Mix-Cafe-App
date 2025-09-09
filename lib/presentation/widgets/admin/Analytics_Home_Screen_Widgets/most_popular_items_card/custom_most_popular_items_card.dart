@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import 'custom_text_content.dart';
 
 class MostPopularItemsCard extends StatelessWidget {
@@ -25,38 +26,36 @@ class MostPopularItemsCard extends StatelessWidget {
     const Color secondaryTextColor = Color(0xFF8D6E63);
     const Color accentColor = Color(0xFF795548);
 
-    return Container(
-      width: double.infinity,
-      decoration: BoxDecoration(
-        color: cardColor,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: Colors.brown.shade100, width: 1), // إطار خفيف
-        boxShadow: [
-          BoxShadow(
-            color: Colors.brown.withOpacity(0.1),
-            blurRadius: 10,
-            offset: const Offset(0, 4),
-          ),
-        ],
-      ),
+    return Material(
+      color: cardColor,
+      borderRadius: BorderRadius.circular(16),
+      elevation: 2,
+      shadowColor: Colors.brown.withOpacity(0.1),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
         children: [
-          // --- قسم الصورة ---
-          ClipRRect(
-            borderRadius: const BorderRadius.vertical(top: Radius.circular(16)),
-            child: Image.network(
-              imagePath,
-              height: 180,
-              width: double.infinity,
-              fit: BoxFit.cover,
-              errorBuilder: (context, error, stackTrace) => Container(
-                height: 180,
-                color: backgroundColor,
-                child: const Icon(
-                  Icons.image_not_supported_outlined,
-                  color: secondaryTextColor,
-                  size: 40,
+          Expanded(
+            child: ClipRRect(
+              borderRadius: const BorderRadius.vertical(
+                top: Radius.circular(16),
+              ),
+              child: Image.network(
+                imagePath,
+                height: double.infinity,
+                width: double.infinity,
+                fit: BoxFit.cover,
+                loadingBuilder: (context, child, loadingProgress) {
+                  if (loadingProgress == null) return child;
+                  return const Center(child: CircularProgressIndicator());
+                },
+                errorBuilder: (context, error, stackTrace) => Container(
+                  color: backgroundColor,
+                  child: const Icon(
+                    Icons.image_not_supported_outlined,
+                    color: secondaryTextColor,
+                    size: 40,
+                  ),
                 ),
               ),
             ),

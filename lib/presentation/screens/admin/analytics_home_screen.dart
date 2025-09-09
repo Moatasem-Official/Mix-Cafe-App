@@ -83,7 +83,7 @@ class _AnalyticsHomeScreenState extends State<AnalyticsHomeScreen> {
             CustomAnalysisContainersRow(),
             CustomAnalysisChart(),
             CustomTitleOfPopularItems(
-              items: context.read<HomeScreenCubit>().bestProducts,
+              items: context.watch<HomeScreenCubit>().bestProducts,
             ),
             BlocBuilder<HomeScreenCubit, HomeScreenState>(
               builder: (context, state) {
