@@ -26,20 +26,27 @@ class _CustomerForgetPasswordScreenState
       children: [
         Scaffold(
           appBar: AppBar(
-            automaticallyImplyLeading: true,
-            surfaceTintColor: Colors.white,
+            surfaceTintColor: Colors.transparent,
             backgroundColor: Colors.white,
             shape: const RoundedRectangleBorder(
               borderRadius: BorderRadius.vertical(bottom: Radius.circular(20)),
             ),
             centerTitle: true,
+            leading: IconButton(
+              icon: const Icon(
+                Icons.arrow_back_ios_new_rounded,
+                color: Color.fromARGB(255, 165, 101, 56),
+              ),
+              onPressed: () {
+                Navigator.of(context).pop();
+              },
+            ),
             title: const Text(
               'Forget Password',
               style: TextStyle(
-                color: Color(0xFF6F4E37),
+                color: Color.fromARGB(255, 165, 101, 56),
                 fontSize: 24,
-                fontWeight: FontWeight.w700,
-                letterSpacing: 2,
+                fontWeight: FontWeight.bold,
               ),
             ),
             elevation: 0,
