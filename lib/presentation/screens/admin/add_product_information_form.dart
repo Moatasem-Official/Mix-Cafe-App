@@ -1,4 +1,5 @@
 import 'package:awesome_snackbar_content/awesome_snackbar_content.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mix_cafe_app/bussines_logic/cubits/admin/categories_screen/cubit/categories_cubit.dart';
@@ -168,8 +169,7 @@ class _ProductInformationFormState extends State<ProductInformationForm> {
                           return;
                         }
                         context.read<CategoriesCubit>().addProduct(
-                          categoryId: widget
-                              .categoryId, // يجب تعديل هذا حسب الفئة المختارة
+                          categoryId: widget.categoryId,
                           name: _formController.nameController.text,
                           description: _formController.descController.text,
                           price: double.parse(
@@ -180,16 +180,19 @@ class _ProductInformationFormState extends State<ProductInformationForm> {
                           ),
                           image: _formController.imageUrl ?? '',
                           startDiscountDate:
-                              _formController.startDateController.text,
-                          endDiscountDate:
-                              _formController.endDateController.text,
+                              _formController.startDate, // DateTime?
                           startDiscountTime:
-                              _formController.startTimeController.text,
+                              _formController.timeStartPicked, // TimeOfDay?
+                          endDiscountDate: _formController.endDate, // DateTime?
                           endDiscountTime:
-                              _formController.endTimeController.text,
-                          discountPercentage: double.tryParse(
-                            _formController.discountPercentageController.text,
-                          ),
+                              _formController.timeEndPicked, // TimeOfDay?
+                          discountPercentage:
+                              double.tryParse(
+                                _formController
+                                    .discountPercentageController
+                                    .text,
+                              ) ??
+                              0,
                           hasDiscount: _formController.isHasDiscount,
                           isAvailable: _formController.isAvailable,
                           isFeatured: _formController.isFeatured,

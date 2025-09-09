@@ -7,7 +7,7 @@ sealed class CategoriesState extends Equatable {
   List<Object> get props => [];
 }
 
-final class CategoriesLoading extends CategoriesState {}
+final class ProductsLoading extends CategoriesState {}
 
 final class EditProductLoading extends CategoriesState {}
 
@@ -58,6 +58,6 @@ final class ProductsError extends CategoriesState {
   const ProductsError(this.errorMessage);
 }
 
-final class CategoriesEmpty extends CategoriesState {}
+final class ProductsEmpty extends CategoriesState {}
 
-final class CategoriesNoInternet extends CategoriesState {}
+final class ProductsNoInternet extends CategoriesState {}

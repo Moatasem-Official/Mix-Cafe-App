@@ -1,21 +1,22 @@
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
+import 'package:flutter/material.dart';
 import '../../../../../data/model/product_model.dart';
 import '../../../../../data/services/firestore/firestore_services.dart';
 
 part 'categories_state.dart';
 
 class CategoriesCubit extends Cubit<CategoriesState> {
-  CategoriesCubit() : super(CategoriesLoading());
+  CategoriesCubit() : super(ProductsLoading());
 
   final FirestoreServices _firestoreServices = FirestoreServices();
 
   Future<void> getProducts(int categoryId) async {
-    emit(CategoriesLoading());
+    emit(ProductsLoading());
     try {
       var products = await _firestoreServices.getProducts(categoryId);
       if (products.isEmpty) {
-        emit(CategoriesEmpty());
+        emit(ProductsEmpty());
       } else {
         if (!isClosed) emit(ProductsLoaded(products));
       }
@@ -31,10 +32,10 @@ class CategoriesCubit extends Cubit<CategoriesState> {
     required double price,
     required int quantity,
     required String image,
-    String? startDiscountDate,
-    String? endDiscountDate,
-    String? startDiscountTime,
-    String? endDiscountTime,
+    DateTime? startDiscountDate,
+    DateTime? endDiscountDate,
+    TimeOfDay? startDiscountTime,
+    TimeOfDay? endDiscountTime,
     double? discountPercentage,
     required bool hasDiscount,
     required bool isAvailable,
@@ -51,6 +52,11 @@ class CategoriesCubit extends Cubit<CategoriesState> {
         price: price,
         quantity: quantity,
         image: image,
+        startDate: startDiscountDate,
+        endDate: endDiscountDate,
+        startTime: startDiscountTime,
+        endTime: endDiscountTime,
+        discountPercentage: discountPercentage,
         hasDiscount: hasDiscount,
         isAvailable: isAvailable,
         isFeatured: isFeatured,
@@ -58,6 +64,14 @@ class CategoriesCubit extends Cubit<CategoriesState> {
         isBestSeller: isBestSeller,
       );
       emit(AddProductSuccess('Product Added Successfully'));
+
+      /// ✅ هات المنتجات بعد الإضافة وحدث الحالة مباشرة
+      final updatedProducts = await _firestoreServices.getProducts(categoryId);
+      if (updatedProducts.isEmpty) {
+        emit(ProductsEmpty());
+      } else {
+        emit(ProductsLoaded(updatedProducts));
+      }
     } catch (e) {
       emit(AddProductError('Failed To Add Product'));
     }
@@ -68,7 +82,14 @@ class CategoriesCubit extends Cubit<CategoriesState> {
     try {
       await _firestoreServices.deleteItem(id, categoryId);
       emit(DeleteProductSuccess('Product Deleted Successfully'));
-      await getProducts(categoryId);
+
+      /// ✅ هات المنتجات بعد الإضافة وحدث الحالة مباشرة
+      final updatedProducts = await _firestoreServices.getProducts(categoryId);
+      if (updatedProducts.isEmpty) {
+        emit(ProductsEmpty());
+      } else {
+        emit(ProductsLoaded(updatedProducts));
+      }
     } catch (e) {
       emit(DeleteProductError('Failed To Delete Product'));
     }

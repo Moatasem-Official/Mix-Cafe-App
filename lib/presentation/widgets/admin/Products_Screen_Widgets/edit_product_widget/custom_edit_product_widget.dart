@@ -53,7 +53,7 @@ class _CustomEditProductWidgetState extends State<CustomEditProductWidget> {
     'Sandwichs',
     'Crepes',
     'Meals',
-    'Deserts',
+    'Desserts',
     'Drinks',
   ];
 

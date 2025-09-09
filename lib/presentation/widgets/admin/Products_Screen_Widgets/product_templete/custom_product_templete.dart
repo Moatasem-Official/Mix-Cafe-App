@@ -12,6 +12,7 @@ class CustomProductTemplate extends StatelessWidget {
     required this.productPrice,
     required this.isHasDiscount,
     required this.discountPrice,
+    this.discountPercentage, // nullable
     required this.onDelete,
     required this.onEdit,
   });
@@ -22,21 +23,22 @@ class CustomProductTemplate extends StatelessWidget {
   final double productPrice;
   final bool isHasDiscount;
   final double discountPrice;
+  final double? discountPercentage; // 👈 nullable
   final Function() onDelete;
   final Function() onEdit;
 
   @override
   Widget build(BuildContext context) {
-    double discountPercentage = 0;
-    if (isHasDiscount && productPrice > 0) {
-      discountPercentage =
-          ((productPrice - discountPrice) / productPrice) * 100;
-    }
+    final safeImage = (imagePath.isEmpty || imagePath == 'null')
+        ? 'https://via.placeholder.com/100'
+        : imagePath;
+
+    final safeDiscount = discountPercentage ?? 0;
 
     return Container(
       margin: const EdgeInsetsDirectional.symmetric(
-        horizontal: 16.0,
-        vertical: 8.0,
+        horizontal: 16,
+        vertical: 8,
       ),
       padding: const EdgeInsetsDirectional.all(12),
       decoration: BoxDecoration(
@@ -54,9 +56,7 @@ class CustomProductTemplate extends StatelessWidget {
               ClipRRect(
                 borderRadius: BorderRadius.circular(12),
                 child: Image.network(
-                  imagePath.isEmpty
-                      ? 'https://via.placeholder.com/100'
-                      : imagePath,
+                  safeImage,
                   width: 100,
                   height: 120,
                   fit: BoxFit.cover,
@@ -68,8 +68,8 @@ class CustomProductTemplate extends StatelessWidget {
                   ),
                 ),
               ),
-              if (isHasDiscount && discountPercentage > 0)
-                CustomOfferPercentage(discountPercentage: discountPercentage),
+              if (isHasDiscount && safeDiscount > 0)
+                CustomOfferPercentage(discountPercentage: safeDiscount),
             ],
           ),
           const SizedBox(width: 16),
