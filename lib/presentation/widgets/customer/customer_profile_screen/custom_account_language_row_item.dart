@@ -88,6 +88,7 @@ class CustomAccountLanguageRowItem extends StatelessWidget {
                         ? AppColors.white
                         : AppColors.grey,
                     fontSize: 16,
+                    fontFamily: 'Cairo',
                   ),
                 ),
               ),

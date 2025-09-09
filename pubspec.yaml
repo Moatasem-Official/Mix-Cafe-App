@@ -61,6 +61,10 @@ flutter:
         - asset: assets/fonts/NotoSans-Regular.ttf
           weight: 700
 
+    - family: Cairo
+      fonts:
+        - asset: assets/fonts/Cairo-Medium.ttf
+
   assets:
     - assets/images/
     - assets/animations/

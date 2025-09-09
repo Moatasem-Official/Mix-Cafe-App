@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:mix_cafe_app/constants/app_colors.dart';
+import 'package:mix_cafe_app/data/helpers/app_helper_functions.dart';
 
 class CustomAccountAddressesRowItem extends StatelessWidget {
   const CustomAccountAddressesRowItem({
@@ -51,6 +52,9 @@ class CustomAccountAddressesRowItem extends StatelessWidget {
                     color: AppColors.grey,
                     fontSize: 16,
                     overflow: TextOverflow.ellipsis,
+                    fontFamily: AppHelperFunctions.isArabic(subtitle ?? '')
+                        ? 'Cairo'
+                        : 'Montserrat',
                   ),
                 ),
               ],

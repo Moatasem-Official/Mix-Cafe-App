@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:mix_cafe_app/constants/app_colors.dart';
+import 'package:mix_cafe_app/data/helpers/app_helper_functions.dart';
 import '../../../../constants/app_assets.dart';
 import 'package:lottie/lottie.dart';
 
@@ -94,6 +95,9 @@ class CustomScreenUpperSection extends StatelessWidget {
                 letterSpacing: 0.2,
                 color: theme.primaryColor,
                 fontSize: 18,
+                fontFamily: AppHelperFunctions.isArabic(name ?? '')
+                    ? 'Cairo'
+                    : 'Montserrat',
               ),
               textAlign: TextAlign.center,
               maxLines: 1,
