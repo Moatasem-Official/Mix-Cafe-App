@@ -57,7 +57,7 @@ class HelperFunctions {
 
     String result = '';
 
-    if (days > 0) result += ' ';
+    if (days > 0) result += '$days Days ';
     if (hours > 0) result += '$hours Hours ';
     if (minutes > 0) result += '$minutes Minutes ';
 

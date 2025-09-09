@@ -11,6 +11,7 @@ class Offer {
   final String imageUrl;
   final DateTime startDate;
   final DateTime endDate;
+  bool isAllowedToOrder;
 
   Offer({
     required this.id,
@@ -19,6 +20,7 @@ class Offer {
     required this.imageUrl,
     required this.startDate,
     required this.endDate,
+    required this.isAllowedToOrder,
   });
 
   static Offer fromMap(Map<String, dynamic> data, String id) {
@@ -29,6 +31,7 @@ class Offer {
       imageUrl: data['imageUrl'],
       startDate: data['startDate'].toDate(),
       endDate: data['endDate'].toDate(),
+      isAllowedToOrder: data['isAllowedToOrder'],
     );
   }
 
@@ -40,6 +43,7 @@ class Offer {
       'imageUrl': imageUrl,
       'startDate': Timestamp.fromDate(startDate),
       'endDate': Timestamp.fromDate(endDate),
+      'isAllowedToOrder': isAllowedToOrder,
     };
   }
 }

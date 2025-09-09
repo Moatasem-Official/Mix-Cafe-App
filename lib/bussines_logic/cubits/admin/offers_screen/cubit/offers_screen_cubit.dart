@@ -20,42 +20,41 @@ class OffersScreenCubit extends Cubit<OffersScreenState> {
   }
 
   Future<void> deleteOffer(String offerId) async {
-    emit(OffersScreenLoading());
+    emit(DeleteOfferLoading());
     try {
       await _firestoreServices.deleteOffer(offerId);
+      emit(DeleteOfferSuccess(message: 'Offer Deleted Successfully'));
       await getOffers();
     } catch (e) {
-      emit(OffersScreenError(e.toString()));
+      emit(DeleteOfferError(message: 'Failed To Delete Offer'));
     }
   }
 
   Future<void> updateOffer(
     String offerId,
-    String imageUrl,
-    String title,
-    String description,
-    DateTime endDate,
+    Map<String, dynamic> updatedData,
   ) async {
-    emit(OffersScreenLoading());
+    if (isClosed) return;
+    emit(UpdateOfferLoading());
     try {
-      await _firestoreServices.updateOffer(
-        offerId,
-        imageUrl,
-        title,
-        description,
-        endDate,
-      );
+      await _firestoreServices.updateOffer(offerId, updatedData);
+      if (isClosed) return;
+      emit(UpdateOfferSuccess(message: 'Offer Updated Successfully'));
+      await getOffers();
     } catch (e) {
-      emit(OffersScreenError(e.toString()));
+      if (isClosed) return;
+      emit(UpdateOfferError(message: 'Failed To Update Offer'));
     }
   }
 
   Future<void> addOffer({required Offer offer}) async {
-    emit(OffersScreenLoading());
+    emit(AddOfferLoading());
     try {
       await _firestoreServices.addOffer(offer: offer);
+      emit(AddOfferSuccess(message: 'Offer Added Successfully'));
+      await getOffers();
     } catch (e) {
-      emit(OffersScreenError(e.toString()));
+      emit(AddOfferError(message: 'Failed To Add Offer'));
     }
   }
 }

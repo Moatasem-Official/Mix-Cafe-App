@@ -707,7 +707,7 @@ class FirestoreServices {
     final FirebaseFirestore firestore = FirebaseFirestore.instance;
 
     try {
-      final docRef = firestore.collection('offers').doc(); // توليد ID يدوي
+      final docRef = firestore.collection('offers').doc();
       final offerId = docRef.id;
 
       final offerData = {
@@ -718,6 +718,7 @@ class FirestoreServices {
         'startDate': Timestamp.fromDate(offer.startDate),
         'endDate': Timestamp.fromDate(offer.endDate),
         'timestamp': FieldValue.serverTimestamp(),
+        'isAllowedToOrder': offer.isAllowedToOrder,
       };
 
       await docRef.set(offerData); // ✅ استخدم set بس هنا
@@ -741,20 +742,12 @@ class FirestoreServices {
   }
 
   Future<void> updateOffer(
-    String offerId, // 🟡 تمرير الـ ID هنا
-    String imageUrl,
-    String title,
-    String description,
-    DateTime endDate,
+    String offerId,
+    Map<String, dynamic> updatedData,
   ) async {
     final FirebaseFirestore firestore = FirebaseFirestore.instance;
     try {
-      await firestore.collection('offers').doc(offerId).update({
-        'imageUrl': imageUrl,
-        'title': title,
-        'description': description,
-        'endDate': Timestamp.fromDate(endDate),
-      });
+      await firestore.collection('offers').doc(offerId).update(updatedData);
       print('✅ Offer updated successfully!');
     } catch (e) {
       print('❌ Error updating offer: $e');

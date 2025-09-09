@@ -1,11 +1,11 @@
 import 'dart:io';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../bussines_logic/cubits/admin/offers_screen/cubit/offers_screen_cubit.dart';
 import '../../../../data/model/offer_model.dart';
 import '../../../../data/services/cloudinary/cloudinary_services.dart';
 import 'helper_functions.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 
 class CustomSaveButton extends StatelessWidget {
   const CustomSaveButton({
@@ -27,7 +27,7 @@ class CustomSaveButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final Color mainColor = const Color.fromARGB(255, 165, 101, 56);
+    final mainColor = const Color.fromARGB(255, 165, 101, 56);
 
     return ElevatedButton(
       style: ElevatedButton.styleFrom(
@@ -36,54 +36,62 @@ class CustomSaveButton extends StatelessWidget {
         padding: const EdgeInsetsDirectional.symmetric(vertical: 14),
       ),
       onPressed: () async {
-        final isValid = HelperFunctions.saveForm(
-          titleController,
-          descController,
-          selectedDate,
-          image,
-          formKey,
-        );
+        if (!HelperFunctions.saveForm(formKey)) return;
 
-        if (isValid) {
-          String imageUrl = '';
+        // ✅ Map بس الحقول اللي اتغيرت
+        final Map<String, dynamic> updatedData = {};
 
-          if (image != null) {
-            final cloudinaryServices = CloudinaryServices();
-            final uploadedUrl = await cloudinaryServices
-                .uploadImageToCloudinary(image!);
-            if (uploadedUrl != null) {
-              imageUrl = uploadedUrl;
-            } else {
-              // فشل رفع الصورة الجديدة
-              ScaffoldMessenger.of(
-                context,
-              ).showSnackBar(const SnackBar(content: Text('فشل رفع الصورة')));
-              return;
-            }
-          } else {
-            // استخدم الصورة القديمة
-            final offer = selectedOffer;
-            if (offer != null && offer.imageUrl != null) {
-              imageUrl = offer.imageUrl!;
-            } else {
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('الصورة غير متوفرة')),
-              );
-              return;
-            }
-          }
-
-          context.read<OffersScreenCubit>().updateOffer(
-            selectedOffer.id,
-            imageUrl,
-            titleController.text,
-            descController.text,
-            selectedDate,
-          );
+        // ✅ العنوان
+        if (titleController.text.trim().isNotEmpty &&
+            titleController.text.trim() != selectedOffer.title) {
+          updatedData['title'] = titleController.text.trim();
         }
+
+        // ✅ الوصف
+        if (descController.text.trim().isNotEmpty &&
+            descController.text.trim() != selectedOffer.description) {
+          updatedData['description'] = descController.text.trim();
+        }
+
+        // ✅ التاريخ
+        if (selectedDate != selectedOffer.endDate) {
+          updatedData['endDate'] = Timestamp.fromDate(selectedDate);
+        }
+
+        // ✅ حالة السماح بالطلب
+        updatedData['isAllowedToOrder'] = selectedOffer.isAllowedToOrder;
+
+        // ✅ الصورة
+        String? imageUrl;
+        if (image != null) {
+          final cloudinaryServices = CloudinaryServices();
+          imageUrl = await cloudinaryServices.uploadImageToCloudinary(image!);
+
+          if (imageUrl == null) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(content: Text('Failed To Upload Image')),
+            );
+            return;
+          }
+          updatedData['imageUrl'] = imageUrl;
+        }
+
+        // 🔴 لو مفيش أي تغيير
+        if (updatedData.isEmpty) {
+          ScaffoldMessenger.of(
+            context,
+          ).showSnackBar(const SnackBar(content: Text('No changes to save')));
+          return;
+        }
+
+        // ✅ ابعت التغييرات
+        context.read<OffersScreenCubit>().updateOffer(
+          selectedOffer.id,
+          updatedData,
+        );
       },
       child: const Text(
-        'حفظ التعديلات',
+        'Save Changes',
         style: TextStyle(
           fontSize: 16,
           fontWeight: FontWeight.bold,

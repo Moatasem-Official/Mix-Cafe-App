@@ -19,7 +19,7 @@ class CustomEndDateListTile extends StatelessWidget {
 
     return ListTile(
       title: Text(
-        'تاريخ الانتهاء: ${DateFormat('yyyy/MM/dd – hh:mm a').format(selectedDate)}',
+        'End Date: ${DateFormat('yyyy/MM/dd – hh:mm a').format(selectedDate)}',
         style: const TextStyle(fontWeight: FontWeight.bold),
       ),
       trailing: Icon(Icons.calendar_month, color: mainColor),
