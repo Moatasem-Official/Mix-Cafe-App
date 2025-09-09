@@ -61,6 +61,8 @@ class OrderModel {
     String? customerImage,
     String? customerPhone,
     String? customerAddress,
+    String? status,
+    String? preparationTime,
   }) {
     return OrderModel(
       userId: userId,
@@ -71,9 +73,9 @@ class OrderModel {
       customerAddress: customerAddress ?? this.customerAddress,
       customerCity: customerCity,
       customerState: customerState,
-      status: status,
+      status: status ?? this.status,
       totalPrice: totalPrice,
-      preparationTime: preparationTime,
+      preparationTime: preparationTime ?? this.preparationTime,
       items: items,
       timestamp: timestamp,
     );

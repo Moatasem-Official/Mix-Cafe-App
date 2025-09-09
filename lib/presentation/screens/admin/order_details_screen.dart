@@ -2,10 +2,10 @@ import 'package:awesome_snackbar_content/awesome_snackbar_content.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:iconly/iconly.dart';
+import 'package:mix_cafe_app/bussines_logic/cubits/admin/orders_management_screen/cubit/orders_management_cubit.dart';
 import 'package:mix_cafe_app/data/helpers/custom_snack_bar.dart';
 import 'package:mix_cafe_app/data/helpers/when_loading_widget.dart';
 import '../../../data/helpers/search_helper.dart';
-import '../../../bussines_logic/cubits/admin/order_details_screen/cubit/order_details_screen_cubit.dart';
 import '../../../data/model/order_model.dart';
 import '../../widgets/admin/Order_details_screen/Build_Action_Panel/action_panel_main_widget.dart';
 import '../../widgets/admin/Order_details_screen/custom_info_panel.dart';
@@ -47,7 +47,7 @@ class _AdminOrderDetailsScreenState extends State<AdminOrderDetailsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocListener<OrderDetailsScreenCubit, OrderDetailsScreenState>(
+    return BlocListener<OrdersManagementCubit, OrdersManagementState>(
       listener: (context, state) {
         if (state is UpdateOrderStatusLoading) {
           setState(() {
@@ -64,6 +64,7 @@ class _AdminOrderDetailsScreenState extends State<AdminOrderDetailsScreen> {
               contentType: ContentType.success,
             ),
           );
+          Navigator.of(context).pop();
         } else if (state is UpdateOrderStatusError) {
           setState(() {
             isLoading = false;
@@ -90,6 +91,7 @@ class _AdminOrderDetailsScreenState extends State<AdminOrderDetailsScreen> {
               contentType: ContentType.success,
             ),
           );
+          Navigator.of(context).pop();
         } else if (state is UpdateOrderPreparationTimeError) {
           setState(() {
             isLoading = false;
@@ -182,14 +184,14 @@ class _AdminOrderDetailsScreenState extends State<AdminOrderDetailsScreen> {
                           if (_estimatedDuration != null &&
                               _currentStatus.isNotEmpty) {
                             context
-                                .read<OrderDetailsScreenCubit>()
+                                .read<OrdersManagementCubit>()
                                 .updateOrderPreparationTime(
                                   widget.order.orderId!,
                                   widget.order.userId!,
                                   _estimatedDuration!,
                                 );
                             context
-                                .read<OrderDetailsScreenCubit>()
+                                .read<OrdersManagementCubit>()
                                 .updateOrderStatus(
                                   widget.order.orderId!,
                                   widget.order.userId!,
@@ -202,7 +204,7 @@ class _AdminOrderDetailsScreenState extends State<AdminOrderDetailsScreen> {
                           } else if (_estimatedDuration != null &&
                               _currentStatus.isEmpty) {
                             context
-                                .read<OrderDetailsScreenCubit>()
+                                .read<OrdersManagementCubit>()
                                 .updateOrderPreparationTime(
                                   widget.order.orderId!,
                                   widget.order.userId!,
@@ -211,7 +213,7 @@ class _AdminOrderDetailsScreenState extends State<AdminOrderDetailsScreen> {
                           } else if (_estimatedDuration == null &&
                               _currentStatus.isNotEmpty) {
                             context
-                                .read<OrderDetailsScreenCubit>()
+                                .read<OrdersManagementCubit>()
                                 .updateOrderStatus(
                                   widget.order.orderId!,
                                   widget.order.userId!,

@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:mix_cafe_app/bussines_logic/cubits/admin/orders_management_screen/cubit/orders_management_cubit.dart';
 import 'package:mix_cafe_app/bussines_logic/cubits/locale/locale_cubit.dart';
 import 'package:mix_cafe_app/bussines_logic/cubits/theme/theme_cubit.dart';
 import 'package:mix_cafe_app/constants/app_theme.dart';
@@ -33,6 +34,9 @@ void main() async {
           ),
           BlocProvider<CustomerOffersScreenCubit>(
             create: (context) => CustomerOffersScreenCubit(),
+          ),
+          BlocProvider<OrdersManagementCubit>(
+            create: (context) => OrdersManagementCubit()..fetchOrders(),
           ),
         ],
         child: DevicePreview(

@@ -129,9 +129,6 @@ class AppRouter {
         return MaterialPageRoute(
           builder: (_) => MultiBlocProvider(
             providers: [
-              BlocProvider<OrdersManagementCubit>(
-                create: (context) => OrdersManagementCubit()..fetchOrders(),
-              ),
               BlocProvider<HomeAnalyticsCubit>(
                 create: (context) => HomeAnalyticsCubit(),
                 child: AnalyticsHomeScreen(),
@@ -144,9 +141,6 @@ class AppRouter {
                     ChartDistributionsAnalysisCubit()
                       ..getAnalyticsDistribution(),
               ),
-              BlocProvider<OrderDetailsScreenCubit>(
-                create: (context) => OrderDetailsScreenCubit(),
-              ),
               BlocProvider<SettingsCubit>(create: (context) => SettingsCubit()),
             ],
             child: const AdminHomeScreen(),
@@ -155,13 +149,8 @@ class AppRouter {
       case adminOrderDetailsScreen:
         final arg = settings.arguments as Map<String, dynamic>;
         return MaterialPageRoute(
-          builder: (_) => BlocProvider<OrderDetailsScreenCubit>(
-            create: (context) => OrderDetailsScreenCubit(),
-            child: AdminOrderDetailsScreen(
-              order: arg['order'],
-              orderId: arg['id'],
-            ),
-          ),
+          builder: (context) =>
+              AdminOrderDetailsScreen(order: arg['order'], orderId: arg['id']),
         );
       case adminAddOfferScreen:
         return MaterialPageRoute(
@@ -240,10 +229,7 @@ class AppRouter {
       case customerOfferDetailsScreen:
         final arg = settings.arguments as Offer;
         return MaterialPageRoute(
-          builder: (_) => BlocProvider<OrderDetailsScreenCubit>(
-            create: (context) => OrderDetailsScreenCubit(),
-            child: CustomerOfferDetailsScreen(offer: arg),
-          ),
+          builder: (_) => CustomerOfferDetailsScreen(offer: arg),
         );
       case customerHomeNavigation:
         return MaterialPageRoute(

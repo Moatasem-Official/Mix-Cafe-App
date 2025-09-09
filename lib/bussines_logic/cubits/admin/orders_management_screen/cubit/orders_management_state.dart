@@ -26,8 +26,33 @@ final class OrdersManagementError extends OrdersManagementState {
 
 final class OrdersManagementFilter extends OrdersManagementState {
   final List<OrderModel> orders;
-  const OrdersManagementFilter(this.orders);
+  final String currentFilter;
+  const OrdersManagementFilter(this.orders, this.currentFilter);
 
   @override
   List<Object> get props => [orders];
+}
+
+final class UpdateOrderStatusLoading extends OrdersManagementState {}
+
+final class UpdateOrderPreparationTimeLoading extends OrdersManagementState {}
+
+final class UpdateOrderStatusSuccess extends OrdersManagementState {
+  final String message;
+  const UpdateOrderStatusSuccess(this.message);
+}
+
+final class UpdateOrderPreparationTimeSuccess extends OrdersManagementState {
+  final String message;
+  const UpdateOrderPreparationTimeSuccess(this.message);
+}
+
+final class UpdateOrderStatusError extends OrdersManagementState {
+  final String message;
+  const UpdateOrderStatusError(this.message);
+}
+
+final class UpdateOrderPreparationTimeError extends OrdersManagementState {
+  final String message;
+  const UpdateOrderPreparationTimeError(this.message);
 }
