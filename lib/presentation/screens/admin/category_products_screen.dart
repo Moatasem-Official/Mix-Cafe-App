@@ -74,7 +74,7 @@ class _CategoryProductsScreenState extends State<CategoryProductsScreen>
               );
             } else if (state is CategoriesEmpty) {
               return Center(child: CustomAdminEmptyProducts());
-            } else if (state is CategoriesError) {
+            } else if (state is ProductsError) {
               return ListView(
                 physics: const AlwaysScrollableScrollPhysics(),
                 children: const [
@@ -82,21 +82,19 @@ class _CategoryProductsScreenState extends State<CategoryProductsScreen>
                   Center(child: Text('Something Went Wrong')),
                 ],
               );
-            } else if (state is CategoriesLoaded) {
-              final products = context.read<CategoriesCubit>().products;
-
+            } else if (state is ProductsLoaded) {
               return ListView.builder(
                 physics: const AlwaysScrollableScrollPhysics(),
                 padding: const EdgeInsetsDirectional.all(8),
-                itemCount: products.length,
+                itemCount: state.products.length,
                 itemBuilder: (context, index) {
                   return CustomProductTemplate(
-                    productName: products[index].name,
-                    productDescription: products[index].description,
-                    productPrice: products[index].price,
-                    imagePath: products[index].imageUrl,
-                    isHasDiscount: products[index].hasDiscount,
-                    discountPrice: products[index].discountedPrice,
+                    productName: state.products[index].name,
+                    productDescription: state.products[index].description,
+                    productPrice: state.products[index].price,
+                    imagePath: state.products[index].imageUrl,
+                    isHasDiscount: state.products[index].hasDiscount,
+                    discountPrice: state.products[index].discountedPrice,
                     onEdit: () {
                       Navigator.push(
                         context,
@@ -104,7 +102,7 @@ class _CategoryProductsScreenState extends State<CategoryProductsScreen>
                           builder: (_) => BlocProvider.value(
                             value: context.read<CategoriesCubit>(),
                             child: CustomEditProductWidget(
-                              productModel: products[index],
+                              productModel: state.products[index],
                               categoryId: widget.categoryId,
                             ),
                           ),
@@ -133,7 +131,7 @@ class _CategoryProductsScreenState extends State<CategoryProductsScreen>
                                   await context
                                       .read<CategoriesCubit>()
                                       .deleteProduct(
-                                        products[index].id,
+                                        state.products[index].id,
                                         widget.categoryId,
                                       );
                                 },

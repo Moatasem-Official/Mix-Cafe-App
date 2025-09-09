@@ -113,7 +113,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                     setState(() {
                       selectedCategory = 'Deserts';
                     });
-                    context.read<HomeScreenCubit>().filterProducts('Deserts');
+                    context.read<HomeScreenCubit>().filterProducts('Desserts');
                   },
                   onFilterDrinksTapped: () {
                     setState(() {

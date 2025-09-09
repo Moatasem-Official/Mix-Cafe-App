@@ -9,19 +9,18 @@ class CategoriesCubit extends Cubit<CategoriesState> {
   CategoriesCubit() : super(CategoriesLoading());
 
   final FirestoreServices _firestoreServices = FirestoreServices();
-  late List<ProductModel> products = [];
 
   Future<void> getProducts(int categoryId) async {
     emit(CategoriesLoading());
     try {
-      products = await _firestoreServices.getProducts(categoryId);
+      var products = await _firestoreServices.getProducts(categoryId);
       if (products.isEmpty) {
         emit(CategoriesEmpty());
       } else {
-        if (!isClosed) emit(CategoriesLoaded(products));
+        if (!isClosed) emit(ProductsLoaded(products));
       }
     } catch (e) {
-      emit(CategoriesError(e.toString()));
+      emit(ProductsError(e.toString()));
     }
   }
 

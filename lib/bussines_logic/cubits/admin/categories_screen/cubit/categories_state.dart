@@ -45,17 +45,17 @@ final class AddProductError extends CategoriesState {
   const AddProductError(this.errorMessage);
 }
 
-final class CategoriesLoaded extends CategoriesState {
-  final List<ProductModel> categories;
-  const CategoriesLoaded(this.categories);
+final class ProductsLoaded extends CategoriesState {
+  final List<ProductModel> products;
+  const ProductsLoaded(this.products);
 
   @override
-  List<Object> get props => [categories];
+  List<Object> get props => [products];
 }
 
-final class CategoriesError extends CategoriesState {
+final class ProductsError extends CategoriesState {
   final String errorMessage;
-  const CategoriesError(this.errorMessage);
+  const ProductsError(this.errorMessage);
 }
 
 final class CategoriesEmpty extends CategoriesState {}
