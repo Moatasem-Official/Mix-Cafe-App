@@ -8,19 +8,26 @@ import '../../widgets/customer/customer_show_product_details/custom_bottom_butto
 import '../../widgets/customer/customer_show_product_details/custom_product_details_container.dart';
 
 class CustomerShowProductScreen extends StatelessWidget {
-  const CustomerShowProductScreen({super.key, required this.productModel});
+  const CustomerShowProductScreen({
+    super.key,
+    required this.productModel,
+    this.isAAdminProduct = false,
+  });
 
   final ProductModel productModel;
+  final bool isAAdminProduct;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      bottomNavigationBar: CustomBottomButton(
-        isAvailable: productModel.isAvailable,
-        onPressed: () {
-          context.read<CartScreenCubit>().addProductToCart(productModel);
-        },
-      ),
+      bottomNavigationBar: isAAdminProduct == true
+          ? null
+          : CustomBottomButton(
+              isAvailable: productModel.isAvailable,
+              onPressed: () {
+                context.read<CartScreenCubit>().addProductToCart(productModel);
+              },
+            ),
       backgroundColor: Colors.white,
       body: Column(
         children: [

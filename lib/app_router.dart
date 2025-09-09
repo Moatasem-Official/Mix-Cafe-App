@@ -202,10 +202,11 @@ class AppRouter {
       case customerCartScreen:
         return MaterialPageRoute(builder: (_) => const CustomerCartScreen());
       case customerShowProductDetails:
-        final ProductModel product = settings.arguments as ProductModel;
+        final args = settings.arguments as Map<String, dynamic>;
         return MaterialPageRoute(
           builder: (_) => CustomerShowProductScreen(
-            productModel: product,
+            productModel: args['product'],
+            isAAdminProduct: args['isAdminProduct'] ?? false,
           ), // Placeholder for product details
         );
       case customerSeeAllProductsScreen:

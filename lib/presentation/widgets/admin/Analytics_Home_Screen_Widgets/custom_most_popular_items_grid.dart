@@ -28,7 +28,7 @@ class CustomMostPopularItemsGrid extends StatelessWidget {
                 onTap: () => Navigator.pushNamed(
                   context,
                   '/customerShowProductDetails',
-                  arguments: items[index],
+                  arguments: {'product': items[index], 'isAdminProduct': true},
                 ),
                 child: MostPopularItemsCard(
                   name: items[index].name,

@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mix_cafe_app/data/helpers/custom_snack_bar.dart';
 import 'package:mix_cafe_app/data/helpers/when_loading_widget.dart';
+import 'package:mix_cafe_app/data/model/product_model.dart';
 import 'package:mix_cafe_app/presentation/widgets/admin/Products_Screen_Widgets/custom_admin_empty_products.dart';
 import '../../widgets/admin/Products_Screen_Widgets/edit_product_widget/custom_edit_product_widget.dart';
 import '../../../bussines_logic/cubits/admin/categories_screen/cubit/categories_cubit.dart';
@@ -124,16 +125,29 @@ class _CategoryProductsScreenState extends State<CategoryProductsScreen>
                       padding: const EdgeInsetsDirectional.all(8),
                       itemCount: state.products.length,
                       itemBuilder: (context, index) {
+                        final product = ProductModel(
+                          name: state.products[index].name,
+                          description: state.products[index].description,
+                          price: state.products[index].price,
+                          imageUrl: state.products[index].imageUrl,
+                          hasDiscount: state.products[index].hasDiscount,
+                          discountedPrice:
+                              state.products[index].discountedPrice,
+                          discountPercentage:
+                              state.products[index].discountPercentage,
+                          isAvailable: state.products[index].isAvailable,
+                          id: state.products[index].id,
+                          category: state.products[index].category,
+                          isBestSeller: state.products[index].isBestSeller,
+                          isFeatured: state.products[index].isFeatured,
+                          isNew: state.products[index].isNew,
+                          quantity: state.products[index].quantity,
+                          startDiscount: state.products[index].startDiscount,
+                          endDiscount: state.products[index].endDiscount,
+                          timestamp: state.products[index].timestamp,
+                        );
                         return CustomProductTemplate(
-                          productName: state.products[index].name,
-                          productDescription: state.products[index].description,
-                          productPrice: state.products[index].price,
-                          imagePath: state.products[index].imageUrl,
-                          isHasDiscount: state.products[index].hasDiscount,
-                          discountPrice: state.products[index].discountedPrice,
-                          discountPercentage: state
-                              .products[index]
-                              .discountPercentage, // 👈 هنا أضفتها
+                          product: product, // 👈 هنا أضفتها
                           onEdit: () {
                             Navigator.push(
                               context,
