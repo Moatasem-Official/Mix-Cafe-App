@@ -45,60 +45,55 @@ class _AdminOrderDetailsScreenState extends State<AdminOrderDetailsScreen> {
     );
   }
 
+  bool _didPop = false;
+
   @override
   Widget build(BuildContext context) {
     return BlocListener<OrdersManagementCubit, OrdersManagementState>(
       listener: (context, state) {
-        if (state is UpdateOrderStatusLoading) {
-          setState(() {
-            isLoading = true;
-          });
-        } else if (state is UpdateOrderStatusSuccess) {
-          setState(() {
-            isLoading = false;
-          });
+        if (state is UpdateOrderStatusLoading ||
+            state is UpdateOrderPreparationTimeLoading) {
+          setState(() => isLoading = true);
+        }
+
+        if (state is UpdateOrderStatusSuccess ||
+            state is UpdateOrderPreparationTimeSuccess) {
+          setState(() => isLoading = false);
+
           ScaffoldMessenger.of(context).showSnackBar(
             CustomSnackBar(
-              message: state.message,
+              message: state is UpdateOrderStatusSuccess
+                  ? state.message
+                  : state is UpdateOrderPreparationTimeSuccess
+                  ? state.message
+                  : 'Operation successful',
               title: 'Success',
               contentType: ContentType.success,
             ),
           );
-          Navigator.of(context).pop();
-        } else if (state is UpdateOrderStatusError) {
-          setState(() {
-            isLoading = false;
-          });
+
+          /// ✅ pop مرة واحدة فقط
+          if (!_didPop) {
+            _didPop = true;
+            Future.microtask(() {
+              if (Navigator.of(context).canPop()) {
+                Navigator.of(context).pop();
+              }
+            });
+          }
+        }
+
+        if (state is UpdateOrderStatusError ||
+            state is UpdateOrderPreparationTimeError) {
+          setState(() => isLoading = false);
+
           ScaffoldMessenger.of(context).showSnackBar(
             CustomSnackBar(
-              message: state.message,
-              title: 'Error',
-              contentType: ContentType.failure,
-            ),
-          );
-        } else if (state is UpdateOrderPreparationTimeLoading) {
-          setState(() {
-            isLoading = true;
-          });
-        } else if (state is UpdateOrderPreparationTimeSuccess) {
-          setState(() {
-            isLoading = false;
-          });
-          ScaffoldMessenger.of(context).showSnackBar(
-            CustomSnackBar(
-              message: state.message,
-              title: 'Success',
-              contentType: ContentType.success,
-            ),
-          );
-          Navigator.of(context).pop();
-        } else if (state is UpdateOrderPreparationTimeError) {
-          setState(() {
-            isLoading = false;
-          });
-          ScaffoldMessenger.of(context).showSnackBar(
-            CustomSnackBar(
-              message: state.message,
+              message: state is UpdateOrderStatusError
+                  ? state.message
+                  : state is UpdateOrderPreparationTimeError
+                  ? state.message
+                  : 'An error occurred',
               title: 'Error',
               contentType: ContentType.failure,
             ),
