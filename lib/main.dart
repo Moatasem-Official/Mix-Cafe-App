@@ -7,8 +7,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:mix_cafe_app/bussines_logic/cubits/admin/orders_management_screen/cubit/orders_management_cubit.dart';
 import 'package:mix_cafe_app/bussines_logic/cubits/locale/locale_cubit.dart';
+import 'package:mix_cafe_app/bussines_logic/cubits/sharedPrefference/shared_pref_cubit.dart';
 import 'package:mix_cafe_app/bussines_logic/cubits/theme/theme_cubit.dart';
 import 'package:mix_cafe_app/constants/app_theme.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'bussines_logic/cubits/customer/Offers_Screen/cubit/customer_offers_screen_cubit.dart';
 import 'bussines_logic/cubits/customer/cart_screen/cubit/cart_screen_cubit.dart';
 import 'app_router.dart';
@@ -17,6 +19,7 @@ import 'firebase_options.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  final prefs = await SharedPreferences.getInstance();
   await EasyLocalization.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 
@@ -29,6 +32,9 @@ void main() async {
         providers: [
           BlocProvider<LocaleCubit>(create: (_) => LocaleCubit()),
           BlocProvider<ThemeCubit>(create: (_) => ThemeCubit()),
+          BlocProvider<SharedPrefCubit>(
+            create: (_) => SharedPrefCubit()..loadPrefs(prefs),
+          ),
           BlocProvider<CartScreenCubit>(
             create: (context) => CartScreenCubit()..getCartProducts(),
           ),

@@ -1,6 +1,8 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:mix_cafe_app/bussines_logic/cubits/sharedPrefference/shared_pref_cubit.dart';
 import '../../constants/app_assets.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -20,57 +22,53 @@ class _SplashScreenState extends State<SplashScreen> {
   }
 
   Future<void> _loadUserRoleAndNavigate() async {
-    // Warten Sie 2 Sekunden, damit der Splash-Screen sichtbar ist (gute UX)
+    // نخلي السبلاتش باين شوية
     await Future.delayed(const Duration(seconds: 2));
 
-    // Prüfen Sie nach der Verzögerung, ob das Widget noch im Widget-Baum ist
     if (!mounted) return;
 
     final currentUser = FirebaseAuth.instance.currentUser;
+    final sharedPref = context.read<SharedPrefCubit>();
 
-    // Fall 1: Kein Benutzer ist angemeldet
+    // 🟢 الحالة الأولى: مفيش يوزر مسجل دخول
     if (currentUser == null) {
-      Navigator.pushReplacementNamed(context, '/onboardingScreen');
+      if (!sharedPref.isOnBoardingSeen) {
+        Navigator.pushReplacementNamed(context, '/onboardingScreen');
+      } else {
+        Navigator.pushReplacementNamed(context, '/customerLogin');
+      }
       return;
     }
 
-    // Fall 2: Ein Benutzer ist angemeldet, holen Sie seine Rolle
+    // 🟢 الحالة الثانية: فيه يوزر → نجيب الـ role من Firestore
     try {
       final userDoc = await FirebaseFirestore.instance
           .collection('users')
           .doc(currentUser.uid)
           .get();
 
-      // Erneut prüfen, ob das Widget nach dem Firestore-Aufruf noch vorhanden ist
       if (!mounted) return;
 
-      // Sicherstellen, dass das Benutzerdokument existiert
       if (userDoc.exists && userDoc.data() != null) {
         final role = userDoc.data()!['userRole'];
 
         if (role == 'admin') {
           Navigator.pushReplacementNamed(context, '/adminHomeScreen');
         } else if (role == 'customer') {
-          // Korrekte Navigation für Kunden
           if (currentUser.emailVerified) {
             Navigator.pushReplacementNamed(context, '/customerHomeNavigation');
           } else {
             Navigator.pushReplacementNamed(context, '/customerLogin');
           }
         } else {
-          // Die Rolle ist ungültig oder null
           Navigator.pushReplacementNamed(context, '/onboardingScreen');
         }
       } else {
-        // Das Benutzerdokument existiert nicht in Firestore
-        // Dies verhindert einen Absturz, wenn 'userRole' nicht gefunden wird
         Navigator.pushReplacementNamed(context, '/onboardingScreen');
       }
     } catch (e) {
-      // Fehler bei Firestore-Aufrufen (z.B. Netzwerkprobleme) abfangen
       if (!mounted) return;
-      debugPrint("Fehler beim Laden der Benutzerdaten: $e");
-      // Leiten Sie den Benutzer zu einer sicheren Fallback-Seite
+      debugPrint("❌ خطأ في Firestore: $e");
       Navigator.pushReplacementNamed(context, '/onboardingScreen');
     }
   }

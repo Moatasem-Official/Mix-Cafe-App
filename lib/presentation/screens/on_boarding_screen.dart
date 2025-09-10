@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:mix_cafe_app/bussines_logic/cubits/sharedPrefference/shared_pref_cubit.dart';
 import '../../constants/app_constants.dart';
 import '../widgets/on_boarding_screen/custom_dots_indicator.dart';
 import '../widgets/on_boarding_screen/custom_get_started_button.dart';
@@ -60,7 +62,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 shadowColor: Colors.transparent,
                 overlayColor: Colors.transparent,
               ),
-              onPressed: () => _goToHome(context),
+              onPressed: () {
+                context.read<SharedPrefCubit>().setOnBoardingSeen();
+                _goToHome(context);
+              },
               child: const Text(
                 'Skip',
                 style: TextStyle(
@@ -83,7 +88,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   CustomNextButton(pageController: _pageController)
                 else
                   CustomGetStartedButton(
-                    onGetStarted: () => _goToHome(context),
+                    onGetStarted: () {
+                      context.read<SharedPrefCubit>().setOnBoardingSeen();
+                      _goToHome(context);
+                    },
                   ),
               ],
             ),
