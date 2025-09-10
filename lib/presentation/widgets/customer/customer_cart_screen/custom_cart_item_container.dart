@@ -121,7 +121,54 @@ class CustomCartItemContainer extends StatelessWidget {
             ),
             const SizedBox(width: 10),
             IconButton(
-              onPressed: onDelete,
+              onPressed: () async {
+                final shouldProceed = await showDialog<bool>(
+                  context: context,
+                  builder: (context) => AlertDialog(
+                    title: Icon(
+                      Icons.delete_forever,
+                      color: AppColors.kPrimary,
+                      size: 40,
+                    ),
+                    content: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          'Delete Item',
+                          style: TextStyle(
+                            fontSize: 20,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        const SizedBox(height: 16),
+                        Text(
+                          'Are you sure you want to delete this item from the cart?',
+                          style: TextStyle(fontSize: 16),
+                        ),
+                      ],
+                    ),
+                    actions: [
+                      TextButton(
+                        onPressed: () => Navigator.pop(context, false),
+                        child: Text(
+                          'Cancel',
+                          style: TextStyle(color: AppColors.grey600),
+                        ),
+                      ),
+                      TextButton(
+                        onPressed: () => Navigator.pop(context, true),
+                        child: Text(
+                          'Delete',
+                          style: TextStyle(color: AppColors.kPrimary),
+                        ),
+                      ),
+                    ],
+                  ),
+                );
+                if (shouldProceed == true) {
+                  onDelete();
+                }
+              },
               icon: const Icon(Icons.delete_outline),
               color: AppColors.grey600,
             ),

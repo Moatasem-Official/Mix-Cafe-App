@@ -102,7 +102,7 @@ class CustomCheckoutContainer extends StatelessWidget {
                           vertical: 12,
                         ),
                         decoration: BoxDecoration(
-                          color: AppColors.cartCheckOutContainerPriceColor,
+                          color: AppColors.cartCheckOutContainerColor,
                           borderRadius: BorderRadius.circular(16),
                         ),
                         child: _buildPriceRow(
