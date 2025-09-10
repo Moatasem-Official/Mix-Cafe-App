@@ -56,7 +56,11 @@ class _SelectUserRoleScreenState extends State<SelectUserRoleScreen> {
 
                 CustomUserRoleContainer(
                   buttonText: 'ADMIN',
-                  onTap: () => Navigator.pushNamed(context, '/adminLogin'),
+                  onTap: () => Navigator.pushNamedAndRemoveUntil(
+                    context,
+                    '/adminLogin',
+                    (Route<dynamic> route) => false,
+                  ),
                   imagePath: Assets.mixCafeAdminImage,
                 ),
 
@@ -65,7 +69,11 @@ class _SelectUserRoleScreenState extends State<SelectUserRoleScreen> {
                 // زر العميل
                 CustomUserRoleContainer(
                   buttonText: 'CUSTOMER',
-                  onTap: () => Navigator.pushNamed(context, '/customerLogin'),
+                  onTap: () => Navigator.pushNamedAndRemoveUntil(
+                    context,
+                    '/customerLogin',
+                    (Route<dynamic> route) => false,
+                  ),
                   imagePath: Assets.mixCafeCustomerImage,
                 ),
               ],
