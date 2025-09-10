@@ -7,6 +7,7 @@ import 'package:awesome_snackbar_content/awesome_snackbar_content.dart';
 import 'package:mix_cafe_app/constants/app_colors.dart';
 import 'package:mix_cafe_app/data/helpers/custom_snack_bar.dart';
 import 'package:mix_cafe_app/data/helpers/when_loading_widget.dart';
+import 'package:mix_cafe_app/presentation/widgets/customer/customer_profile_screen/customer_log_out_widget.dart';
 import '../../../data/helpers/image_helper.dart';
 import '../../../data/model/user_model.dart';
 import '../../../data/services/auth/auth_service.dart';
@@ -218,27 +219,12 @@ class _CustomerProfileScreenState extends State<CustomerProfileScreen> {
                           onTap: () async {
                             final shouldProceed = await showDialog<bool>(
                               context: context,
-                              builder: (context) => AlertDialog(
-                                title: const Text('Logout'),
-                                content: const Text(
-                                  'Are you sure you want to logout ?',
-                                ),
-                                actions: [
-                                  TextButton(
-                                    onPressed: () =>
-                                        Navigator.pop(context, false),
-                                    child: const Text('Cancel'),
-                                  ),
-                                  TextButton(
-                                    onPressed: () =>
-                                        Navigator.pop(context, true),
-                                    child: const Text('Logout'),
-                                  ),
-                                ],
-                              ),
+                              builder: (context) => CustomerLogOutWidget(),
                             );
-                            if (shouldProceed == true) {
-                              context.read<ProfileCubit>().signOut();
+                            if (shouldProceed ?? false) {
+                              if (mounted) {
+                                context.read<ProfileCubit>().signOut();
+                              }
                             }
                           },
                           child: Padding(
