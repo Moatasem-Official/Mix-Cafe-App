@@ -77,8 +77,8 @@ class HelperFunctions {
       isFeatured: product.isFeatured,
       isNew: product.isNew,
       selectedCategory: product.category,
-      startDate: product.startDiscount!,
-      endDate: product.endDiscount!,
+      startDate: product.startDiscount ?? DateTime.now(),
+      endDate: product.endDiscount ?? DateTime.now(),
     );
   }
 }

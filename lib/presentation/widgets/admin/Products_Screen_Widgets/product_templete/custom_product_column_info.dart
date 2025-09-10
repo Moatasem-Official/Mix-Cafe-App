@@ -25,7 +25,7 @@ class CustomProductColumnInfo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Flexible(
+    return Expanded(
       child: SizedBox(
         height: 135,
         child: Column(
@@ -49,10 +49,12 @@ class CustomProductColumnInfo extends StatelessWidget {
               style: TextStyle(fontSize: 13, color: Colors.grey.shade600),
             ),
             const SizedBox(height: 8),
-            CustomPriceInfo(
-              productPrice: productPrice,
-              isHasDiscount: isHasDiscount,
-              discountPrice: discountPrice,
+            FittedBox(
+              child: CustomPriceInfo(
+                productPrice: productPrice,
+                isHasDiscount: isHasDiscount,
+                discountPrice: discountPrice,
+              ),
             ),
             const Spacer(),
             Row(

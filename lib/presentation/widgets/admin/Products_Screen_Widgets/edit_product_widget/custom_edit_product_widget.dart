@@ -120,16 +120,23 @@ class _CustomEditProductWidgetState extends State<CustomEditProductWidget> {
           child: Scaffold(
             backgroundColor: Colors.white,
             appBar: AppBar(
-              surfaceTintColor: Colors.white,
-              automaticallyImplyLeading: true,
+              surfaceTintColor: Colors.transparent,
+              automaticallyImplyLeading: false,
               backgroundColor: Colors.white,
+              leading: IconButton(
+                icon: const Icon(
+                  Icons.arrow_back_ios_new_rounded,
+                  color: Color.fromARGB(255, 165, 101, 56),
+                ),
+                onPressed: () => Navigator.of(context).pop(),
+              ),
               centerTitle: true,
               title: Text(
                 overflow: TextOverflow.ellipsis,
                 'Edit Product',
                 style: TextStyle(
-                  color: Color(0xFF6F4E37),
-                  fontSize: 20,
+                  color: Color.fromARGB(255, 165, 101, 56),
+                  fontSize: 24,
                   fontWeight: FontWeight.bold,
                 ),
               ),

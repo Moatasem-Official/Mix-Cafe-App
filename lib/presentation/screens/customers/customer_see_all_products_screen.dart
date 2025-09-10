@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:mix_cafe_app/bussines_logic/cubits/customer/cart_screen/cubit/cart_screen_cubit.dart';
+import 'package:mix_cafe_app/data/helpers/when_loading_widget.dart';
 import 'package:mix_cafe_app/presentation/widgets/customer/customer_see_all_products/custom_empty_search_widget.dart';
 import '../../../bussines_logic/cubits/customer/see_all_products_screen/cubit/see_all_products_cubit.dart';
 import '../../../data/model/product_model.dart';
-import '../../../data/services/auth/auth_service.dart';
-import '../../../data/services/firestore/firestore_services.dart';
 import '../../widgets/customer/customer_see_all_products/custom_product_card.dart';
 
 class CustomerSeeAllProductsScreen extends StatefulWidget {
@@ -38,141 +38,166 @@ class _CustomerSeeAllProductsScreenState
     super.dispose();
   }
 
+  bool isLoading = false;
+
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: CustomerAppBar(
-        searchController: searchController,
-        onSearchPressed: () {
-          context.read<SeeAllProductsCubit>().searchProducts(
-            searchController.text,
-            widget.products,
-          );
-        },
-      ),
-      backgroundColor: const Color.fromARGB(255, 255, 253, 251),
-      body: SingleChildScrollView(
-        child: BlocBuilder<SeeAllProductsCubit, SeeAllProductsState>(
-          builder: (context, state) {
-            if (state is SeeAllProductsLoading) {
-              return SizedBox(
-                height:
-                    MediaQuery.of(context).size.height - kToolbarHeight - 60,
-                child: const Center(
-                  child: CircularProgressIndicator(
-                    color: Color.fromARGB(255, 165, 101, 56),
-                  ),
-                ),
-              );
-            } else if (state is SeeAllProductsLoaded) {
-              return Column(
-                children: [
-                  Padding(
-                    padding: const EdgeInsetsDirectional.all(16.0),
-                    child: ListView.builder(
-                      shrinkWrap: true,
-                      physics: const NeverScrollableScrollPhysics(),
-                      itemCount: widget.products.length,
-                      itemBuilder: (context, index) {
-                        final FirestoreServices firestoreServices =
-                            FirestoreServices();
-                        final AuthService authService = AuthService();
-                        return ProductCard(
-                          isAdminProduct: widget.isAdminProduct,
-                          name: widget.products[index].name,
-                          price: widget.products[index].price,
-                          imageUrl: widget.products[index].imageUrl,
-                          product: widget.products[index],
-                          onAddToCart: () => firestoreServices.addProductToCart(
-                            widget.products[index],
-                            authService.currentUser!.uid,
-                          ),
-                          discountPercentage: double.parse(
-                            (100 -
-                                    ((state.products[index].discountedPrice /
-                                            state.products[index].price) *
-                                        100))
-                                .toStringAsFixed(2),
-                          ),
-                          hasDiscount: state.products[index].hasDiscount,
-                          isAvailable: state.products[index].isAvailable,
-                          quantity: state.products[index].quantity,
-                          offerEndDate: state.products[index].endDiscount,
-                          offerStartDate: state.products[index].startDiscount,
-                        );
-                      },
-                    ),
-                  ),
-                ],
-              );
-            } else if (state is SeeAllProductsSearch) {
-              if (state.searchResults.isEmpty) {
-                return SizedBox(
-                  height:
-                      MediaQuery.of(context).size.height - kToolbarHeight - 60,
-                  child: const Center(child: CustomEmptySearchWidget()),
+    return BlocListener<CartScreenCubit, CartScreenState>(
+      listener: (context, state) {
+        if (state is AddProductToCartLoading) {
+          if (!mounted) return;
+          setState(() {
+            isLoading = true;
+          });
+        } else {
+          if (!mounted) return;
+          setState(() {
+            isLoading = false;
+          });
+        }
+      },
+      child: Stack(
+        children: [
+          Scaffold(
+            appBar: CustomerAppBar(
+              searchController: searchController,
+              onSearchPressed: () {
+                context.read<SeeAllProductsCubit>().searchProducts(
+                  searchController.text,
+                  widget.products,
                 );
-              } else {
-                return SizedBox(
-                  height: MediaQuery.of(context).size.height,
-                  child: Column(
-                    children: [
-                      Padding(
-                        padding: const EdgeInsetsDirectional.all(16.0),
-                        child: ListView.builder(
-                          shrinkWrap: true,
-                          physics: const NeverScrollableScrollPhysics(),
-                          itemCount: state.searchResults.length,
-                          itemBuilder: (context, index) {
-                            final FirestoreServices firestoreServices =
-                                FirestoreServices();
-                            final AuthService authService = AuthService();
-                            return ProductCard(
-                              isAdminProduct: widget.isAdminProduct,
-                              name: state.searchResults[index].name,
-                              price: state.searchResults[index].price,
-                              imageUrl: state.searchResults[index].imageUrl,
-                              product: state.searchResults[index],
-                              onAddToCart: () =>
-                                  firestoreServices.addProductToCart(
-                                    state.searchResults[index],
-                                    authService.currentUser!.uid,
-                                  ),
-                              discountPercentage: double.parse(
-                                (100 -
-                                        ((state
-                                                    .searchResults[index]
-                                                    .discountedPrice /
-                                                state
-                                                    .searchResults[index]
-                                                    .price) *
-                                            100))
-                                    .toStringAsFixed(2),
-                              ),
-                              hasDiscount:
-                                  state.searchResults[index].hasDiscount,
-                              isAvailable:
-                                  state.searchResults[index].isAvailable,
-                              quantity: state.searchResults[index].quantity,
-                              offerStartDate:
-                                  state.searchResults[index].startDiscount,
-                              offerEndDate:
-                                  state.searchResults[index].endDiscount,
-                            );
-                          },
+              },
+            ),
+            backgroundColor: const Color.fromARGB(255, 255, 253, 251),
+            body: SingleChildScrollView(
+              child: BlocBuilder<SeeAllProductsCubit, SeeAllProductsState>(
+                builder: (context, state) {
+                  if (state is SeeAllProductsLoading) {
+                    return SizedBox(
+                      height:
+                          MediaQuery.of(context).size.height -
+                          kToolbarHeight -
+                          60,
+                      child: const Center(
+                        child: CircularProgressIndicator(
+                          color: Color.fromARGB(255, 165, 101, 56),
                         ),
                       ),
-                    ],
-                  ),
-                );
-              }
-            } else if (state is SeeAllProductsError) {
-              return Center(child: Text(state.message));
-            } else {
-              return const Center(child: Text('Something went wrong!'));
-            }
-          },
-        ),
+                    );
+                  } else if (state is SeeAllProductsLoaded) {
+                    return Column(
+                      children: [
+                        Padding(
+                          padding: const EdgeInsetsDirectional.all(16.0),
+                          child: ListView.builder(
+                            shrinkWrap: true,
+                            physics: const NeverScrollableScrollPhysics(),
+                            itemCount: widget.products.length,
+                            itemBuilder: (context, index) {
+                              return ProductCard(
+                                isAdminProduct: widget.isAdminProduct,
+                                name: widget.products[index].name,
+                                price: widget.products[index].price,
+                                imageUrl: widget.products[index].imageUrl,
+                                product: widget.products[index],
+                                onAddToCart: () => context
+                                    .read<CartScreenCubit>()
+                                    .addProductToCart(state.products[index]),
+                                discountPercentage: double.parse(
+                                  (100 -
+                                          ((state
+                                                      .products[index]
+                                                      .discountedPrice /
+                                                  state.products[index].price) *
+                                              100))
+                                      .toStringAsFixed(2),
+                                ),
+                                hasDiscount: state.products[index].hasDiscount,
+                                isAvailable: state.products[index].isAvailable,
+                                quantity: state.products[index].quantity,
+                                offerEndDate: state.products[index].endDiscount,
+                                offerStartDate:
+                                    state.products[index].startDiscount,
+                              );
+                            },
+                          ),
+                        ),
+                      ],
+                    );
+                  } else if (state is SeeAllProductsSearch) {
+                    if (state.searchResults.isEmpty) {
+                      return SizedBox(
+                        height:
+                            MediaQuery.of(context).size.height -
+                            kToolbarHeight -
+                            60,
+                        child: const Center(child: CustomEmptySearchWidget()),
+                      );
+                    } else {
+                      return SizedBox(
+                        height: MediaQuery.of(context).size.height,
+                        child: Column(
+                          children: [
+                            Padding(
+                              padding: const EdgeInsetsDirectional.all(16.0),
+                              child: ListView.builder(
+                                shrinkWrap: true,
+                                physics: const NeverScrollableScrollPhysics(),
+                                itemCount: state.searchResults.length,
+                                itemBuilder: (context, index) {
+                                  return ProductCard(
+                                    isAdminProduct: widget.isAdminProduct,
+                                    name: state.searchResults[index].name,
+                                    price: state.searchResults[index].price,
+                                    imageUrl:
+                                        state.searchResults[index].imageUrl,
+                                    product: state.searchResults[index],
+                                    onAddToCart: () => context
+                                        .read<CartScreenCubit>()
+                                        .addProductToCart(
+                                          state.searchResults[index],
+                                        ),
+                                    discountPercentage: double.parse(
+                                      (100 -
+                                              ((state
+                                                          .searchResults[index]
+                                                          .discountedPrice /
+                                                      state
+                                                          .searchResults[index]
+                                                          .price) *
+                                                  100))
+                                          .toStringAsFixed(2),
+                                    ),
+                                    hasDiscount:
+                                        state.searchResults[index].hasDiscount,
+                                    isAvailable:
+                                        state.searchResults[index].isAvailable,
+                                    quantity:
+                                        state.searchResults[index].quantity,
+                                    offerStartDate: state
+                                        .searchResults[index]
+                                        .startDiscount,
+                                    offerEndDate:
+                                        state.searchResults[index].endDiscount,
+                                  );
+                                },
+                              ),
+                            ),
+                          ],
+                        ),
+                      );
+                    }
+                  } else if (state is SeeAllProductsError) {
+                    return Center(child: Text(state.message));
+                  } else {
+                    return const Center(child: Text('Something went wrong!'));
+                  }
+                },
+              ),
+            ),
+          ),
+          isLoading ? WhenLoadingLogInWidget() : const SizedBox.shrink(),
+        ],
       ),
     );
   }

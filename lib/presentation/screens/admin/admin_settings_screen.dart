@@ -38,6 +38,7 @@ class _AdminSettingsScreenState extends State<AdminSettingsScreen> {
 
   Future<void> _loadAdminSettings() async {
     await _settingsService.fetchAdminSettings();
+    if (!mounted) return;
     setState(() {
       isOrdersActivated = _settingsService.isOrdersActivated ?? true;
       adminEmail = _settingsService.adminEmail ?? '';
@@ -54,10 +55,12 @@ class _AdminSettingsScreenState extends State<AdminSettingsScreen> {
     return BlocListener<SettingsCubit, SettingsState>(
       listener: (context, state) {
         if (state is SettingsSignOutLoading) {
+          if (!mounted) return;
           setState(() {
             isLoading = true;
           });
         } else if (state is SettingsSignOutSuccess) {
+          if (!mounted) return;
           setState(() => isLoading = false);
           ScaffoldMessenger.of(context).showSnackBar(
             CustomSnackBar(
@@ -76,6 +79,7 @@ class _AdminSettingsScreenState extends State<AdminSettingsScreen> {
             }
           });
         } else if (state is SettingsSignOutError) {
+          if (!mounted) return;
           setState(() => isLoading = false);
           ScaffoldMessenger.of(context).showSnackBar(
             CustomSnackBar(
@@ -116,6 +120,7 @@ class _AdminSettingsScreenState extends State<AdminSettingsScreen> {
                     CafeSettingsContainer(
                       isOrdersActivated: isOrdersActivated,
                       onOrdersSwitchChanged: (value) {
+                        if (!mounted) return;
                         setState(() {
                           isOrdersActivated = value;
                           _authService.updateField(

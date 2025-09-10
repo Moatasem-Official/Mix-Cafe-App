@@ -44,7 +44,7 @@ class CustomProductContainer extends StatelessWidget {
       borderRadius: BorderRadius.circular(20),
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 250),
-        height: 315,
+        height: 340,
         width: 190,
         margin: const EdgeInsetsDirectional.all(8),
         decoration: BoxDecoration(

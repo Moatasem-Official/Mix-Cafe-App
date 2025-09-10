@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mix_cafe_app/constants/app_colors.dart';
 
 import 'custom_text_content.dart';
 
@@ -47,7 +48,12 @@ class MostPopularItemsCard extends StatelessWidget {
                 fit: BoxFit.cover,
                 loadingBuilder: (context, child, loadingProgress) {
                   if (loadingProgress == null) return child;
-                  return const Center(child: CircularProgressIndicator());
+                  return const Center(
+                    child: CircularProgressIndicator(
+                      color: AppColors.kPrimary,
+                      strokeWidth: 2,
+                    ),
+                  );
                 },
                 errorBuilder: (context, error, stackTrace) => Container(
                   color: backgroundColor,

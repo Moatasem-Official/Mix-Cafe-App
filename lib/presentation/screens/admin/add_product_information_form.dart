@@ -157,17 +157,60 @@ class _ProductInformationFormState extends State<ProductInformationForm> {
                     onAddProduct: () {
                       if (_formController.formKey.currentState!.validate()) {
                         _formController.formKey.currentState!.save();
+
                         if (_formController.imageUrl == null ||
                             _formController.imageUrl!.isEmpty) {
                           ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(
-                              content: Text(
-                                'Please select an image for the product.',
-                              ),
+                            CustomSnackBar(
+                              message: 'Please select an image',
+                              title: 'Warning',
+                              contentType: ContentType.warning,
                             ),
                           );
                           return;
                         }
+
+                        if (_formController.startDate != null &&
+                            _formController.endDate != null &&
+                            _formController.startDate!.isAfter(
+                              _formController.endDate!,
+                            )) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            CustomSnackBar(
+                              message: 'Start date must be before End date',
+                              title: 'Warning',
+                              contentType: ContentType.warning,
+                            ),
+                          );
+                          return;
+                        }
+
+                        if (_formController.startDate != null &&
+                            _formController.endDate != null &&
+                            _formController.startDate!.isAtSameMomentAs(
+                              _formController.endDate!,
+                            ) &&
+                            _formController.timeStartPicked != null &&
+                            _formController.timeEndPicked != null) {
+                          final startMinutes =
+                              _formController.timeStartPicked!.hour * 60 +
+                              _formController.timeStartPicked!.minute;
+                          final endMinutes =
+                              _formController.timeEndPicked!.hour * 60 +
+                              _formController.timeEndPicked!.minute;
+
+                          if (startMinutes >= endMinutes) {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              CustomSnackBar(
+                                message: 'Start time must be before End time',
+                                title: 'Warning',
+                                contentType: ContentType.warning,
+                              ),
+                            );
+                            return;
+                          }
+                        }
+
                         context.read<CategoriesCubit>().addProduct(
                           categoryId: widget.categoryId,
                           name: _formController.nameController.text,
@@ -179,13 +222,10 @@ class _ProductInformationFormState extends State<ProductInformationForm> {
                             _formController.quantityController.text,
                           ),
                           image: _formController.imageUrl ?? '',
-                          startDiscountDate:
-                              _formController.startDate, // DateTime?
-                          startDiscountTime:
-                              _formController.timeStartPicked, // TimeOfDay?
-                          endDiscountDate: _formController.endDate, // DateTime?
-                          endDiscountTime:
-                              _formController.timeEndPicked, // TimeOfDay?
+                          startDiscountDate: _formController.startDate,
+                          startDiscountTime: _formController.timeStartPicked,
+                          endDiscountDate: _formController.endDate,
+                          endDiscountTime: _formController.timeEndPicked,
                           discountPercentage:
                               double.tryParse(
                                 _formController

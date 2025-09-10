@@ -30,7 +30,10 @@ class CustomScrollViewWidget extends StatelessWidget {
             onTap: () => Navigator.pushNamed(
               context,
               '/customerSeeAllProductsScreen',
-              arguments: featuredProducts,
+              arguments: {
+                'products': featuredProducts,
+                'isAdminProduct': false,
+              },
             ),
             numberOfProducts: featuredProducts.length,
           ),
@@ -53,7 +56,7 @@ class CustomScrollViewWidget extends StatelessWidget {
             onTap: () => Navigator.pushNamed(
               context,
               '/customerSeeAllProductsScreen',
-              arguments: bestProducts,
+              arguments: {'products': bestProducts, 'isAdminProduct': false},
             ),
             numberOfProducts: bestProducts.length,
           ),
@@ -76,7 +79,7 @@ class CustomScrollViewWidget extends StatelessWidget {
             onTap: () => Navigator.pushNamed(
               context,
               '/customerSeeAllProductsScreen',
-              arguments: newProducts,
+              arguments: {'products': newProducts, 'isAdminProduct': false},
             ),
             numberOfProducts: newProducts.length,
           ),
@@ -99,7 +102,7 @@ class CustomScrollViewWidget extends StatelessWidget {
             onTap: () => Navigator.pushNamed(
               context,
               '/customerSeeAllProductsScreen',
-              arguments: otherProducts,
+              arguments: {'products': otherProducts, 'isAdminProduct': false},
             ),
             numberOfProducts: otherProducts.length,
           ),
