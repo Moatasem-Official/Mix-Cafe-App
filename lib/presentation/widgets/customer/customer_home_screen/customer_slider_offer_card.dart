@@ -110,69 +110,6 @@ class FantasticOfferCard extends StatelessWidget {
                 right: 15,
                 child: OfferStatusBadge(offer: currentOffer),
               ),
-
-              // زر "Order Now" - بتصميم مستقبلي ومضيء
-              offers[index].isAllowedToOrder
-                  ? Positioned(
-                      top: 15,
-                      left: 15,
-                      child: Container(
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(12),
-                          gradient: LinearGradient(
-                            colors: status != OfferStatus.Expired
-                                ? [
-                                    glowingAccentColor1, // لون ذهبي فاتح
-                                    glowingAccentColor2, // لون برتقالي ذهبي
-                                  ]
-                                : [
-                                    glowingAccentColor1.withAlpha(
-                                      100,
-                                    ), // ذهبي فاتح (باهت)
-                                    glowingAccentColor2.withAlpha(
-                                      100,
-                                    ), // برتقالي ذهبي (باهت)
-                                  ],
-                            begin: Alignment.topLeft,
-                            end: Alignment.bottomRight,
-                          ),
-                          boxShadow: [
-                            BoxShadow(
-                              color:
-                                  (status != OfferStatus.Expired
-                                          ? glowingAccentColor2 // توهج الزر البرتقالي الذهبي
-                                          : Colors.grey)
-                                      .withOpacity(0.6),
-                              blurRadius: 15,
-                              spreadRadius: 1,
-                              offset: const Offset(0, 5),
-                            ),
-                          ],
-                        ),
-                        child: MaterialButton(
-                          minWidth: 130,
-                          height: 50,
-                          onPressed: status != OfferStatus.Expired
-                              ? () => Navigator.pushNamed(
-                                  context,
-                                  '/customerOfferDetailsScreen',
-                                  arguments: currentOffer,
-                                )
-                              : null,
-                          child: Text(
-                            // لا داعي لـ const هنا بسبب متغير اللون
-                            'Order Now',
-                            style: TextStyle(
-                              color:
-                                  cardBackgroundColor, // لون النص على الزر يكون بلون الخلفية الداكنة
-                              fontSize: 16,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                        ),
-                      ),
-                    )
-                  : const SizedBox.shrink(),
             ],
           ),
         ),
