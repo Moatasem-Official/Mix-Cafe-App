@@ -42,7 +42,7 @@ class _AdminLoginScreenState extends State<AdminLoginScreen> {
               if (state is LogInCubitSuccess) {
                 final successSnackBar = CustomSnackBar(
                   message: state.message,
-                  title: 'نجاح تسجيل الدخول',
+                  title: 'Login Successful',
                   contentType: ContentType.success,
                 );
                 ScaffoldMessenger.of(context)
@@ -52,7 +52,7 @@ class _AdminLoginScreenState extends State<AdminLoginScreen> {
               } else if (state is LogInCubitError) {
                 final failureSnackBar = CustomSnackBar(
                   message: state.error,
-                  title: 'خطأ في تسجيل الدخول',
+                  title: 'Login Failed',
                   contentType: ContentType.failure,
                 );
                 ScaffoldMessenger.of(context)
@@ -61,7 +61,7 @@ class _AdminLoginScreenState extends State<AdminLoginScreen> {
               } else if (state is LogInCubitNoInternet) {
                 final noInternetSnackBar = CustomSnackBar(
                   message: state.message,
-                  title: 'لا يوجد اتصال بالإنترنت',
+                  title: 'No Internet Connection',
                   contentType: ContentType.warning,
                 );
                 ScaffoldMessenger.of(context)
@@ -70,7 +70,7 @@ class _AdminLoginScreenState extends State<AdminLoginScreen> {
               } else if (state is LogInCubitWrongEmailOrPassword) {
                 final emailOrPasswordFailureSnackBar = CustomSnackBar(
                   message: state.message,
-                  title: 'خطأ في البريد الإلكتروني أو كلمة المرور',
+                  title: 'Error in Email or Password',
                   contentType: ContentType.failure,
                 );
                 ScaffoldMessenger.of(context)
@@ -79,7 +79,7 @@ class _AdminLoginScreenState extends State<AdminLoginScreen> {
               } else if (state is LogInCubitWrongEmailAndPassword) {
                 final emailAndPasswordFailureSnackBar = CustomSnackBar(
                   message: state.message,
-                  title: 'خطأ في البريد الإلكتروني وكلمة المرور',
+                  title: 'Error in Email and Password',
                   contentType: ContentType.failure,
                 );
                 ScaffoldMessenger.of(context)

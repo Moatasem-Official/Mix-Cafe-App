@@ -41,25 +41,27 @@ class LogInCubitCubit extends Cubit<LogInCubitState> {
         throw FirebaseAuthException(code: 'invalid-credential');
       }
 
-      emit(LogInCubitSuccess('تم تسجيل الدخول بنجاح كمسؤول'));
+      emit(LogInCubitSuccess('LogIn Successful As Admin'));
     } on FirebaseAuthException catch (e) {
       if (e.code == 'network-request-failed' || e.code == 'no-internet') {
-        emit(LogInCubitNoInternet('لا يوجد اتصال بالإنترنت'));
+        emit(LogInCubitNoInternet('No Internet Connection'));
       } else if (e.code == 'user-not-found') {
-        emit(LogInCubitError('المستخدم غير موجود'));
+        emit(LogInCubitError('No user found for that email.'));
       } else if (e.code == 'invalid-credential' || e.code == 'wrong-password') {
         emit(
           LogInCubitWrongEmailOrPassword(
-            'البريد الإلكتروني أو كلمة المرور غير صحيحة',
+            'Email or password is incorrect. Please try again.',
           ),
         );
       } else {
         emit(
-          LogInCubitError('حدث خطأ غير متوقع. يرجى المحاولة مرة أخرى لاحقًا'),
+          LogInCubitError('Unexpected error occurred. Please try again later.'),
         );
       }
     } catch (_) {
-      emit(LogInCubitError('حدث خطأ غير متوقع. يرجى المحاولة مرة أخرى لاحقًا'));
+      emit(
+        LogInCubitError('Unexpected error occurred. Please try again later.'),
+      );
     }
   }
 }
