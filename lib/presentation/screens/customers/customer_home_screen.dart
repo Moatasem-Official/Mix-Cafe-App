@@ -140,28 +140,37 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                       return ListView.builder(
                         itemCount: state.products.length,
                         itemBuilder: (context, index) {
-                          return ProductCard(
-                            name: state.products[index].name,
-                            price: state.products[index].price,
-                            imageUrl: state.products[index].imageUrl,
-                            product: state.products[index],
-                            onAddToCart: () {
-                              context.read<CartScreenCubit>().addProductToCart(
-                                state.products[index],
-                              );
-                            },
-                            discountPercentage: double.parse(
-                              (100 -
-                                      ((state.products[index].discountedPrice /
-                                              state.products[index].price) *
-                                          100))
-                                  .toStringAsFixed(2),
+                          return Padding(
+                            padding: EdgeInsetsDirectional.only(
+                              start: 16.0,
+                              end: 16.0,
                             ),
-                            hasDiscount: state.products[index].hasDiscount,
-                            isAvailable: state.products[index].isAvailable,
-                            quantity: state.products[index].quantity,
-                            offerEndDate: state.products[index].endDiscount,
-                            offerStartDate: state.products[index].startDiscount,
+                            child: ProductCard(
+                              name: state.products[index].name,
+                              price: state.products[index].price,
+                              imageUrl: state.products[index].imageUrl,
+                              product: state.products[index],
+                              onAddToCart: () {
+                                context
+                                    .read<CartScreenCubit>()
+                                    .addProductToCart(state.products[index]);
+                              },
+                              discountPercentage: double.parse(
+                                (100 -
+                                        ((state
+                                                    .products[index]
+                                                    .discountedPrice /
+                                                state.products[index].price) *
+                                            100))
+                                    .toStringAsFixed(2),
+                              ),
+                              hasDiscount: state.products[index].hasDiscount,
+                              isAvailable: state.products[index].isAvailable,
+                              quantity: state.products[index].quantity,
+                              offerEndDate: state.products[index].endDiscount,
+                              offerStartDate:
+                                  state.products[index].startDiscount,
+                            ),
                           );
                         },
                       );
@@ -173,28 +182,37 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                       return ListView.builder(
                         itemCount: state.products.length,
                         itemBuilder: (context, index) {
-                          return ProductCard(
-                            name: state.products[index].name,
-                            price: state.products[index].price,
-                            imageUrl: state.products[index].imageUrl,
-                            product: state.products[index],
-                            onAddToCart: () {
-                              context.read<CartScreenCubit>().addProductToCart(
-                                state.products[index],
-                              );
-                            },
-                            discountPercentage: double.parse(
-                              (100 -
-                                      ((state.products[index].discountedPrice /
-                                              state.products[index].price) *
-                                          100))
-                                  .toStringAsFixed(2),
+                          return Padding(
+                            padding: EdgeInsetsDirectional.only(
+                              start: 16.0,
+                              end: 16.0,
                             ),
-                            hasDiscount: state.products[index].hasDiscount,
-                            isAvailable: state.products[index].isAvailable,
-                            quantity: state.products[index].quantity,
-                            offerEndDate: state.products[index].endDiscount,
-                            offerStartDate: state.products[index].startDiscount,
+                            child: ProductCard(
+                              name: state.products[index].name,
+                              price: state.products[index].price,
+                              imageUrl: state.products[index].imageUrl,
+                              product: state.products[index],
+                              onAddToCart: () {
+                                context
+                                    .read<CartScreenCubit>()
+                                    .addProductToCart(state.products[index]);
+                              },
+                              discountPercentage: double.parse(
+                                (100 -
+                                        ((state
+                                                    .products[index]
+                                                    .discountedPrice /
+                                                state.products[index].price) *
+                                            100))
+                                    .toStringAsFixed(2),
+                              ),
+                              hasDiscount: state.products[index].hasDiscount,
+                              isAvailable: state.products[index].isAvailable,
+                              quantity: state.products[index].quantity,
+                              offerEndDate: state.products[index].endDiscount,
+                              offerStartDate:
+                                  state.products[index].startDiscount,
+                            ),
                           );
                         },
                       );

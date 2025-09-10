@@ -52,6 +52,7 @@ class CustomProductContainer extends StatelessWidget {
           borderRadius: BorderRadius.circular(20),
         ),
         child: Column(
+          mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             // صورة المنتج
@@ -254,9 +255,10 @@ class CustomProductContainer extends StatelessWidget {
 
             // زر الإضافة للسلة
             Padding(
-              padding: const EdgeInsetsDirectional.symmetric(
-                horizontal: 10,
-                vertical: 8,
+              padding: const EdgeInsetsDirectional.only(
+                start: 10,
+                end: 10,
+                bottom: 10,
               ),
               child: SizedBox(
                 width: double.infinity,

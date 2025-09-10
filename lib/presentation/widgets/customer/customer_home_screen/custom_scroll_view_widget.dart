@@ -37,7 +37,7 @@ class CustomScrollViewWidget extends StatelessWidget {
         ),
         SliverToBoxAdapter(
           child: Padding(
-            padding: const EdgeInsetsDirectional.only(start: 16, end: 16),
+            padding: const EdgeInsetsDirectional.only(start: 8),
             child: featuredProducts.isEmpty
                 ? const Center(child: CustomNoProductsWidget())
                 : CustomItemsHorizontalListView(
