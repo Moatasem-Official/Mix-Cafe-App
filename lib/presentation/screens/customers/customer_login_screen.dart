@@ -45,9 +45,10 @@ class _CustomerLoginScreenState extends State<CustomerLoginScreen> {
                 ScaffoldMessenger.of(context)
                   ..hideCurrentSnackBar()
                   ..showSnackBar(successSnackBar);
-                Navigator.of(
-                  context,
-                ).pushReplacementNamed('/customerHomeNavigation');
+                Navigator.of(context).pushNamedAndRemoveUntil(
+                  '/customerHomeNavigation',
+                  (Route<dynamic> route) => false,
+                );
               } else if (state is LoginError) {
                 setState(() {
                   isLoading = false;

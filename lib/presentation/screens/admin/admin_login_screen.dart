@@ -48,7 +48,11 @@ class _AdminLoginScreenState extends State<AdminLoginScreen> {
                 ScaffoldMessenger.of(context)
                   ..hideCurrentSnackBar()
                   ..showSnackBar(successSnackBar);
-                Navigator.pushReplacementNamed(context, '/adminHomeScreen');
+                Navigator.pushNamedAndRemoveUntil(
+                  context,
+                  '/adminHomeScreen',
+                  (route) => false,
+                );
               } else if (state is LogInCubitError) {
                 final failureSnackBar = CustomSnackBar(
                   message: state.error,
