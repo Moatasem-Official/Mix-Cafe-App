@@ -10,12 +10,14 @@ class CustomScreenUpperSection extends StatelessWidget {
     required this.email,
     required this.image,
     required this.onTap,
+    required this.onEditNameTap,
   });
 
   final String name;
   final String email;
   final String image;
   final Function() onTap;
+  final Function() onEditNameTap;
 
   @override
   Widget build(BuildContext context) {
@@ -87,17 +89,38 @@ class CustomScreenUpperSection extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 20),
-            Text(
-              name,
-              style: TextStyle(
-                fontWeight: FontWeight.w600,
-                letterSpacing: 0.2,
-                color: theme.primaryColor,
-                fontSize: 18,
-              ),
-              textAlign: TextAlign.center,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                GestureDetector(
+                  onTap: onEditNameTap,
+                  child: Container(
+                    padding: const EdgeInsets.all(6),
+                    decoration: BoxDecoration(
+                      color: AppColors.kPrimary.withOpacity(0.1),
+                      shape: BoxShape.circle,
+                    ),
+                    child: Icon(
+                      Icons.edit_rounded,
+                      color: AppColors.kPrimary,
+                      size: 20,
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 16),
+                Text(
+                  name,
+                  style: TextStyle(
+                    fontWeight: FontWeight.w600,
+                    letterSpacing: 0.2,
+                    color: theme.primaryColor,
+                    fontSize: 18,
+                  ),
+                  textAlign: TextAlign.center,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ],
             ),
             const SizedBox(height: 8),
             Text(

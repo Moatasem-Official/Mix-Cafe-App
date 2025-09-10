@@ -127,6 +127,71 @@ class _CustomerProfileScreenState extends State<CustomerProfileScreen> {
                   children: [
                     const SizedBox(height: 50),
                     CustomScreenUpperSection(
+                      onEditNameTap: () async {
+                        final TextEditingController nameController =
+                            TextEditingController(text: name);
+                        showDialog(
+                          context: context,
+                          builder: (context) => AlertDialog(
+                            title: const Text('Edit Name'),
+                            content: Container(
+                              padding: const EdgeInsets.all(8.0),
+                              decoration: BoxDecoration(
+                                color: Theme.of(context).cardColor,
+                                borderRadius: BorderRadius.circular(10),
+                                boxShadow: const [
+                                  BoxShadow(
+                                    color: Color.fromARGB(255, 219, 181, 154),
+                                    blurRadius: 2,
+                                    offset: Offset(2, 2),
+                                  ),
+                                ],
+                              ),
+                              child: TextField(
+                                controller: nameController,
+                                decoration: const InputDecoration(
+                                  hintText: 'Enter your name',
+                                  border: InputBorder.none,
+                                ),
+                              ),
+                            ),
+                            actions: [
+                              TextButton(
+                                onPressed: () {
+                                  Navigator.pop(context);
+                                },
+                                child: const Text('Cancel'),
+                              ),
+                              ElevatedButton(
+                                onPressed: () async {
+                                  if (nameController.text.trim().isEmpty) {
+                                    ScaffoldMessenger.of(context).showSnackBar(
+                                      CustomSnackBar(
+                                        message:
+                                            'Name Nannot Be Empty. Please Enter A Aalid Name.',
+                                        title: 'Error',
+                                        contentType: ContentType.failure,
+                                      ),
+                                    );
+                                    return;
+                                  }
+                                  await _firestoreServices.updateUserInfo(
+                                    userId: AuthService().currentUser!.uid,
+                                    userModel: UserModel(
+                                      name: nameController.text.trim(),
+                                    ),
+                                  );
+                                  setState(() {
+                                    name = nameController.text.trim();
+                                  });
+                                  Navigator.pop(context);
+                                },
+                                child: const Text('Save'),
+                              ),
+                            ],
+                          ),
+                        );
+                      },
                       onTap: () async {
                         await ImageHelper.pickFromGallery().then((value) async {
                           final cloudinaryServices = CloudinaryServices();
