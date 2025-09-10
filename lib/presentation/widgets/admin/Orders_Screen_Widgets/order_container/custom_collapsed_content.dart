@@ -52,9 +52,9 @@ class CustomCollapsedContent extends StatelessWidget {
                 },
                 child: CircleAvatar(
                   radius: 28,
-                  backgroundImage: NetworkImage(
-                    image.isEmpty ? Assets.mixCafeCustomerImage : image,
-                  ),
+                  backgroundImage: image.isEmpty
+                      ? AssetImage(Assets.mixCafeCustomerImage)
+                      : NetworkImage(image),
                 ),
               )
             : CircleAvatar(

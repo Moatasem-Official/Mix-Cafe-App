@@ -44,13 +44,17 @@ class CustomAccountAddressesRowItem extends StatelessWidget {
                     fontWeight: FontWeight.bold,
                   ),
                 ),
-                Text(
-                  subtitle,
-                  maxLines: 1,
-                  style: TextStyle(
-                    color: AppColors.grey,
-                    fontSize: 16,
+                SizedBox(
+                  width: MediaQuery.of(context).size.width * 0.5,
+                  child: Text(
+                    subtitle,
+                    maxLines: 1,
                     overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      color: AppColors.grey,
+                      fontSize: 16,
+                      overflow: TextOverflow.ellipsis,
+                    ),
                   ),
                 ),
               ],

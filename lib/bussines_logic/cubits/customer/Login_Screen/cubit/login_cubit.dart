@@ -40,7 +40,9 @@ class LoginCubit extends Cubit<LoginState> {
 
       if (!user.emailVerified) {
         await FirebaseAuth.instance.signOut();
-        emit(LoginUserNotVerified('يرجى التحقق من بريدك الإلكتروني'));
+        emit(
+          LoginUserNotVerified('Please verify your email before logging in.'),
+        );
 
         // إعادة إرسال التفعيل
         await user.sendEmailVerification();
@@ -51,34 +53,46 @@ class LoginCubit extends Cubit<LoginState> {
       emit(LoginSuccess());
     } on FirebaseAuthException catch (e) {
       if (e.code == 'user-not-found') {
-        emit(LoginNoUser('لم يتم العثور على المستخدم'));
+        emit(LoginNoUser('User not found. Please check your email.'));
       } else if (e.code == 'invalid-credential') {
-        emit(LoginError('البريد الإلكتروني أو كلمة المرور غير صحيحة'));
+        emit(LoginError('Email or password is incorrect. Please try again.'));
       } else if (e.code == 'user-disabled') {
-        emit(LoginError('حسابك محظور. يرجى التواصل مع المسئول'));
+        emit(LoginError('This user has been disabled.'));
       } else if (e.code == 'too-many-requests') {
-        emit(LoginError('تم الحظر من الدخول بسبب الحاجة للتحقق'));
+        emit(LoginError('Too many requests. Please try again later.'));
       } else if (e.code == 'email-already-in-use') {
-        emit(LoginError('البريد الألكتروني مستخدم بالفعل'));
+        emit(
+          LoginError(
+            'This email is already in use. Please use a different email.',
+          ),
+        );
       } else if (e.code == 'invalid-email') {
-        emit(LoginError('البريد الألكتروني غير صحيح'));
+        emit(LoginError('The email address is not valid.'));
       } else if (e.code == 'operation-not-allowed') {
-        emit(LoginError('البريد الألكتروني غير صحيح'));
+        emit(
+          LoginError('This operation is not allowed. Please contact support.'),
+        );
       } else if (e.code == 'network-request-failed') {
-        emit(LoginError('تحقق من اتصالك بالانترنت'));
+        emit(
+          LoginError('Network error. Please check your internet connection.'),
+        );
       } else if (e.code == 'user-already-exists') {
-        emit(LoginError('المستخدم موجود بالفعل'));
+        emit(LoginError('A user with this email already exists.'));
       } else if (e.code == 'invalid-credential' || e.code == 'wrong-password') {
         emit(
           LoginWrongEmailOrPassword(
-            'البريد الإلكتروني أو كلمة المرور غير صحيحة',
+            'Wrong email or password. Please try again.',
           ),
         );
       } else {
-        emit(LoginUnknownError('حدث خطأ غير معروف. يرجى المحاولة لاحقًا'));
+        emit(
+          LoginUnknownError(
+            'An unknown error occurred. Please try again later.',
+          ),
+        );
       }
     } catch (_) {
-      emit(LoginError('حدث خطاء ما. يرجى المحاولة لاحقًا'));
+      emit(LoginError('An error occurred. Please try again later.'));
     }
   }
 }
