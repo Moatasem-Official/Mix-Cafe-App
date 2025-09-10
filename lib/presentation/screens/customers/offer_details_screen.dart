@@ -1,6 +1,8 @@
+import 'package:awesome_snackbar_content/awesome_snackbar_content.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:mix_cafe_app/constants/app_colors.dart';
+import 'package:mix_cafe_app/data/helpers/custom_snack_bar.dart';
 import '../../../data/model/offer_model.dart';
 import '../../widgets/admin/Offers_Screen/offer_card/helper_functions.dart';
 import '../../widgets/customer/customer_offers_screen/custom_offer_status_badge.dart';
@@ -181,10 +183,10 @@ class CustomerOfferDetailsScreen extends StatelessWidget {
                               : () {
                                   // هنا تنادي دالة الطلب
                                   ScaffoldMessenger.of(context).showSnackBar(
-                                    const SnackBar(
-                                      content: Text(
-                                        'Offer requested successfully !',
-                                      ),
+                                    CustomSnackBar(
+                                      message: 'Offer Requested Successfully',
+                                      title: 'Success',
+                                      contentType: ContentType.success,
                                     ),
                                   );
                                 }
