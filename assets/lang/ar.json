@@ -1,0 +1,205 @@
+{
+  "onboarding": [
+    {
+      "skip": "تخطي",
+      "next": "التالي",
+      "getStarted": "ابدأ الآن"
+    },
+    {
+      "title": "مرحباً بك في Mix Cafe",
+      "body": "اكتشف عالماً من النكهات حيث يلتقي المطعم والكافيه وعصائر طبيعية في مكان واحد."
+    },
+    {
+      "title": "تجربة طعام لا تُنسى",
+      "body": "تصفح قوائمنا المتنوعة من الإفطار إلى العشاء واطلب أطباقك المفضلة بسهولة."
+    },
+    {
+      "title": "قهوة تنتظرك",
+      "body": "استمتع بلحظات من الهدوء مع فنجان قهوتك المفضل، من الإسبريسو الغني حتى اللاتيه الفاخر."
+    },
+    {
+      "title": "عصائر طبيعية وطازجة",
+      "body": "انتعش مع تشكيلتنا الواسعة من العصائر الطبيعية الطازجة. مثالية في أي وقت من اليوم."
+    },
+    {
+      "title": "تحكم سلس لك",
+      "body": "تتبع طلباتك، راجع سجل مشترياتك، واحفظ مفضلاتك لإعادة الطلب بسرعة."
+    },
+    {
+      "title": "إدارة أعمال ذكية",
+      "body": "لشركائنا في الأعمال: لوحة تحكم المدير توفر لك تقارير شاملة ورؤية فورية لإدارة أعمالك بكفاءة."
+    }
+  ],
+  "selectUserRole": [
+    {
+      "welcome": "مرحباً بك في Mix Cafe",
+      "business": "من فضلك اختر دورك للمتابعة",
+      "customer": "عميل",
+      "admin": "مدير"
+    }
+  ],
+  "adminAuthScreen": [
+    {
+      "admin": "مدير",
+      "email": "البريد الإلكتروني",
+      "password": "كلمة المرور",
+      "signIn": "تسجيل الدخول",
+      "notAdmin": "لست مدير؟",
+      "customer": "أنا عميل"
+    }
+  ],
+  "customerAuthScreen": [
+    {
+      "welcome": "مرحباً بعودتك!",
+      "email": "البريد الإلكتروني",
+      "password": "كلمة المرور",
+      "forgetPassword": "نسيت كلمة المرور؟",
+      "signIn": "تسجيل الدخول",
+      "signUp": "إنشاء حساب",
+      "haveNoAccount": "ليس لديك حساب؟",
+      "admin": "أنا مدير"
+    }
+  ],
+  "customerSignUpScreen": [
+    {
+      "name": "الاسم",
+      "email": "البريد الإلكتروني",
+      "password": "كلمة المرور",
+      "confirmPassword": "تأكيد كلمة المرور",
+      "signUp": "إنشاء حساب",
+      "policy": "أوافق على الشروط والأحكام وسياسة الخصوصية",
+      "haveAccount": "لدي حساب بالفعل؟",
+      "login": "تسجيل الدخول"
+    }
+  ],
+  "adminHomeScreen": [
+    {
+      "title": "لوحة تحكم المدير - Mix Cafe",
+      "orders": "الطلبات",
+      "sales": "المبيعات",
+      "users": "المستخدمين",
+      "analytics": "إحصائيات المبيعات الأسبوعية",
+      "week": "الأسبوع",
+      "year": "السنة",
+      "weekGuide": "تتبع أداء مبيعات مطعمك خلال الأسبوع",
+      "yearGuide": "تتبع المبيعات الشهرية في",
+      "emptyAnalytics": "لا توجد بيانات متاحة لـ",
+      "currency": "المبيعات (جنيه مصري)",
+      "weekDays": ["أحد", "اثنين", "ثلاثاء", "أربعاء", "خميس", "جمعة", "سبت"],
+      "months": ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"],
+      "bestSellers": "أفضل المنتجات مبيعاً",
+      "noBestSellers": "لم يتم العثور على منتجات مميزة",
+      "noBestSellersGuide": "ستظهر هنا منتجاتك الأكثر مبيعاً عند توفر بيانات المبيعات. تأكد من توافر منتجاتك والترويج لها لرؤيتها هنا."
+    }
+  ],
+  "adminCategoriesScreen": [
+    {
+      "title": "إدارة الفئات",
+      "sandwichs": "ساندويتشات",
+      "pizzas": "بيتزا",
+      "juices": "عصائر",
+      "drinks": "مشروبات",
+      "crepes": "كريب",
+      "deserts": "حلويات",
+      "addProduct": "إضافة منتج",
+      "emptyProducts": "لا توجد منتجات",
+      "emptyProductsGuide": "قائمة المنتجات فارغة حالياً. أضف منتجات جديدة لبدء البيع وإدارة المخزون.",
+      "productInfo": "معلومات المنتج",
+      "addNewProduct": "إضافة منتج جديد",
+      "edit": "تعديل",
+      "delete": "حذف",
+      "name": "اسم المنتج",
+      "description": "وصف المنتج",
+      "price": "السعر (جنيه مصري)",
+      "quantity": "الكمية",
+      "image": "تحميل صورة المنتج",
+      "isNew": "منتج جديد؟",
+      "isBestSeller": "أفضل مبيعاً؟",
+      "Is Featured ?": "مميز؟",
+      "hasDiscount": "به خصم؟",
+      "save": "حفظ",
+      "cancel": "إلغاء",
+      "deleteCategory": "حذف الفئة",
+      "deleteCategoryGuide": "هل أنت متأكد أنك تريد حذف هذه الفئة؟",
+      "deleteCategoryConfirm": "حذف",
+      "deleteCategoryCancel": "إلغاء"
+    }
+  ],
+  "adminOrdersScreen": [
+    {
+      "title": "إدارة الطلبات",
+      "emptyOrders": "لا توجد طلبات جديدة",
+      "emptyOrdersGuide": "ليس لديك حالياً أي طلبات جديدة للمعالجة. استمتع بالهدوء!",
+      "all": "الكل",
+      "pending": "قيد الانتظار",
+      "delivered": "تم التوصيل",
+      "canceled": "أُلغيت",
+      "orderId": "رقم الطلب",
+      "time": "الوقت",
+      "details": "عرض التفاصيل",
+      "order": "طلب",
+      "orderInfo": "معلومات الطلب",
+      "orderStatus": "حالة الطلب",
+      "orderDate": "تاريخ الطلب",
+      "orderTime": "وقت الطلب",
+      "customerDetails": "بيانات العميل",
+      "name": "الاسم",
+      "phone": "الهاتف",
+      "address": "العنوان",
+      "productsSummary": "ملخص المنتجات",
+      "currency": "جنيه مصري",
+      "orderTotal": "السعر الإجمالي",
+      "orderManagement": "إدارة الطلب",
+      "preparationTime": "وقت التحضير",
+      "updateStatus": "تحديث حالة الطلب",
+      "deleteOrder": "حذف",
+      "deleteOrderTitle": "حذف الطلب؟",
+      "deleteOrderGuide": "هل أنت متأكد أنك تريد حذف هذا الطلب نهائياً؟ هذا الإجراء لا يمكن التراجع عنه.",
+      "deleteOrderConfirm": "حذف",
+      "deleteOrderCancel": "إلغاء",
+      "updateOrder": "تأكيد وتحديث"
+    }
+  ],
+  "adminSettingsScreen": [
+    {
+      "title": "إعدادات المدير",
+      "accountInfo": "حساب المدير",
+      "cafeInfo": "إعدادات الكافيه",
+      "activateOrders": "تفعيل الطلبات",
+      "security": "الأمان",
+      "language": "اللغة",
+      "english": "الإنجليزية",
+      "arabic": "العربية",
+      "logout": "تسجيل الخروج",
+      "copyRight": "© 2025 Mix Cafe. جميع الحقوق محفوظة.",
+      "updatePhone": "تعديل رقم هاتف المطعم العام",
+      "phoneNumber": "رقم الهاتف",
+      "updatePhoneConfirm": "حفظ",
+      "updatePhoneCancel": "إلغاء"
+    }
+  ],
+  "adminOffersScreen": [
+    {
+      "title": "إدارة العروض",
+      "addOfferTitle": "إضافة عرض جديد",
+      "emptyOffers": "لا توجد عروض نشطة",
+      "emptyOffersGuide": "قم بإنشاء عروض جديدة لجذب المزيد من العملاء وزيادة المبيعات.",
+      "offerDetails": "تفاصيل العرض",
+      "offerTitle": "عنوان العرض",
+      "offerScedule": "جدول العرض",
+      "addOffer": "إضافة عرض",
+      "editOffer": "تعديل العرض",
+      "deleteOffer": "حذف العرض",
+      "deleteOfferTitle": "حذف العرض؟",
+      "deleteOfferGuide": "هل أنت متأكد أنك تريد حذف هذا العرض نهائياً؟ هذا الإجراء لا يمكن التراجع عنه.",
+      "deleteOfferConfirm": "حذف",
+      "deleteOfferCancel": "إلغاء",
+      "offerDescription": "وصف العرض",
+      "offerEndDate": "تاريخ ووقت الانتهاء",
+      "offerStartDate": "تاريخ ووقت البدء",
+      "selectDateTime": "اختر التاريخ والوقت",
+      "offerImage": "صورة العرض",
+      "offerImageGuide": "اضغط لإضافة صورة العرض"
+    }
+  ]
+}
