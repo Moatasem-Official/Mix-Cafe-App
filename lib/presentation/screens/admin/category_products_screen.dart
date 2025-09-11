@@ -39,11 +39,13 @@ class _CategoryProductsScreenState extends State<CategoryProductsScreen>
         BlocListener<CategoriesCubit, CategoriesState>(
           listener: (context, state) {
             if (state is DeleteProductLoading) {
+              if (!mounted) return;
               setState(() {
                 isLoading = true;
               });
             } else {
               setState(() {
+                if (!mounted) return;
                 isLoading = false;
               });
             }

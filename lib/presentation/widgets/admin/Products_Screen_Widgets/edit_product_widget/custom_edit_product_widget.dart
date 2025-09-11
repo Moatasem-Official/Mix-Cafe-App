@@ -89,10 +89,12 @@ class _CustomEditProductWidgetState extends State<CustomEditProductWidget> {
         BlocListener<CategoriesCubit, CategoriesState>(
           listener: (context, state) {
             if (state is EditProductLoading) {
+              if (!mounted) return;
               setState(() {
                 isLoading = true;
               });
             } else if (state is EditProductSuccess) {
+              if (!mounted) return;
               setState(() {
                 isLoading = false;
               });
@@ -105,6 +107,7 @@ class _CustomEditProductWidgetState extends State<CustomEditProductWidget> {
               );
               Navigator.pop(context);
             } else if (state is EditProductError) {
+              if (!mounted) return;
               setState(() {
                 isLoading = false;
               });
@@ -161,8 +164,10 @@ class _CustomEditProductWidgetState extends State<CustomEditProductWidget> {
                       quantityController: _quantityController,
                       categories: _categories,
                       selectedCategory: _selectedCategory,
-                      onCategoryChanged: (value) =>
-                          setState(() => _selectedCategory = value),
+                      onCategoryChanged: (value) {
+                        if (!mounted) return;
+                        setState(() => _selectedCategory = value);
+                      },
                     ),
                     const SizedBox(height: 20),
                     ProductSettingsSectionCard(
@@ -174,15 +179,26 @@ class _CustomEditProductWidgetState extends State<CustomEditProductWidget> {
                       discountController: _discountController,
                       startDate: _startDate,
                       endDate: _endDate,
-                      onIsAvailableChanged: (val) =>
-                          setState(() => _isAvailable = val),
-                      onHasDiscountChanged: (val) =>
-                          setState(() => _hasDiscount = val),
-                      onIsBestSellerChanged: (val) =>
-                          setState(() => _isBestSeller = val),
-                      onIsNewChanged: (val) => setState(() => _isNew = val),
-                      onIsFeaturedChanged: (val) =>
-                          setState(() => _isFeatured = val),
+                      onIsAvailableChanged: (val) {
+                        if (!mounted) return;
+                        setState(() => _isAvailable = val);
+                      },
+                      onHasDiscountChanged: (val) {
+                        if (!mounted) return;
+                        setState(() => _hasDiscount = val);
+                      },
+                      onIsBestSellerChanged: (val) {
+                        if (!mounted) return;
+                        setState(() => _isBestSeller = val);
+                      },
+                      onIsNewChanged: (val) {
+                        if (!mounted) return;
+                        setState(() => _isNew = val);
+                      },
+                      onIsFeaturedChanged: (val) {
+                        if (!mounted) return;
+                        setState(() => _isFeatured = val);
+                      },
                       onStartDateTap: () => _pickDateTime(true),
                       onEndDateTap: () => _pickDateTime(false),
                     ),
@@ -268,6 +284,7 @@ class _CustomEditProductWidgetState extends State<CustomEditProductWidget> {
     );
 
     if (picked != null) {
+      if (!mounted) return;
       setState(() {
         if (isStart) {
           _startDate = picked;
