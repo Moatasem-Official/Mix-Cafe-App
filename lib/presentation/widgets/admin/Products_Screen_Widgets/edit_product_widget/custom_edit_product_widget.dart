@@ -114,7 +114,7 @@ class _CustomEditProductWidgetState extends State<CustomEditProductWidget> {
               ScaffoldMessenger.of(context).showSnackBar(
                 CustomSnackBar(
                   message: state.errorMessage,
-                  title: 'Error',
+                  title: 'Error Occurred',
                   contentType: ContentType.failure,
                 ),
               );
