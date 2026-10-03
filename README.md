@@ -1,6 +1,24 @@
 <div align="center">
 
-<img src="assets/images/logo.png" width="140" alt="Mix Cafe App Logo"/>
+<br>
+
+<table>
+<tr>
+<td align="center" bgcolor="#F3E8D3">
+
+<br>
+
+<img src="assets/images/Gemini_Generated_Image_l6pj6kl6pj6kl6pj-removebg-preview.png"
+     width="300"
+     alt="Mix Cafe App Logo"/>
+
+<br><br>
+
+</td>
+</tr>
+</table>
+
+<br>
 
 # Mix Cafe App ☕️
 
@@ -8,21 +26,18 @@
 
 A modern Flutter application built to provide a complete digital experience for **café customers and administrators**.
 
-The application offers a dedicated **customer experience** for exploring the café, browsing products, interacting with the available services, and receiving notifications, alongside an **administrative experience** for managing and monitoring the application data.
+The application offers a dedicated **customer experience** for exploring the café, browsing products, interacting with available services, and receiving notifications, alongside an **administrative experience** for managing and monitoring application data.
 
 Built with **Flutter and Dart**, the project uses **BLoC / Cubit** for state management and **Firebase** services for authentication, cloud data, and push notifications.
 
-<p>
-  <strong>Flutter</strong> •
-  <strong>Dart</strong> •
-  <strong>BLoC / Cubit</strong> •
-  <strong>Firebase</strong> •
-  <strong>Cloud Firestore</strong>
-</p>
+<br>
+
+**Flutter** • **Dart** • **BLoC / Cubit** • **Firebase** • **Cloud Firestore**
+
+<br>
 
 </div>
 
-</div>
 ## ✨ Features
 
 ### 👤 Authentication & Accounts
