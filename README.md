@@ -126,9 +126,37 @@ lib/
 ### 👨‍💼 Admin
 
 <p align="center">
-  <img src="screenshots/admin/admin_login.png" width="23%" />
-  <img src="screenshots/admin/admin_home.png" width="23%" />
-  <!-- Add more Admin screenshots -->
+  <img src="screenshots/Admin/Screenshot%202025-09-21%20212531.png" width="250" alt="Admin Screenshot 1"/>
+  <img src="screenshots/Admin/Screenshot%202025-09-21%20212836.png" width="250" alt="Admin Screenshot 2"/>
+  <img src="screenshots/Admin/Screenshot%202025-09-21%20212904.png" width="250" alt="Admin Screenshot 3"/>
+</p>
+
+<p align="center">
+  <img src="screenshots/Admin/Screenshot%202025-09-21%20212922.png" width="250" alt="Admin Screenshot 4"/>
+  <img src="screenshots/Admin/Screenshot%202025-09-21%20212954.png" width="250" alt="Admin Screenshot 5"/>
+  <img src="screenshots/Admin/Screenshot%202025-09-21%20213040.png" width="250" alt="Admin Screenshot 6"/>
+</p>
+
+<p align="center">
+  <img src="screenshots/Admin/Screenshot%202025-09-21%20213104.png" width="250" alt="Admin Screenshot 7"/>
+  <img src="screenshots/Admin/Screenshot%202025-09-21%20213131.png" width="250" alt="Admin Screenshot 8"/>
+  <img src="screenshots/Admin/Screenshot%202025-09-21%20213152.png" width="250" alt="Admin Screenshot 9"/>
+</p>
+
+<p align="center">
+  <img src="screenshots/Admin/Screenshot%202025-09-21%20213216.png" width="250" alt="Admin Screenshot 10"/>
+  <img src="screenshots/Admin/Screenshot%202025-09-21%20213236.png" width="250" alt="Admin Screenshot 11"/>
+  <img src="screenshots/Admin/Screenshot%202025-09-21%20213254.png" width="250" alt="Admin Screenshot 12"/>
+</p>
+
+<p align="center">
+  <img src="screenshots/Admin/Screenshot%202025-09-21%20213311.png" width="250" alt="Admin Screenshot 13"/>
+  <img src="screenshots/Admin/Screenshot%202025-09-21%20213331.png" width="250" alt="Admin Screenshot 14"/>
+  <img src="screenshots/Admin/Screenshot%202025-09-21%20213358.png" width="250" alt="Admin Screenshot 15"/>
+</p>
+
+<p align="center">
+  <img src="screenshots/Admin/Screenshot%202025-09-21%20213421.png" width="250" alt="Admin Screenshot 16"/>
 </p>
 
 ### ☕ Customer
