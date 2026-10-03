@@ -114,16 +114,31 @@ lib/
 
 ## 📸 Screenshots
 
-### 🔐 Authentication
-<!-- Add screenshots here -->
+### 🌐 Global
 
-### ☕ Customer Experience
-<!-- Add screenshots here -->
+<p align="center">
+  <img src="screenshots/global/splash.png" width="23%" />
+  <img src="screenshots/global/onboarding.png" width="23%" />
+  <img src="screenshots/global/login.png" width="23%" />
+  <img src="screenshots/global/register.png" width="23%" />
+</p>
 
-### 👨‍💼 Admin Dashboard
-<!-- Add screenshots here -->
+### 👨‍💼 Admin
 
-> Replace the image paths above with the actual screenshot filenames from the project's `screenshots/` directory.
+<p align="center">
+  <img src="screenshots/admin/admin_login.png" width="23%" />
+  <img src="screenshots/admin/admin_home.png" width="23%" />
+  <!-- Add more Admin screenshots -->
+</p>
+
+### ☕ Customer
+
+<p align="center">
+  <img src="screenshots/customer/customer_home.png" width="23%" />
+  <img src="screenshots/customer/menu.png" width="23%" />
+  <img src="screenshots/customer/product_details.png" width="23%" />
+  <!-- Add more Customer screenshots -->
+</p>
 
 ---
 
@@ -301,12 +316,4 @@ The project demonstrates practical experience with Flutter application developme
 **Moatasem Nagy Helal**  
 Flutter Developer | Mobile Application Developer
 
-- GitHub: [Moatasem-Official](https://github.com/Moatasem-Official)
-- LinkedIn: [eng-moatasem-nagy](https://www.linkedin.com/in/eng-moatasem-nagy)
-
 ---
-
-## ⭐ Support
-
-If you find this project useful or interesting, consider giving the repository a ⭐ on GitHub.
-```
