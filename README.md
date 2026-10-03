@@ -1,19 +1,28 @@
+<div align="center">
+
+<img src="assets/images/logo.png" width="140" alt="Mix Cafe App Logo"/>
+
 # Mix Cafe App ☕️
 
-**Mix Cafe App** is a Flutter-based restaurant management application designed to provide dedicated experiences for customers and administrators.
+### Flutter Café Application
 
-The application focuses on authentication, restaurant browsing, user interaction, notifications, data management, and responsive UI across multiple platforms.
+A modern Flutter application built to provide a complete digital experience for **café customers and administrators**.
 
----
+The application offers a dedicated **customer experience** for exploring the café, browsing products, interacting with the available services, and receiving notifications, alongside an **administrative experience** for managing and monitoring the application data.
 
-## 📱 Overview
+Built with **Flutter and Dart**, the project uses **BLoC / Cubit** for state management and **Firebase** services for authentication, cloud data, and push notifications.
 
-Mix Cafe App provides a modern Flutter experience for managing and interacting with a café system.
+<p>
+  <strong>Flutter</strong> •
+  <strong>Dart</strong> •
+  <strong>BLoC / Cubit</strong> •
+  <strong>Firebase</strong> •
+  <strong>Cloud Firestore</strong>
+</p>
 
-The application includes separate user experiences for **Customers** and **Administrators**, with Firebase services powering authentication, cloud data, and notifications.
+</div>
 
----
-
+</div>
 ## ✨ Features
 
 ### 👤 Authentication & Accounts
