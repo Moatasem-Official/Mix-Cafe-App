@@ -172,10 +172,33 @@ lib/
 ### ☕ Customer
 
 <p align="center">
-  <img src="screenshots/customer/customer_home.png" width="23%" />
-  <img src="screenshots/customer/menu.png" width="23%" />
-  <img src="screenshots/customer/product_details.png" width="23%" />
-  <!-- Add more Customer screenshots -->
+  <img src="screenshots/Customer/Screenshot%202025-09-21%20212550.png" width="250" alt="Customer Screenshot 1"/>
+  <img src="screenshots/Customer/Screenshot%202025-09-21%20212627.png" width="250" alt="Customer Screenshot 2"/>
+  <img src="screenshots/Customer/Screenshot%202025-09-21%20212648.png" width="250" alt="Customer Screenshot 3"/>
+</p>
+
+<p align="center">
+  <img src="screenshots/Customer/Screenshot%202025-09-21%20213524.png" width="250" alt="Customer Screenshot 4"/>
+  <img src="screenshots/Customer/Screenshot%202025-09-21%20215212.png" width="250" alt="Customer Screenshot 5"/>
+  <img src="screenshots/Customer/Screenshot%202025-09-21%20215237.png" width="250" alt="Customer Screenshot 6"/>
+</p>
+
+<p align="center">
+  <img src="screenshots/Customer/Screenshot%202025-09-21%20215306.png" width="250" alt="Customer Screenshot 7"/>
+  <img src="screenshots/Customer/Screenshot%202025-09-21%20215345.png" width="250" alt="Customer Screenshot 8"/>
+  <img src="screenshots/Customer/Screenshot%202025-09-21%20215412.png" width="250" alt="Customer Screenshot 9"/>
+</p>
+
+<p align="center">
+  <img src="screenshots/Customer/Screenshot%202025-09-21%20215446.png" width="250" alt="Customer Screenshot 10"/>
+  <img src="screenshots/Customer/Screenshot%202025-09-21%20215506.png" width="250" alt="Customer Screenshot 11"/>
+  <img src="screenshots/Customer/Screenshot%202025-09-21%20215545.png" width="250" alt="Customer Screenshot 12"/>
+</p>
+
+<p align="center">
+  <img src="screenshots/Customer/Screenshot%202025-09-21%20215620.png" width="250" alt="Customer Screenshot 13"/>
+  <img src="screenshots/Customer/Screenshot%202025-09-21%20215653.png" width="250" alt="Customer Screenshot 14"/>
+  <img src="screenshots/Customer/Screenshot%202025-09-21%20215815.png" width="250" alt="Customer Screenshot 15"/>
 </p>
 
 ---
