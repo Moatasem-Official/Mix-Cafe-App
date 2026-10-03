@@ -117,10 +117,20 @@ lib/
 ### 🌐 Global
 
 <p align="center">
-  <img src="screenshots/global/splash.png" width="23%" />
-  <img src="screenshots/global/onboarding.png" width="23%" />
-  <img src="screenshots/global/login.png" width="23%" />
-  <img src="screenshots/global/register.png" width="23%" />
+  <img src="screenshots/Global/Screenshot%202025-09-21%20212240.png" width="250" alt="Global Screenshot 1"/>
+  <img src="screenshots/Global/Screenshot%202025-09-21%20212315.png" width="250" alt="Global Screenshot 2"/>
+  <img src="screenshots/Global/Screenshot%202025-09-21%20212339.png" width="250" alt="Global Screenshot 3"/>
+</p>
+
+<p align="center">
+  <img src="screenshots/Global/Screenshot%202025-09-21%20212359.png" width="250" alt="Global Screenshot 4"/>
+  <img src="screenshots/Global/Screenshot%202025-09-21%20212418.png" width="250" alt="Global Screenshot 5"/>
+  <img src="screenshots/Global/Screenshot%202025-09-21%20212436.png" width="250" alt="Global Screenshot 6"/>
+</p>
+
+<p align="center">
+  <img src="screenshots/Global/Screenshot%202025-09-21%20212453.png" width="250" alt="Global Screenshot 7"/>
+  <img src="screenshots/Global/Screenshot%202025-09-21%20212515.png" width="250" alt="Global Screenshot 8"/>
 </p>
 
 ### 👨‍💼 Admin
