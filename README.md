@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/images/ZpISL-removebg-preview.png"
+<img src="assets/images/1fnuh-removebg-preview.png"
      width="300"
      alt="Mix Cafe App Logo"/>
 
