@@ -1,24 +1,8 @@
 <div align="center">
 
-<br>
-
-<table>
-<tr>
-<td align="center" bgcolor="#F3E8D3">
-
-<br>
-
-<img src="assets/images/Gemini_Generated_Image_l6pj6kl6pj6kl6pj-removebg-preview.png"
+<img src="assets/images/ZpISL-removebg-preview.png"
      width="300"
      alt="Mix Cafe App Logo"/>
-
-<br><br>
-
-</td>
-</tr>
-</table>
-
-<br>
 
 # Mix Cafe App ☕️
 
@@ -30,11 +14,13 @@ The application offers a dedicated **customer experience** for exploring the caf
 
 Built with **Flutter and Dart**, the project uses **BLoC / Cubit** for state management and **Firebase** services for authentication, cloud data, and push notifications.
 
-<br>
-
-**Flutter** • **Dart** • **BLoC / Cubit** • **Firebase** • **Cloud Firestore**
-
-<br>
+<p>
+  <strong>Flutter</strong> •
+  <strong>Dart</strong> •
+  <strong>BLoC / Cubit</strong> •
+  <strong>Firebase</strong> •
+  <strong>Cloud Firestore</strong>
+</p>
 
 </div>
 
