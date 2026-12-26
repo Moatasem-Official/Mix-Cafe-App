@@ -85,80 +85,85 @@ lib/
 
 ## Screenshots
 
-### Global Flow
+### Global Flows (8)
 
-<p align="center">
-  <img src="screenshots/Global/Screenshot%202025-09-21%20212240.png" width="220" alt="Global Screenshot 1"/>
-  <img src="screenshots/Global/Screenshot%202025-09-21%20212315.png" width="220" alt="Global Screenshot 2"/>
-  <img src="screenshots/Global/Screenshot%202025-09-21%20212339.png" width="220" alt="Global Screenshot 3"/>
-  <img src="screenshots/Global/Screenshot%202025-09-21%20212359.png" width="220" alt="Global Screenshot 4"/>
-</p>
+<div align="center">
+  <table>
+    <tr>
+      <td align="center"><img src="screenshots/Global/Screenshot%202025-09-21%20212240.png" width="180" alt="Global Screenshot 1" /></td>
+      <td align="center"><img src="screenshots/Global/Screenshot%202025-09-21%20212315.png" width="180" alt="Global Screenshot 2" /></td>
+      <td align="center"><img src="screenshots/Global/Screenshot%202025-09-21%20212339.png" width="180" alt="Global Screenshot 3" /></td>
+      <td align="center"><img src="screenshots/Global/Screenshot%202025-09-21%20212359.png" width="180" alt="Global Screenshot 4" /></td>
+    </tr>
+    <tr>
+      <td align="center"><img src="screenshots/Global/Screenshot%202025-09-21%20212418.png" width="180" alt="Global Screenshot 5" /></td>
+      <td align="center"><img src="screenshots/Global/Screenshot%202025-09-21%20212436.png" width="180" alt="Global Screenshot 6" /></td>
+      <td align="center"><img src="screenshots/Global/Screenshot%202025-09-21%20212453.png" width="180" alt="Global Screenshot 7" /></td>
+      <td align="center"><img src="screenshots/Global/Screenshot%202025-09-21%20212515.png" width="180" alt="Global Screenshot 8" /></td>
+    </tr>
+  </table>
+</div>
 
-<p align="center">
-  <img src="screenshots/Global/Screenshot%202025-09-21%20212418.png" width="220" alt="Global Screenshot 5"/>
-  <img src="screenshots/Global/Screenshot%202025-09-21%20212436.png" width="220" alt="Global Screenshot 6"/>
-  <img src="screenshots/Global/Screenshot%202025-09-21%20212453.png" width="220" alt="Global Screenshot 7"/>
-  <img src="screenshots/Global/Screenshot%202025-09-21%20212515.png" width="220" alt="Global Screenshot 8"/>
-</p>
+### Admin Dashboard (16)
 
-### Admin Dashboard
+<div align="center">
+  <table>
+    <tr>
+      <td align="center"><img src="screenshots/Admin/Screenshot%202025-09-21%20212531.png" width="180" alt="Admin Screenshot 1" /></td>
+      <td align="center"><img src="screenshots/Admin/Screenshot%202025-09-21%20212836.png" width="180" alt="Admin Screenshot 2" /></td>
+      <td align="center"><img src="screenshots/Admin/Screenshot%202025-09-21%20212904.png" width="180" alt="Admin Screenshot 3" /></td>
+      <td align="center"><img src="screenshots/Admin/Screenshot%202025-09-21%20212922.png" width="180" alt="Admin Screenshot 4" /></td>
+    </tr>
+    <tr>
+      <td align="center"><img src="screenshots/Admin/Screenshot%202025-09-21%20212954.png" width="180" alt="Admin Screenshot 5" /></td>
+      <td align="center"><img src="screenshots/Admin/Screenshot%202025-09-21%20213040.png" width="180" alt="Admin Screenshot 6" /></td>
+      <td align="center"><img src="screenshots/Admin/Screenshot%202025-09-21%20213104.png" width="180" alt="Admin Screenshot 7" /></td>
+      <td align="center"><img src="screenshots/Admin/Screenshot%202025-09-21%20213131.png" width="180" alt="Admin Screenshot 8" /></td>
+    </tr>
+    <tr>
+      <td align="center"><img src="screenshots/Admin/Screenshot%202025-09-21%20213152.png" width="180" alt="Admin Screenshot 9" /></td>
+      <td align="center"><img src="screenshots/Admin/Screenshot%202025-09-21%20213216.png" width="180" alt="Admin Screenshot 10" /></td>
+      <td align="center"><img src="screenshots/Admin/Screenshot%202025-09-21%20213236.png" width="180" alt="Admin Screenshot 11" /></td>
+      <td align="center"><img src="screenshots/Admin/Screenshot%202025-09-21%20213254.png" width="180" alt="Admin Screenshot 12" /></td>
+    </tr>
+    <tr>
+      <td align="center"><img src="screenshots/Admin/Screenshot%202025-09-21%20213311.png" width="180" alt="Admin Screenshot 13" /></td>
+      <td align="center"><img src="screenshots/Admin/Screenshot%202025-09-21%20213331.png" width="180" alt="Admin Screenshot 14" /></td>
+      <td align="center"><img src="screenshots/Admin/Screenshot%202025-09-21%20213358.png" width="180" alt="Admin Screenshot 15" /></td>
+      <td align="center"><img src="screenshots/Admin/Screenshot%202025-09-21%20213421.png" width="180" alt="Admin Screenshot 16" /></td>
+    </tr>
+  </table>
+</div>
 
-<p align="center">
-  <img src="screenshots/Admin/Screenshot%202025-09-21%20212531.png" width="220" alt="Admin Screenshot 1"/>
-  <img src="screenshots/Admin/Screenshot%202025-09-21%20212836.png" width="220" alt="Admin Screenshot 2"/>
-  <img src="screenshots/Admin/Screenshot%202025-09-21%20212904.png" width="220" alt="Admin Screenshot 3"/>
-  <img src="screenshots/Admin/Screenshot%202025-09-21%20212922.png" width="220" alt="Admin Screenshot 4"/>
-</p>
+### Customer Experience (15)
 
-<p align="center">
-  <img src="screenshots/Admin/Screenshot%202025-09-21%20212954.png" width="220" alt="Admin Screenshot 5"/>
-  <img src="screenshots/Admin/Screenshot%202025-09-21%20213040.png" width="220" alt="Admin Screenshot 6"/>
-  <img src="screenshots/Admin/Screenshot%202025-09-21%20213104.png" width="220" alt="Admin Screenshot 7"/>
-  <img src="screenshots/Admin/Screenshot%202025-09-21%20213131.png" width="220" alt="Admin Screenshot 8"/>
-</p>
-
-<p align="center">
-  <img src="screenshots/Admin/Screenshot%202025-09-21%20213152.png" width="220" alt="Admin Screenshot 9"/>
-  <img src="screenshots/Admin/Screenshot%202025-09-21%20213216.png" width="220" alt="Admin Screenshot 10"/>
-  <img src="screenshots/Admin/Screenshot%202025-09-21%20213236.png" width="220" alt="Admin Screenshot 11"/>
-  <img src="screenshots/Admin/Screenshot%202025-09-21%20213254.png" width="220" alt="Admin Screenshot 12"/>
-</p>
-
-<p align="center">
-  <img src="screenshots/Admin/Screenshot%202025-09-21%20213311.png" width="220" alt="Admin Screenshot 13"/>
-  <img src="screenshots/Admin/Screenshot%202025-09-21%20213331.png" width="220" alt="Admin Screenshot 14"/>
-  <img src="screenshots/Admin/Screenshot%202025-09-21%20213358.png" width="220" alt="Admin Screenshot 15"/>
-  <img src="screenshots/Admin/Screenshot%202025-09-21%20213421.png" width="220" alt="Admin Screenshot 16"/>
-</p>
-
-### Customer Experience
-
-<p align="center">
-  <img src="screenshots/Customer/Screenshot%202025-09-21%20212550.png" width="220" alt="Customer Screenshot 1"/>
-  <img src="screenshots/Customer/Screenshot%202025-09-21%20212627.png" width="220" alt="Customer Screenshot 2"/>
-  <img src="screenshots/Customer/Screenshot%202025-09-21%20212648.png" width="220" alt="Customer Screenshot 3"/>
-  <img src="screenshots/Customer/Screenshot%202025-09-21%20213524.png" width="220" alt="Customer Screenshot 4"/>
-</p>
-
-<p align="center">
-  <img src="screenshots/Customer/Screenshot%202025-09-21%20215212.png" width="220" alt="Customer Screenshot 5"/>
-  <img src="screenshots/Customer/Screenshot%202025-09-21%20215237.png" width="220" alt="Customer Screenshot 6"/>
-  <img src="screenshots/Customer/Screenshot%202025-09-21%20215306.png" width="220" alt="Customer Screenshot 7"/>
-  <img src="screenshots/Customer/Screenshot%202025-09-21%20215345.png" width="220" alt="Customer Screenshot 8"/>
-</p>
-
-<p align="center">
-  <img src="screenshots/Customer/Screenshot%202025-09-21%20215412.png" width="220" alt="Customer Screenshot 9"/>
-  <img src="screenshots/Customer/Screenshot%202025-09-21%20215446.png" width="220" alt="Customer Screenshot 10"/>
-  <img src="screenshots/Customer/Screenshot%202025-09-21%20215506.png" width="220" alt="Customer Screenshot 11"/>
-  <img src="screenshots/Customer/Screenshot%202025-09-21%20215545.png" width="220" alt="Customer Screenshot 12"/>
-</p>
-
-<p align="center">
-  <img src="screenshots/Customer/Screenshot%202025-09-21%20215620.png" width="220" alt="Customer Screenshot 13"/>
-  <img src="screenshots/Customer/Screenshot%202025-09-21%20215653.png" width="220" alt="Customer Screenshot 14"/>
-  <img src="screenshots/Customer/Screenshot%202025-09-21%20215815.png" width="220" alt="Customer Screenshot 15"/>
-</p>
+<div align="center">
+  <table>
+    <tr>
+      <td align="center"><img src="screenshots/Customer/Screenshot%202025-09-21%20212550.png" width="180" alt="Customer Screenshot 1" /></td>
+      <td align="center"><img src="screenshots/Customer/Screenshot%202025-09-21%20212627.png" width="180" alt="Customer Screenshot 2" /></td>
+      <td align="center"><img src="screenshots/Customer/Screenshot%202025-09-21%20212648.png" width="180" alt="Customer Screenshot 3" /></td>
+      <td align="center"><img src="screenshots/Customer/Screenshot%202025-09-21%20213524.png" width="180" alt="Customer Screenshot 4" /></td>
+    </tr>
+    <tr>
+      <td align="center"><img src="screenshots/Customer/Screenshot%202025-09-21%20215212.png" width="180" alt="Customer Screenshot 5" /></td>
+      <td align="center"><img src="screenshots/Customer/Screenshot%202025-09-21%20215237.png" width="180" alt="Customer Screenshot 6" /></td>
+      <td align="center"><img src="screenshots/Customer/Screenshot%202025-09-21%20215306.png" width="180" alt="Customer Screenshot 7" /></td>
+      <td align="center"><img src="screenshots/Customer/Screenshot%202025-09-21%20215345.png" width="180" alt="Customer Screenshot 8" /></td>
+    </tr>
+    <tr>
+      <td align="center"><img src="screenshots/Customer/Screenshot%202025-09-21%20215412.png" width="180" alt="Customer Screenshot 9" /></td>
+      <td align="center"><img src="screenshots/Customer/Screenshot%202025-09-21%20215446.png" width="180" alt="Customer Screenshot 10" /></td>
+      <td align="center"><img src="screenshots/Customer/Screenshot%202025-09-21%20215506.png" width="180" alt="Customer Screenshot 11" /></td>
+      <td align="center"><img src="screenshots/Customer/Screenshot%202025-09-21%20215545.png" width="180" alt="Customer Screenshot 12" /></td>
+    </tr>
+    <tr>
+      <td align="center"><img src="screenshots/Customer/Screenshot%202025-09-21%20215620.png" width="180" alt="Customer Screenshot 13" /></td>
+      <td align="center"><img src="screenshots/Customer/Screenshot%202025-09-21%20215653.png" width="180" alt="Customer Screenshot 14" /></td>
+      <td align="center"><img src="screenshots/Customer/Screenshot%202025-09-21%20215815.png" width="180" alt="Customer Screenshot 15" /></td>
+    </tr>
+  </table>
+</div>
 
 ---
 
@@ -184,4 +189,5 @@ lib/
 
 ## Author
 
-**Moatasem Nagy** — Mobile Software Engineer ([GitHub](https://github.com/Moatasem-Official) · [LinkedIn](https://www.linkedin.com/in/eng-moatasem-nagy/))
+**Moatasem Nagy** — Mobile Software Engineer (Flutter · Dart · iOS & Android)  
+[GitHub](https://github.com/Moatasem-Official) · [LinkedIn](https://www.linkedin.com/in/eng-moatasem-nagy/) · `moatasemnagy3@gmail.com`
