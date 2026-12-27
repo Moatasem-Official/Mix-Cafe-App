@@ -1,9 +1,7 @@
 <div align="center">
   <img src="./assets/repo-banner.svg" alt="Mix Cafe App Banner" width="100%" />
   <br /><br />
-  <img src="assets/images/1fnuh-removebg-preview.png" width="180" alt="Mix Cafe App Logo" />
-  &nbsp;&nbsp;&nbsp;
-  <img src="assets/images/mix_cafe_admin_icon.png" width="160" alt="Mix Cafe Admin Logo" />
+  <img src="./assets/readme-logo.png" width="110" alt="Mix Cafe App Logo" />
 </div>
 
 # Mix Cafe App
@@ -95,16 +93,16 @@ lib/
 <div align="center">
   <table>
     <tr>
-      <td align="center"><img src="screenshots/Global/Screenshot%202025-09-21%20212240.png" width="180" alt="Global Screenshot 1" /></td>
-      <td align="center"><img src="screenshots/Global/Screenshot%202025-09-21%20212315.png" width="180" alt="Global Screenshot 2" /></td>
-      <td align="center"><img src="screenshots/Global/Screenshot%202025-09-21%20212339.png" width="180" alt="Global Screenshot 3" /></td>
-      <td align="center"><img src="screenshots/Global/Screenshot%202025-09-21%20212359.png" width="180" alt="Global Screenshot 4" /></td>
+      <td align="center"><img src="screenshots/Global/Screenshot%202025-09-21%20212240.png" width="180" alt="Splash Screen" /></td>
+      <td align="center"><img src="screenshots/Global/Screenshot%202025-09-21%20212315.png" width="180" alt="Onboarding 1" /></td>
+      <td align="center"><img src="screenshots/Global/Screenshot%202025-09-21%20212339.png" width="180" alt="Onboarding 2" /></td>
+      <td align="center"><img src="screenshots/Global/Screenshot%202025-09-21%20212359.png" width="180" alt="Onboarding 3" /></td>
     </tr>
     <tr>
-      <td align="center"><img src="screenshots/Global/Screenshot%202025-09-21%20212418.png" width="180" alt="Global Screenshot 5" /></td>
-      <td align="center"><img src="screenshots/Global/Screenshot%202025-09-21%20212436.png" width="180" alt="Global Screenshot 6" /></td>
-      <td align="center"><img src="screenshots/Global/Screenshot%202025-09-21%20212453.png" width="180" alt="Global Screenshot 7" /></td>
-      <td align="center"><img src="screenshots/Global/Screenshot%202025-09-21%20212515.png" width="180" alt="Global Screenshot 8" /></td>
+      <td align="center"><img src="screenshots/Global/Screenshot%202025-09-21%20212418.png" width="180" alt="Onboarding 4" /></td>
+      <td align="center"><img src="screenshots/Global/Screenshot%202025-09-21%20212436.png" width="180" alt="Onboarding 5" /></td>
+      <td align="center"><img src="screenshots/Global/Screenshot%202025-09-21%20212453.png" width="180" alt="Onboarding 6" /></td>
+      <td align="center"><img src="screenshots/Global/Screenshot%202025-09-21%20212515.png" width="180" alt="Select User Role" /></td>
     </tr>
   </table>
 </div>
@@ -119,28 +117,28 @@ lib/
 <div align="center">
   <table>
     <tr>
-      <td align="center"><img src="screenshots/Admin/Screenshot%202025-09-21%20212531.png" width="180" alt="Admin Screenshot 1" /></td>
-      <td align="center"><img src="screenshots/Admin/Screenshot%202025-09-21%20212836.png" width="180" alt="Admin Screenshot 2" /></td>
-      <td align="center"><img src="screenshots/Admin/Screenshot%202025-09-21%20212904.png" width="180" alt="Admin Screenshot 3" /></td>
-      <td align="center"><img src="screenshots/Admin/Screenshot%202025-09-21%20212922.png" width="180" alt="Admin Screenshot 4" /></td>
+      <td align="center"><img src="screenshots/Admin/Screenshot%202025-09-21%20212531.png" width="180" alt="Admin Login" /></td>
+      <td align="center"><img src="screenshots/Admin/Screenshot%202025-09-21%20212836.png" width="180" alt="Weekly Analytics" /></td>
+      <td align="center"><img src="screenshots/Admin/Screenshot%202025-09-21%20212904.png" width="180" alt="Yearly Analytics" /></td>
+      <td align="center"><img src="screenshots/Admin/Screenshot%202025-09-21%20212922.png" width="180" alt="Best Sellers" /></td>
     </tr>
     <tr>
-      <td align="center"><img src="screenshots/Admin/Screenshot%202025-09-21%20212954.png" width="180" alt="Admin Screenshot 5" /></td>
-      <td align="center"><img src="screenshots/Admin/Screenshot%202025-09-21%20213040.png" width="180" alt="Admin Screenshot 6" /></td>
-      <td align="center"><img src="screenshots/Admin/Screenshot%202025-09-21%20213104.png" width="180" alt="Admin Screenshot 7" /></td>
-      <td align="center"><img src="screenshots/Admin/Screenshot%202025-09-21%20213131.png" width="180" alt="Admin Screenshot 8" /></td>
+      <td align="center"><img src="screenshots/Admin/Screenshot%202025-09-21%20212954.png" width="180" alt="All Products" /></td>
+      <td align="center"><img src="screenshots/Admin/Screenshot%202025-09-21%20213040.png" width="180" alt="Product Detail Top" /></td>
+      <td align="center"><img src="screenshots/Admin/Screenshot%202025-09-21%20213104.png" width="180" alt="Product Detail Scrolled" /></td>
+      <td align="center"><img src="screenshots/Admin/Screenshot%202025-09-21%20213254.png" width="180" alt="Categories Management" /></td>
     </tr>
     <tr>
-      <td align="center"><img src="screenshots/Admin/Screenshot%202025-09-21%20213152.png" width="180" alt="Admin Screenshot 9" /></td>
-      <td align="center"><img src="screenshots/Admin/Screenshot%202025-09-21%20213216.png" width="180" alt="Admin Screenshot 10" /></td>
-      <td align="center"><img src="screenshots/Admin/Screenshot%202025-09-21%20213236.png" width="180" alt="Admin Screenshot 11" /></td>
-      <td align="center"><img src="screenshots/Admin/Screenshot%202025-09-21%20213254.png" width="180" alt="Admin Screenshot 12" /></td>
+      <td align="center"><img src="screenshots/Admin/Screenshot%202025-09-21%20213311.png" width="180" alt="Add Product" /></td>
+      <td align="center"><img src="screenshots/Admin/Screenshot%202025-09-21%20213152.png" width="180" alt="Offers Management" /></td>
+      <td align="center"><img src="screenshots/Admin/Screenshot%202025-09-21%20213216.png" width="180" alt="Edit Offer" /></td>
+      <td align="center"><img src="screenshots/Admin/Screenshot%202025-09-21%20213236.png" width="180" alt="Add Offer" /></td>
     </tr>
     <tr>
-      <td align="center"><img src="screenshots/Admin/Screenshot%202025-09-21%20213311.png" width="180" alt="Admin Screenshot 13" /></td>
-      <td align="center"><img src="screenshots/Admin/Screenshot%202025-09-21%20213331.png" width="180" alt="Admin Screenshot 14" /></td>
-      <td align="center"><img src="screenshots/Admin/Screenshot%202025-09-21%20213358.png" width="180" alt="Admin Screenshot 15" /></td>
-      <td align="center"><img src="screenshots/Admin/Screenshot%202025-09-21%20213421.png" width="180" alt="Admin Screenshot 16" /></td>
+      <td align="center"><img src="screenshots/Admin/Screenshot%202025-09-21%20213331.png" width="180" alt="Orders Management" /></td>
+      <td align="center"><img src="screenshots/Admin/Screenshot%202025-09-21%20213358.png" width="180" alt="Order Detail" /></td>
+      <td align="center"><img src="screenshots/Admin/Screenshot%202025-09-21%20213131.png" width="180" alt="Notifications" /></td>
+      <td align="center"><img src="screenshots/Admin/Screenshot%202025-09-21%20213421.png" width="180" alt="Admin Settings" /></td>
     </tr>
   </table>
 </div>
@@ -155,27 +153,27 @@ lib/
 <div align="center">
   <table>
     <tr>
-      <td align="center"><img src="screenshots/Customer/Screenshot%202025-09-21%20212550.png" width="180" alt="Customer Screenshot 1" /></td>
-      <td align="center"><img src="screenshots/Customer/Screenshot%202025-09-21%20212627.png" width="180" alt="Customer Screenshot 2" /></td>
-      <td align="center"><img src="screenshots/Customer/Screenshot%202025-09-21%20212648.png" width="180" alt="Customer Screenshot 3" /></td>
-      <td align="center"><img src="screenshots/Customer/Screenshot%202025-09-21%20213524.png" width="180" alt="Customer Screenshot 4" /></td>
+      <td align="center"><img src="screenshots/Customer/Screenshot%202025-09-21%20212550.png" width="180" alt="Customer Login" /></td>
+      <td align="center"><img src="screenshots/Customer/Screenshot%202025-09-21%20212627.png" width="180" alt="Customer Sign Up" /></td>
+      <td align="center"><img src="screenshots/Customer/Screenshot%202025-09-21%20212648.png" width="180" alt="Forget Password" /></td>
+      <td align="center"><img src="screenshots/Customer/Screenshot%202025-09-21%20213524.png" width="180" alt="Customer Home" /></td>
     </tr>
     <tr>
-      <td align="center"><img src="screenshots/Customer/Screenshot%202025-09-21%20215212.png" width="180" alt="Customer Screenshot 5" /></td>
-      <td align="center"><img src="screenshots/Customer/Screenshot%202025-09-21%20215237.png" width="180" alt="Customer Screenshot 6" /></td>
-      <td align="center"><img src="screenshots/Customer/Screenshot%202025-09-21%20215306.png" width="180" alt="Customer Screenshot 7" /></td>
-      <td align="center"><img src="screenshots/Customer/Screenshot%202025-09-21%20215345.png" width="180" alt="Customer Screenshot 8" /></td>
+      <td align="center"><img src="screenshots/Customer/Screenshot%202025-09-21%20215212.png" width="180" alt="Sandwiches Filter" /></td>
+      <td align="center"><img src="screenshots/Customer/Screenshot%202025-09-21%20215306.png" width="180" alt="Product Detail" /></td>
+      <td align="center"><img src="screenshots/Customer/Screenshot%202025-09-21%20215545.png" width="180" alt="Available Offers" /></td>
+      <td align="center"><img src="screenshots/Customer/Screenshot%202025-09-21%20215237.png" width="180" alt="Offer Detail" /></td>
     </tr>
     <tr>
-      <td align="center"><img src="screenshots/Customer/Screenshot%202025-09-21%20215412.png" width="180" alt="Customer Screenshot 9" /></td>
-      <td align="center"><img src="screenshots/Customer/Screenshot%202025-09-21%20215446.png" width="180" alt="Customer Screenshot 10" /></td>
-      <td align="center"><img src="screenshots/Customer/Screenshot%202025-09-21%20215506.png" width="180" alt="Customer Screenshot 11" /></td>
-      <td align="center"><img src="screenshots/Customer/Screenshot%202025-09-21%20215545.png" width="180" alt="Customer Screenshot 12" /></td>
+      <td align="center"><img src="screenshots/Customer/Screenshot%202025-09-21%20215815.png" width="180" alt="Empty Cart" /></td>
+      <td align="center"><img src="screenshots/Customer/Screenshot%202025-09-21%20215345.png" width="180" alt="Populated Cart" /></td>
+      <td align="center"><img src="screenshots/Customer/Screenshot%202025-09-21%20215412.png" width="180" alt="Orders All" /></td>
+      <td align="center"><img src="screenshots/Customer/Screenshot%202025-09-21%20215653.png" width="180" alt="Order Detail Expanded" /></td>
     </tr>
     <tr>
-      <td align="center"><img src="screenshots/Customer/Screenshot%202025-09-21%20215620.png" width="180" alt="Customer Screenshot 13" /></td>
-      <td align="center"><img src="screenshots/Customer/Screenshot%202025-09-21%20215653.png" width="180" alt="Customer Screenshot 14" /></td>
-      <td align="center"><img src="screenshots/Customer/Screenshot%202025-09-21%20215815.png" width="180" alt="Customer Screenshot 15" /></td>
+      <td align="center"><img src="screenshots/Customer/Screenshot%202025-09-21%20215446.png" width="180" alt="Orders Pending" /></td>
+      <td align="center"><img src="screenshots/Customer/Screenshot%202025-09-21%20215506.png" width="180" alt="Orders Cancelled Empty" /></td>
+      <td align="center"><img src="screenshots/Customer/Screenshot%202025-09-21%20215620.png" width="180" alt="Customer Profile" /></td>
       <td></td>
     </tr>
   </table>
