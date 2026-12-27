@@ -1,7 +1,9 @@
 <div align="center">
   <img src="./assets/repo-banner.svg" alt="Mix Cafe App Banner" width="100%" />
   <br /><br />
-  <img src="assets/images/1fnuh-removebg-preview.png" width="220" alt="Mix Cafe App Logo"/>
+  <img src="assets/images/1fnuh-removebg-preview.png" width="180" alt="Mix Cafe App Logo" />
+  &nbsp;&nbsp;&nbsp;
+  <img src="assets/images/mix_cafe_admin_icon.png" width="160" alt="Mix Cafe Admin Logo" />
 </div>
 
 # Mix Cafe App
@@ -87,6 +89,9 @@ lib/
 
 ### Global Flows (8)
 
+<details>
+<summary>View Global Flows (8 Screens)</summary>
+
 <div align="center">
   <table>
     <tr>
@@ -104,7 +109,12 @@ lib/
   </table>
 </div>
 
+</details>
+
 ### Admin Dashboard (16)
+
+<details>
+<summary>View Admin Dashboard (16 Screens)</summary>
 
 <div align="center">
   <table>
@@ -135,7 +145,12 @@ lib/
   </table>
 </div>
 
+</details>
+
 ### Customer Experience (15)
+
+<details>
+<summary>View Customer Experience (15 Screens)</summary>
 
 <div align="center">
   <table>
@@ -161,9 +176,12 @@ lib/
       <td align="center"><img src="screenshots/Customer/Screenshot%202025-09-21%20215620.png" width="180" alt="Customer Screenshot 13" /></td>
       <td align="center"><img src="screenshots/Customer/Screenshot%202025-09-21%20215653.png" width="180" alt="Customer Screenshot 14" /></td>
       <td align="center"><img src="screenshots/Customer/Screenshot%202025-09-21%20215815.png" width="180" alt="Customer Screenshot 15" /></td>
+      <td></td>
     </tr>
   </table>
 </div>
+
+</details>
 
 ---
 
@@ -190,4 +208,4 @@ lib/
 ## Author
 
 **Moatasem Nagy** — Mobile Software Engineer (Flutter · Dart · iOS & Android)  
-[GitHub](https://github.com/Moatasem-Official) · [LinkedIn](https://www.linkedin.com/in/eng-moatasem-nagy/) · `moatasemnagy3@gmail.com`
+[GitHub](https://github.com/Moatasem-Official) · [LinkedIn](https://www.linkedin.com/in/eng-moatasem-nagy/) · [moatasemnagy3@gmail.com](mailto:moatasemnagy3@gmail.com)
